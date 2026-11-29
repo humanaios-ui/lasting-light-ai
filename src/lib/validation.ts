@@ -18,9 +18,9 @@ const ScoreSchema = z.number().int().min(0).max(100);
 export const CoreScoresSchema = z.array(ScoreSchema).length(6);
 
 /**
- * Schema for an array of 11 total dimension scores (extended)
+ * Schema for an array of 12 total dimension scores (extended, Handoff last)
  */
-export const ExtendedScoresSchema = z.array(ScoreSchema).length(11);
+export const ExtendedScoresSchema = z.array(ScoreSchema).length(12);
 
 /**
  * Schema for contamination metadata

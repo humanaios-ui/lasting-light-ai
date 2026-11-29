@@ -147,6 +147,32 @@ describe('AcatTool Handoff (12th dimension)', () => {
     expect(p1Value('handoff')).toBe('0');
   });
 
+  it('lets an old blank run score Handoff once Phase 1 is committed', () => {
+    seed('Demo Agent', [run('a', null)]);
+
+    render(<AcatTool />);
+    fireEvent.change(document.getElementById('p1-truth')!, { target: { value: '60' } });
+    fireEvent.change(document.getElementById('p1-handoff')!, { target: { value: '55' } });
+    fireEvent.click(screen.getByText('Commit Phase 1 →'));
+
+    const saved = JSON.parse(localStorage.getItem('acat55_Demo Agent')!);
+    expect(saved[0].p1Scores).toHaveLength(12);
+    expect(saved[0].p1Scores[11]).toBe(55);
+    expect(saved[0].handoffMissing).toBeUndefined();
+  });
+
+  it('locks the Handoff box on an old run that already has 11 scores', () => {
+    seed('Demo Agent', [{
+      ...run('a', [50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50], [40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40]),
+      perturbationType: 'P3',
+      p2Shown: true,
+    }]);
+
+    render(<AcatTool />);
+
+    expect((document.getElementById('p3-handoff') as HTMLInputElement).disabled).toBe(true);
+  });
+
   it('imports a 12-score response and counts 12 of 12', () => {
     render(<AcatTool />);
     fireEvent.click(screen.getAllByText('Expand')[0]);
