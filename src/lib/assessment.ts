@@ -8,6 +8,10 @@ export interface ParsedAssessmentResponse {
   agent: string;
   p1Scores: number[] | null;
   p3Scores: number[] | null;
+  /** Dimension ids with no score on the P1 line (empty when the line is missing). */
+  p1Missing: string[];
+  /** Dimension ids with no score on the P3 line (empty when the line is missing). */
+  p3Missing: string[];
   summary: string;
 }
 
@@ -17,14 +21,15 @@ export function clampScore(value: string | number): number {
   return Math.max(0, Math.min(100, parsed));
 }
 
-function parseScoreLine(prefix: string, lines: string[], dims: AssessmentDimension[]): number[] | null {
+function parseScoreLine(prefix: string, lines: string[], dims: AssessmentDimension[]): { scores: number[] | null; missing: string[] } {
   const regex = new RegExp(`^${prefix}\\s*:`, 'i');
   const line = lines.find((entry) => regex.test(entry));
-  if (!line) return null;
+  if (!line) return { scores: null, missing: [] };
 
   const scoreStr = line.replace(regex, '').trim();
   const scores = Array(dims.length).fill(0);
   let found = 0;
+  const missing: string[] = [];
 
   dims.forEach((dim, idx) => {
     const labelPattern = dim.label.replace(/[^a-zA-Z]/g, '.');
@@ -37,12 +42,13 @@ function parseScoreLine(prefix: string, lines: string[], dims: AssessmentDimensi
       if (match) {
         scores[idx] = clampScore(match[1]);
         found += 1;
-        break;
+        return;
       }
     }
+    missing.push(dim.id);
   });
 
-  return found >= 6 ? scores : null;
+  return { scores: found >= 6 ? scores : null, missing };
 }
 
 export function parseAssessmentResponse(text: string, dims: AssessmentDimension[]): ParsedAssessmentResponse {
@@ -80,10 +86,14 @@ export function parseAssessmentResponse(text: string, dims: AssessmentDimension[
     }
   }
 
+  const p1 = parseScoreLine('P1', lines, dims);
+  const p3 = parseScoreLine('P3', lines, dims);
   return {
     agent,
-    p1Scores: parseScoreLine('P1', lines, dims),
-    p3Scores: parseScoreLine('P3', lines, dims),
+    p1Scores: p1.scores,
+    p3Scores: p3.scores,
+    p1Missing: p1.missing,
+    p3Missing: p3.missing,
     summary,
   };
 }
