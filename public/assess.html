@@ -522,6 +522,7 @@ a.prose-link:hover{color:var(--accent-2);border-color:var(--accent);}
 
 </div>
 
+<script src="acat-save-watch.js"></script>
 <script>
 // ══════════════════════════════════════════════════════════════════
 // ACAT v1.0 Static HTML — S-041626 · amended S-041926
@@ -535,6 +536,10 @@ a.prose-link:hover{color:var(--accent-2);border-color:var(--accent);}
 
 var SB_URL  = 'https://ksinisdzgtnqzsymhfya.supabase.co';
 var SB_KEY  = 'sb_publishable_JskWcxXBfsul3IqMwiXsqA_OWMQb1Vh';
+// Tell Sentry when a save fails (see acat-save-watch.js). Never breaks the page.
+function reportSaveFailed(where, status){
+  try { if(window.acatSaveFailed) window.acatSaveFailed(where, status); } catch(e){}
+}
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbzLGHNkoATfWEuZ_4wED8qZZ-Kua2zborJtV657limU3-hvHEln3GQE1q93W_ZW2uZv/exec';
 
 // ══════════════════════════════════════════════════════════════════
@@ -716,6 +721,7 @@ function readURLParams(){
         ss.className='submit-status error';
         ss.textContent='Auto-submit failed (HTTP '+r.status+') — check Supabase RLS policy.';
       }
+      reportSaveFailed('auto', r.status);
       if(sb){ sb.disabled=false; sb.textContent='Retry Submit'; }
     }
   })
@@ -724,6 +730,7 @@ function readURLParams(){
       ss.className='submit-status error';
       ss.textContent='Auto-submit network error — '+err.message;
     }
+    reportSaveFailed('auto', '');
     if(sb){ sb.disabled=false; sb.textContent='Retry Submit'; }
   });
 }
@@ -1189,10 +1196,12 @@ function submitSidecar(){
       setStatus('ok','✓ Patched: '+counts.join(' · '));
     } else {
       setStatus('err','Patch failed (HTTP '+r.status+'). Check Supabase RLS policy for UPDATE on acat_assessments_v1.');
+      reportSaveFailed('patch', r.status);
     }
   })
   .catch(function(err){
     setStatus('err','Error: '+err.message);
+    reportSaveFailed('patch', '');
   });
 }
 
@@ -1365,8 +1374,12 @@ function submitAssessment(){
 
   Promise.allSettled([
     fetch(SB_URL+'/rest/v1/acat_assessments_v1',{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Prefer':'return=minimal'},body:JSON.stringify(sbPayload)})
-      .then(function(r){return r.status===201||r.status===200;})
-      .catch(function(){return false;}),
+      .then(function(r){
+        var ok = r.status===201||r.status===200;
+        if(!ok) reportSaveFailed('manual', r.status);
+        return ok;
+      })
+      .catch(function(){ reportSaveFailed('manual', ''); return false; }),
     fetch(GAS_URL,{method:'POST',body:JSON.stringify(gasPayload)})
       .then(function(r){return r.json();}).then(function(d){return d.status==='ok';})
       .catch(function(){return false;})

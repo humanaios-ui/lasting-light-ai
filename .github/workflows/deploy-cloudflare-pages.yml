@@ -39,6 +39,13 @@ jobs:
           VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN }}  # optional; unset = no error reports
           VITE_SENTRY_RELEASE: ${{ github.sha }}
 
+      - name: Put Sentry key into the ACAT save watch
+        # Fills the placeholders in dist/acat-save-watch.js. Unset key = placeholder stays = no reports.
+        run: node scripts/fill-acat-save-watch.mjs dist/acat-save-watch.js
+        env:
+          ACAT_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN }}
+          ACAT_SENTRY_RELEASE: ${{ github.sha }}
+
       - name: Deploy to Cloudflare Pages
         run: |
           npm install -g wrangler
