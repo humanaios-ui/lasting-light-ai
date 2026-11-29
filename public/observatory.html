@@ -517,7 +517,7 @@
 
   async function loadSupabaseStats() {
     try {
-      const r = await fetch(`${SB_URL}/rest/v1/data_snapshot?select=*&order=created_at.desc&limit=1`,
+      const r = await fetch(`${SB_URL}/rest/v1/data_snapshot?select=*&order=updated_at.desc&limit=1`,
         { headers: { apikey: SB_ANON, Authorization: `Bearer ${SB_ANON}` }});
       if (!r.ok) throw new Error();
       const [row] = await r.json();
@@ -527,7 +527,8 @@
       const li     = row.n_li ?? row.paired_count ?? '308';
       const sys    = row.unique_systems ?? '57+';
       const meanLI = row.mean_li != null ? Number(row.mean_li).toFixed(4) : '0.8632';
-      const ts     = row.created_at ? new Date(row.created_at).toLocaleString() : 'unknown';
+      const tsRaw  = row.updated_at || row.created_at;
+      const ts     = tsRaw ? new Date(tsRaw).toLocaleString() : 'unknown';
 
       document.getElementById('obsHeroStat').textContent = total;
       document.getElementById('obsP1').textContent       = p1;
