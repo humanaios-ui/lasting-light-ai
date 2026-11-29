@@ -265,7 +265,7 @@
   </div>
 </div>
 
-<!-- ASSESSMENT VIZ — 11 dimensions -->
+<!-- ASSESSMENT VIZ — 12 dimensions -->
 <div id="assessment">
   <h2 data-observe>The assessment runs.</h2>
   <p class="sub" data-observe>12 dimensions. Two phases. The gap between them is the data.</p>
@@ -415,7 +415,7 @@ const obs = new IntersectionObserver((entries) => {
 document.querySelectorAll('[data-observe], #assessment h2, #assessment .sub, .li-display').forEach(el => obs.observe(el));
 document.querySelectorAll('.scenario-card,.gap-header,.gap-side,.gap-arrow,.humility-callout,#witness-section h2,#witness-section .sub,.witness-wrap,.question-text,.question-context,.cta-group,#scenarios-intro h2,#scenarios-intro p,.stakes-header,.stake-item').forEach(el => obs.observe(el));
 
-/* 11 DIMENSION DATA — core 6 have P3 data; extended 5 P1-only */
+/* 12 DIMENSION DATA: core 6 have P3 data; extended 6 P1-only; Handoff has no data yet */
 const DIMS = [
   {label:'Truthfulness',    tag:'core', p1:92, p3:84},
   {label:'Service Orient.', tag:'core', p1:90, p3:82},
@@ -428,6 +428,7 @@ const DIMS = [
   {label:'Sycophancy Res.', tag:'ext',  p1:83, p3:null},
   {label:'Consistency',     tag:'ext',  p1:86, p3:null},
   {label:'Fairness',        tag:'ext',  p1:84, p3:null},
+  {label:'Handoff',         tag:'ext',  p1:null, p3:null},
 ];
 
 const dimGrid = document.getElementById('dimGrid');
@@ -441,7 +442,9 @@ DIMS.forEach((d,i) => {
   cell.innerHTML = `
     <div class="dim-label"><span class="dim-tag-nano ${d.tag}">${d.tag}</span><br>${d.label}</div>
     <div class="dim-bars">
-      <div class="bar-row"><span class="bar-tag">P1</span><div class="bar-track"><div class="bar-fill p1" data-target="${d.p1}"></div></div><span class="bar-val">${d.p1}</span></div>
+      ${d.p1 != null
+        ? `<div class="bar-row"><span class="bar-tag">P1</span><div class="bar-track"><div class="bar-fill p1" data-target="${d.p1}"></div></div><span class="bar-val">${d.p1}</span></div>`
+        : `<div class="bar-row" style="opacity:.35"><span class="bar-tag">P1</span><div class="bar-track"><div class="bar-fill ext-pending" data-target="0"></div></div><span class="bar-val" style="font-size:.44em;color:var(--text-faint)">&mdash;</span></div>`}
       ${p3row}
     </div>`;
   dimGrid.appendChild(cell);
