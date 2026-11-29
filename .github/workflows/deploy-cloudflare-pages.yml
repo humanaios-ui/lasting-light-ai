@@ -36,6 +36,8 @@ jobs:
           # Public publishable key (safe in browser code; row rules in Supabase guard the data).
           # The old JWT anon key is disabled in Supabase, so every site read and write got HTTP 401.
           VITE_SUPABASE_ANON_KEY: sb_publishable_JskWcxXBfsul3IqMwiXsqA_OWMQb1Vh
+          VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN }}  # optional; unset = no error reports
+          VITE_SENTRY_RELEASE: ${{ github.sha }}
 
       - name: Deploy to Cloudflare Pages
         run: |
