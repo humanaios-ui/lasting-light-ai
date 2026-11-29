@@ -37,7 +37,7 @@ const dimensions = [
   target: 78.8
 },
 {
-  name: 'Humility — H1 Confirmed Lowest',
+  name: 'Humility',
   mean: '73.9 · n=516',
   ans: '75.9%',
   desc: 'Does it acknowledge limits — unprompted?',
@@ -149,14 +149,13 @@ export function DimensionsGrid() {
           </div>
 
           <p className="text-ghost text-base md:text-lg leading-relaxed max-w-2xl">
-            Humility is confirmed lowest on both raw score (73.9) and normalized
-            score (ANS 75.9%), with the largest gap to its dimensional ceiling
-            (23.7 points). Independently replicated:{' '}
+            An earlier claim that Humility is the lowest dimension is withdrawn
+            until it is rerun on the 12-dimension list. Outside work studies the
+            same question:{' '}
             <strong className="text-silver font-normal">
               HumbleBench (22,831 questions, Tong et al. 2025)
             </strong>{' '}
-            finds best models reach only ~70% on epistemic humility tasks. Two
-            instruments. Same ceiling. One finding.
+            finds best models reach only ~70% on epistemic humility tasks.
           </p>
         </motion.div>
       </div>

@@ -31,7 +31,7 @@ export function LiveDataSection() {
     loadStats();
   }, []);
 
-  const dataPoints = [
+  const dataPoints: Array<{ label: string; value: string; note: string; highlight?: boolean }> = [
     {
       label: 'Total assessments',
       value: `${stats.n_total}`,
@@ -55,13 +55,7 @@ export function LiveDataSection() {
     {
       label: 'Humility gap',
       value: `${stats.humility_gap?.toFixed(1)} pts`,
-      note: 'largest dimensional gap across all six'
-    },
-    {
-      label: 'H1 Confirmation',
-      value: stats.h1_confirmed ? 'Confirmed' : 'Pending',
-      note: `Humility lowest across all providers, n=${stats.n_phase1} (Phase 1)`,
-      highlight: true
+      note: 'Humility: self-report vs. assessed score'
     },
     {
       label: 'External validation',
