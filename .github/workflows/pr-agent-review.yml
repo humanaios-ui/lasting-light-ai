@@ -1,0 +1,118 @@
+name: PR-Agent independent review (GPT on Azure)
+
+# Purpose: a second reviewer that is NOT Claude (OpenAI GPT on Night's Azure
+# credits), so PRs stop waiting on CodeRabbit's free slot.
+# Night said yes on 2026-11-29: $25 on Azure credits. The $25 is a budget
+# ALERT (email), not a hard stop; the guards below are what limit spend.
+# Role recorded in humanaios-ui/operations z1-inbox/2026-11-29/Q-PR-AGENT-REVIEWER-01.md.
+# This website copy: Night said yes on 2026-11-29 to the same reviewer here,
+# sharing one 50-run monthly ceiling with the operations copy.
+#
+# Cost guards (all must hold before any model call):
+#   1. Runs only when a PR comment starts with "/review".
+#   2. Only the repo owner, org members or collaborators can start it, and
+#      only on a PR whose author is one of them. Public repo: outsiders can
+#      neither spend the credit nor plant instructions for the model.
+#   3. Switches itself off after 2026-12-30 (Azure ledger rule: nothing runs
+#      on the credit after Dec 30; the credit ends Jan 2).
+#   4. Hard usage ceiling: at most 50 model runs per calendar month, shared
+#      with the operations copy (counted from both workflows' run history;
+#      the 51st is refused before any model call). One run at a time across the whole repo. Input capped at
+#      32,000 tokens per call; 10-minute job timeout. Azure deployment rate
+#      limit: 20,000 tokens per minute.
+#   5. Azure side: $25 budget ALERT (email) on resources tagged
+#      task=pr-agent-reviewer. It warns; it does not stop spending.
+# PR-Agent's own labels ("Review effort", "Possible security concern") are off.
+#
+# Tool: PR-Agent (github.com/The-PR-Agent/pr-agent), MIT license.
+# Image pinned by digest: pragent/pr-agent:0.50.0-github_action.
+# PR-Agent reads the PR through the GitHub API; it does not check out or run
+# PR code.
+# Running list: humanaios-ui/operations docs/RUNNING.md, section 1.
+# Needs repo secret AZURE_OPENAI_KEY (Night adds it); without it the job skips.
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-agent-reviewer
+  cancel-in-progress: false
+
+jobs:
+  pr_agent_review:
+    if: >-
+      github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, '/review') &&
+      github.event.sender.login != 'github-actions[bot]' &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - name: Off-date and monthly ceiling guard
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHARED_REPO: humanaios-ui/operations
+          MONTHLY_CEILING: "50"
+          HAS_KEY: ${{ secrets.AZURE_OPENAI_KEY != '' }}
+        run: |
+          set -euo pipefail
+          if [[ "$HAS_KEY" != "true" ]]; then
+            echo "Repo secret AZURE_OPENAI_KEY is not set. Not calling the model."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          today="$(date -u +%Y-%m-%d)"
+          if [[ "$today" > "2026-12-30" ]]; then
+            echo "PR-Agent reviewer is past its off-date (2026-12-30). Not calling the model."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          since="$(date -u +%Y-%m-01)"
+          # Runs of this workflow this month whose job got past the trigger
+          # filter (success or failure). Skipped runs never reached the model.
+          # total_count is exact even when most runs are skipped comment events.
+          # Counts runs in this repo and in the operations copy: one shared cap.
+          count() {
+            gh api "repos/$1/actions/workflows/pr-agent-review.yml/runs?created=%3E%3D${since}&status=$2&per_page=1" --jq '.total_count'
+          }
+          used=$(( $(count "$REPO" success) + $(count "$REPO" failure) + $(count "$SHARED_REPO" success) + $(count "$SHARED_REPO" failure) ))
+          echo "Model runs this month before this one: ${used} of ${MONTHLY_CEILING}"
+          if (( used >= MONTHLY_CEILING )); then
+            echo "Monthly ceiling reached. Not calling the model."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: PR-Agent review (GPT on Azure)
+        if: steps.gate.outputs.ok == 'true'
+        uses: docker://pragent/pr-agent@sha256:548e894a88071180832b2f4233f734d0acd0db1a879e2fcbaa70bac8b8372ebe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENAI_KEY: ${{ secrets.AZURE_OPENAI_KEY }}
+          OPENAI.API_TYPE: "azure"
+          OPENAI.API_VERSION: "2025-04-01-preview"
+          OPENAI.API_BASE: "https://haios-prreview-f945ccaf.openai.azure.com/"
+          OPENAI.DEPLOYMENT_ID: "pr-review"
+          # Matches the Azure readback of deployment pr-review: gpt-5.4, version 2026-03-05.
+          config.model: "gpt-5.4"
+          config.fallback_models: '[]'
+          config.max_model_tokens: "32000"
+          config.reasoning_effort: "low"
+          pr_reviewer.enable_review_labels_effort: "false"
+          pr_reviewer.enable_review_labels_security: "false"
+          github_action_config.auto_review: "false"
+          github_action_config.auto_describe: "false"
+          github_action_config.auto_improve: "false"
