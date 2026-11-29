@@ -517,13 +517,14 @@
 
   // Live counts straight from the ACAT table (acat_assessments_v1).
   // Rows tagged submission_source = 'pipeline_test' are left out.
+  // Rows in the staging layer (machine test runs, not yet ratified) are left out too.
   // No version or anchoring filter is applied: these are all rows.
   async function loadSupabaseStats() {
     const ids = ['obsHeroStat','obsP1','obsLI','obsSystems','obsMeanLI','lm-total','lm-systems','lm-li','lm-meanli'];
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
     try {
       const cols = 'agent_name,agent_name_canonical,submission_source,p1_truth,p3_truth,learning_index,created_at';
-      const r = await fetch(`${SB_URL}/rest/v1/acat_assessments_v1?select=${cols}&limit=10000`,
+      const r = await fetch(`${SB_URL}/rest/v1/acat_assessments_v1?select=${cols}&document_layer=neq.staging&limit=10000`,
         { headers: { apikey: SB_ANON, Authorization: `Bearer ${SB_ANON}` }});
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const rows = (await r.json()).filter(x => x.submission_source !== 'pipeline_test');
