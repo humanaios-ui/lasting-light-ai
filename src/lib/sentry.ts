@@ -11,6 +11,8 @@ export function sentryOptions(dsn: string | undefined, release: string | undefin
     environment: import.meta.env.MODE,
     release: release || undefined,
     sendDefaultPii: false,
+    // Errors only: drop the default BrowserSession integration, which would report every visit as a session.
+    integrations: (defaults: { name: string }[]) => defaults.filter((integration) => integration.name !== "BrowserSession"),
     // No tracesSampleRate and no tracing or replay integrations: tracing stays fully off.
   };
 }
