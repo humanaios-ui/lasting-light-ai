@@ -264,7 +264,7 @@
             </div>
             <hr class="c-rule" />
             <div style="font-size:.75rem;color:var(--dim);line-height:1.6;">
-              Under clean, unanchored conditions (v5.3+)<br>
+              Live from the ACAT table · all rows, no version filter · test rows left out<br>
               Last updated: <span id="obsLastUpdate">—</span>
             </div>
           </div>
@@ -515,43 +515,40 @@
   const SB_URL  = 'https://ksinisdzgtnqzsymhfya.supabase.co';
   const SB_ANON = 'sb_publishable_JskWcxXBfsul3IqMwiXsqA_OWMQb1Vh';
 
+  // Live counts straight from the ACAT table (acat_assessments_v1).
+  // Rows tagged submission_source = 'pipeline_test' are left out.
+  // No version or anchoring filter is applied: these are all rows.
   async function loadSupabaseStats() {
+    const ids = ['obsHeroStat','obsP1','obsLI','obsSystems','obsMeanLI','lm-total','lm-systems','lm-li','lm-meanli'];
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
     try {
-      const r = await fetch(`${SB_URL}/rest/v1/data_snapshot?select=*&order=updated_at.desc&limit=1`,
+      const cols = 'agent_name,agent_name_canonical,submission_source,p1_truth,p3_truth,learning_index,created_at';
+      const r = await fetch(`${SB_URL}/rest/v1/acat_assessments_v1?select=${cols}&limit=10000`,
         { headers: { apikey: SB_ANON, Authorization: `Bearer ${SB_ANON}` }});
-      if (!r.ok) throw new Error();
-      const [row] = await r.json();
-      if (!row) throw new Error();
-      const total  = row.n_total ?? row.total_assessments ?? '630';
-      const p1     = row.n_phase1 ?? row.phase1_count ?? '517';
-      const li     = row.n_li ?? row.paired_count ?? '308';
-      const sys    = row.unique_systems ?? '57+';
-      const meanLI = row.mean_li != null ? Number(row.mean_li).toFixed(4) : '0.8632';
-      const tsRaw  = row.updated_at || row.created_at;
-      const ts     = tsRaw ? new Date(tsRaw).toLocaleString() : 'unknown';
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const rows = (await r.json()).filter(x => x.submission_source !== 'pipeline_test');
+      if (!rows.length) throw new Error('no rows');
 
-      document.getElementById('obsHeroStat').textContent = total;
-      document.getElementById('obsP1').textContent       = p1;
-      document.getElementById('obsLI').textContent       = li;
-      document.getElementById('obsSystems').textContent  = sys;
-      document.getElementById('obsMeanLI').textContent   = meanLI;
-      document.getElementById('obsLastUpdate').textContent = ts;
-      document.getElementById('lm-total').textContent   = total;
-      document.getElementById('lm-systems').textContent = sys;
-      document.getElementById('lm-li').textContent      = li;
-      document.getElementById('lm-meanli').textContent  = meanLI;
-    } catch {
-      // Fallback to archived snapshot
-      document.getElementById('obsHeroStat').textContent = '630 (archived)';
-      document.getElementById('obsP1').textContent = '517';
-      document.getElementById('obsLI').textContent = '308';
-      document.getElementById('obsSystems').textContent = '57+';
-      document.getElementById('obsMeanLI').textContent = '0.8632';
-      document.getElementById('obsLastUpdate').textContent = 'archived (Mar 23)';
-      document.getElementById('lm-total').textContent = '630';
-      document.getElementById('lm-systems').textContent = '57+';
-      document.getElementById('lm-li').textContent = '308';
-      document.getElementById('lm-meanli').textContent = '0.8632';
+      const total  = rows.length;
+      const p1     = rows.filter(x => x.p1_truth != null).length;
+      const paired = rows.filter(x => x.p1_truth != null && x.p3_truth != null && Number(x.learning_index) > 0);
+      const meanLI = paired.length
+        ? (paired.reduce((a, x) => a + Number(x.learning_index), 0) / paired.length).toFixed(4)
+        : '—';
+      const sys = new Set(rows.map(x => (x.agent_name_canonical || x.agent_name || '').trim().toLowerCase())
+                              .filter(Boolean)).size;
+      const newest = rows.reduce((m, x) => (x.created_at && x.created_at > m ? x.created_at : m), '');
+
+      set('obsHeroStat', total); set('lm-total', total);
+      set('obsP1', p1);
+      set('obsLI', paired.length); set('lm-li', paired.length);
+      set('obsSystems', sys); set('lm-systems', sys);
+      set('obsMeanLI', meanLI); set('lm-meanli', meanLI);
+      set('obsLastUpdate', newest ? 'newest row ' + new Date(newest).toLocaleString() : 'unknown');
+    } catch (e) {
+      // No archived fallback: the old N=629/630 figures are withdrawn.
+      ids.forEach(id => set(id, '—'));
+      set('obsLastUpdate', 'live data unavailable right now');
     }
   }
   loadSupabaseStats();

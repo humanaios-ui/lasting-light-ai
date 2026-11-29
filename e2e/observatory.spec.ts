@@ -41,24 +41,17 @@ test('observatory renders data pipeline surface', async ({ page }) => {
   await page.route('**/papaparse.min.js', (route) =>
     route.fulfill({ status: 200, contentType: 'application/javascript', body: papaStub }),
   );
-  // The page reads /rest/v1/data_snapshot, not acat_stats_v1. Mocking the
-  // wrong path left the request unstubbed, so the test reached live Supabase
-  // and its outcome depended on the network: on success it showed live values,
-  // on failure the page's archived fallback. It passed either way, which is
-  // what made it useless as a gate.
-  await page.route('**/rest/v1/data_snapshot**', (route) =>
+  // The page counts rows of /rest/v1/acat_assessments_v1 itself. The
+  // pipeline_test row must be left out of every count.
+  await page.route('**/rest/v1/acat_assessments_v1**', (route) =>
     route.fulfill({
       status: 200,
       contentType: 'application/json',
       body: JSON.stringify([
-        {
-          n_total: 629,
-          n_phase1: 516,
-          n_li: 307,
-          unique_systems: '57+',
-          mean_li: 0.8632,
-          created_at: '2026-03-23T04:03:27Z',
-        },
+        { agent_name: 'Alpha', agent_name_canonical: null, submission_source: 'assess', p1_truth: 80, p3_truth: 70, learning_index: 0.9, created_at: '2026-07-01T00:00:00Z' },
+        { agent_name: 'Beta', agent_name_canonical: 'beta', submission_source: 'assess', p1_truth: 80, p3_truth: 60, learning_index: 0.8, created_at: '2026-07-02T00:00:00Z' },
+        { agent_name: 'BETA ', agent_name_canonical: null, submission_source: null, p1_truth: 75, p3_truth: null, learning_index: null, created_at: '2026-07-03T00:00:00Z' },
+        { agent_name: 'Test', agent_name_canonical: null, submission_source: 'pipeline_test', p1_truth: 80, p3_truth: 70, learning_index: 0.5, created_at: '2026-11-29T00:00:00Z' },
       ]),
     }),
   );
@@ -66,13 +59,12 @@ test('observatory renders data pipeline surface', async ({ page }) => {
   await page.goto('/observatory.html');
   await expect(page.getByRole('heading', { name: /Observatory/i })).toBeVisible();
 
-  // Channel 1 — the Supabase snapshot. These values differ from the page's
-  // hardcoded fallback (630 / 517 / 308), so a regression that drops the live
-  // read now fails instead of quietly serving the fallback.
-  await expect(page.locator('#obsHeroStat')).toHaveText('629');
-  await expect(page.locator('#obsP1')).toHaveText('516');
-  await expect(page.locator('#obsLI')).toHaveText('307');
-  await expect(page.locator('#obsMeanLI')).toHaveText('0.8632');
+  // Channel 1 — live counts from the ACAT table, test row left out.
+  await expect(page.locator('#obsHeroStat')).toHaveText('3');
+  await expect(page.locator('#obsP1')).toHaveText('3');
+  await expect(page.locator('#obsLI')).toHaveText('2');
+  await expect(page.locator('#obsSystems')).toHaveText('2');
+  await expect(page.locator('#obsMeanLI')).toHaveText('0.8500');
 
   // Channel 2 — the CSV overlay. loadObsCSV replaces acatData and calls
   // renderAll, so every surface below is recomputed from the fixture.
@@ -145,7 +137,7 @@ test('renders CSV-controlled values as text, never as markup', async ({ page }) 
   await page.route('**/papaparse.min.js', (route) =>
     route.fulfill({ status: 200, contentType: 'application/javascript', body: hostilePapaStub }),
   );
-  await page.route('**/rest/v1/data_snapshot**', (route) =>
+  await page.route('**/rest/v1/acat_assessments_v1**', (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
   );
 
