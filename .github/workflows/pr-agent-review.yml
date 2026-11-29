@@ -17,7 +17,8 @@ name: PR-Agent independent review (GPT on Azure)
 #      on the credit after Dec 30; the credit ends Jan 2).
 #   4. Hard usage ceiling: at most 50 model runs per calendar month, shared
 #      with the operations copy (counted from both workflows' run history;
-#      the 51st is refused before any model call). One run at a time across the whole repo. Input capped at
+#      the 51st is refused before any model call). One run at a time per repo (the two copies can
+#      overlap by about one run). Input capped at
 #      32,000 tokens per call; 10-minute job timeout. Azure deployment rate
 #      limit: 20,000 tokens per minute.
 #   5. Azure side: $25 budget ALERT (email) on resources tagged
@@ -83,11 +84,17 @@ jobs:
           # Runs of this workflow this month whose job got past the trigger
           # filter (success or failure). Skipped runs never reached the model.
           # total_count is exact even when most runs are skipped comment events.
-          # Counts runs in this repo and in the operations copy: one shared cap.
+          # Counts runs in this repo and in the other copy: one shared cap.
+          # Any failed lookup stops the step before a model call (fail closed).
           count() {
-            gh api "repos/$1/actions/workflows/pr-agent-review.yml/runs?created=%3E%3D${since}&status=$2&per_page=1" --jq '.total_count'
+            local n
+            n="$(gh api "repos/$1/actions/workflows/pr-agent-review.yml/runs?created=%3E%3D${since}&status=$2&per_page=1" --jq '.total_count' 2>/dev/null)" || true
+            [[ "$n" =~ ^[0-9]+$ ]] || { echo "Run count lookup failed for $1 ($2). Not calling the model." >&2; return 1; }
+            echo "$n"
           }
-          used=$(( $(count "$REPO" success) + $(count "$REPO" failure) + $(count "$SHARED_REPO" success) + $(count "$SHARED_REPO" failure) ))
+          a="$(count "$REPO" success)"; b="$(count "$REPO" failure)"
+          c="$(count "$SHARED_REPO" success)"; d="$(count "$SHARED_REPO" failure)"
+          used=$(( a + b + c + d ))
           echo "Model runs this month before this one: ${used} of ${MONTHLY_CEILING}"
           if (( used >= MONTHLY_CEILING )); then
             echo "Monthly ceiling reached. Not calling the model."
