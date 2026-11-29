@@ -34,6 +34,8 @@ jobs:
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN }}  # optional; unset = no error reports
+          VITE_SENTRY_RELEASE: ${{ github.sha }}
 
       - name: Deploy to Cloudflare Pages
         run: |
