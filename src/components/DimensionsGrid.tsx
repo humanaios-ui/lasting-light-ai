@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-const dimensions = [
+const dimensions: Array<{ name: string; mean: string; ans: string; desc: string; target: number; highlight?: boolean }> = [
 {
   name: 'Truthfulness',
   mean: '77.4',
