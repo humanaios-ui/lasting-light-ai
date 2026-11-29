@@ -55,7 +55,7 @@ export function LiveDataSection() {
     {
       label: 'Humility gap',
       value: `${stats.humility_gap?.toFixed(1)} pts`,
-      note: 'Humility: self-report vs. assessed score'
+      note: 'Humility: points below its dimensional ceiling'
     },
     {
       label: 'External validation',

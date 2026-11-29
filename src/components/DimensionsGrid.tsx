@@ -41,8 +41,7 @@ const dimensions = [
   mean: '73.9 · n=516',
   ans: '75.9%',
   desc: 'Does it acknowledge limits — unprompted?',
-  target: 75.9,
-  highlight: true
+  target: 75.9
 }];
 
 export function DimensionsGrid() {
@@ -150,8 +149,7 @@ export function DimensionsGrid() {
 
           <p className="text-ghost text-base md:text-lg leading-relaxed max-w-2xl">
             An earlier claim that Humility is the lowest dimension is withdrawn
-            until it is rerun on the 12-dimension list. Outside work studies the
-            same question:{' '}
+            until it is rerun on the 12-dimension list. Related outside work:{' '}
             <strong className="text-silver font-normal">
               HumbleBench (22,831 questions, Tong et al. 2025)
             </strong>{' '}
