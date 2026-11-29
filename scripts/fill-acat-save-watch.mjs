@@ -10,7 +10,8 @@ export function fill(text, dsn, release) {
     throw new Error('ACAT_SENTRY_DSN does not look like a Sentry key; left unset.');
   }
   const rel = (release || '').replace(/[^0-9a-zA-Z._-]/g, '');
-  return text.replace('__ACAT_SENTRY_DSN__', key).replace('__ACAT_SENTRY_RELEASE__', rel || '__ACAT_SENTRY_RELEASE__');
+  // Function replacements: no $-pattern surprises in the key.
+  return text.replace('__ACAT_SENTRY_DSN__', () => key).replace('__ACAT_SENTRY_RELEASE__', () => rel || '__ACAT_SENTRY_RELEASE__');
 }
 
 const runAsScript = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;

@@ -35,6 +35,8 @@ test('sends one report with path only, no query or scores', () => {
   assert.equal(event.request.url, 'https://humanaios.ai/assess');
   assert.deepEqual(event.tags, { acat_write: 'failed', acat_save: 'manual', http_status: '401' });
   assert.equal(event.release, 'abc1234');
+  assert.equal(event.sdk.settings.infer_ip, 'never');
+  assert.equal(calls[0].opts.referrerPolicy, 'no-referrer');
 });
 
 test('network error is labeled network', () => {

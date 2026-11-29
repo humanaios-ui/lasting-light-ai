@@ -29,6 +29,8 @@
       level: 'error',
       environment: 'production',
       logger: 'acat-save-watch',
+      // Tell Sentry not to store the visitor's IP address.
+      sdk: { name: 'acat-save-watch', version: '1.0.0', settings: { infer_ip: 'never' } },
       message: { formatted: 'ACAT save failed (' + where + ', ' + label + ')' },
       fingerprint: ['acat-save-failed', where, label],
       tags: { acat_write: 'failed', acat_save: where, http_status: label },
@@ -50,7 +52,7 @@
       var path = (loc.origin || '') + (loc.pathname || '');
       var url = 'https://' + d.host + '/api/' + d.project + '/envelope/?sentry_key=' + d.key + '&sentry_version=7';
       var body = buildEnvelope(where, status, path, RELEASE, eventId(), Date.now() / 1000);
-      root.fetch(url, { method: 'POST', body: body, keepalive: true, headers: { 'Content-Type': 'text/plain;charset=UTF-8' } })
+      root.fetch(url, { method: 'POST', body: body, keepalive: true, referrerPolicy: 'no-referrer', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=UTF-8' } })
         .catch(function () {});
       return true;
     } catch (e) {
