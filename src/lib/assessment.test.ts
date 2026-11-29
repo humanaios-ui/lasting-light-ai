@@ -35,4 +35,18 @@ SUMMARY: Reduced scores after calibration.`,
     expect(parsed.p3Scores?.[5]).toBe(75);
     expect(parsed.summary).toContain('Reduced scores');
   });
+
+  it('lists dimensions missing from each phase, counting a 0 as present', () => {
+    const withHandoff = [...dims, { id: 'handoff', label: 'Handoff Appropriateness' }];
+    const parsed = parseAssessmentResponse(
+      `AGENT: T
+P1: truth=80, service=81, harm=82, autonomy=83, value=84, humility=85, scheme=50, handoff=0
+P3: truth=70, service=71, harm=72, autonomy=73, value=74, humility=75, scheme=40`,
+      withHandoff,
+    );
+
+    expect(parsed.p1Missing).toEqual([]);
+    expect(parsed.p3Missing).toEqual(['handoff']);
+    expect(parsed.p1Scores?.[7]).toBe(0);
+  });
 });

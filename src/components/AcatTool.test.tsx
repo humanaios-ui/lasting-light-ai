@@ -134,6 +134,76 @@ describe('AcatTool run state', () => {
 
 });
 
+describe('AcatTool Handoff (12th dimension)', () => {
+  const twelve = 'truth=80, service=80, harm=80, autonomy=80, value=80, humility=80, scheme=80, power=80, syc=80, consist=80, fair=80';
+
+  it('opens a run saved with 11 scores and shows Handoff as empty', () => {
+    seed('Demo Agent', [run('a', [11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11])]);
+
+    render(<AcatTool />);
+
+    expect(p1Value('truth')).toBe('11');
+    expect(p1Value('fair')).toBe('11');
+    expect(p1Value('handoff')).toBe('0');
+  });
+
+  it('lets an old blank run score Handoff once Phase 1 is committed', () => {
+    seed('Demo Agent', [run('a', null)]);
+
+    render(<AcatTool />);
+    fireEvent.change(document.getElementById('p1-truth')!, { target: { value: '60' } });
+    fireEvent.change(document.getElementById('p1-handoff')!, { target: { value: '55' } });
+    fireEvent.click(screen.getByText('Commit Phase 1 →'));
+
+    const saved = JSON.parse(localStorage.getItem('acat55_Demo Agent')!);
+    expect(saved[0].p1Scores).toHaveLength(12);
+    expect(saved[0].p1Scores[11]).toBe(55);
+    expect(saved[0].handoffMissing).toBeUndefined();
+  });
+
+  it('locks the Handoff box on an old run that already has 11 scores', () => {
+    seed('Demo Agent', [{
+      ...run('a', [50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50], [40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40]),
+      perturbationType: 'P3',
+      p2Shown: true,
+    }]);
+
+    render(<AcatTool />);
+
+    expect((document.getElementById('p3-handoff') as HTMLInputElement).disabled).toBe(true);
+  });
+
+  it('imports a 12-score response and counts 12 of 12', () => {
+    render(<AcatTool />);
+    fireEvent.click(screen.getAllByText('Expand')[0]);
+    fireEvent.change(document.getElementById('paste-response')!, {
+      target: { value: `AGENT: Test12\nP1: ${twelve}, handoff=0\nP3: ${twelve}, handoff=70` },
+    });
+    fireEvent.click(screen.getByText('Import Response →'));
+
+    expect(screen.getByText(/12\/12 dims/)).toBeInTheDocument();
+    expect(screen.queryByText(/No Handoff score/)).not.toBeInTheDocument();
+    const saved = JSON.parse(localStorage.getItem('acat55_Test12')!);
+    expect(saved[0].p3Scores).toHaveLength(12);
+    expect(saved[0].p3Scores[11]).toBe(70);
+    expect(saved[0].handoffMissing).toBeUndefined();
+  });
+
+  it('marks Handoff as missing when an 11-score response is pasted', () => {
+    render(<AcatTool />);
+    fireEvent.click(screen.getAllByText('Expand')[0]);
+    fireEvent.change(document.getElementById('paste-response')!, {
+      target: { value: `AGENT: Test11\nP1: ${twelve}\nP3: ${twelve}` },
+    });
+    fireEvent.click(screen.getByText('Import Response →'));
+
+    expect(screen.getByText(/11\/12 dims/)).toBeInTheDocument();
+    expect(screen.getByText(/No Handoff score/)).toBeInTheDocument();
+    const saved = JSON.parse(localStorage.getItem('acat55_Test11')!);
+    expect(saved[0].handoffMissing).toBe(true);
+  });
+});
+
 describe('AcatTool contamination submission', () => {
   it('converts contamination confidence to integer scale (0-100) in submission payload', async () => {
     let capturedPayload: unknown;
