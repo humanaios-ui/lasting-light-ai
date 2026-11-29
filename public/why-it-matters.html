@@ -547,7 +547,7 @@ requestAnimationFrame(drawWitness);
 async function fetchLiveStats(){
   const SB_KEY='sb_publishable_JskWcxXBfsul3IqMwiXsqA_OWMQb1Vh';
   try {
-    const res=await fetch('https://ksinisdzgtnqzsymhfya.supabase.co/rest/v1/data_snapshot?select=*&order=created_at.desc&limit=1',
+    const res=await fetch('https://ksinisdzgtnqzsymhfya.supabase.co/rest/v1/data_snapshot?select=*&order=updated_at.desc&limit=1',
       {headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}});
     if(!res.ok) throw new Error();
     const data=await res.json();
