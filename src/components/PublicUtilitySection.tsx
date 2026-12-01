@@ -1,5 +1,6 @@
 /* FDS: F3-Component | Z1 draft, operations #1507 */
 import { useEffect, useState } from 'react';
+import { ResearchRooms } from './ResearchRooms';
 
 const entries = [
   { name: 'Observe', description: 'Check global system observations at their source.', href: 'https://worldmonitor.app/', state: 'External resource' },
@@ -65,6 +66,7 @@ export function PublicUtilitySection() {
             </a>
           ))}
         </nav>
+        <ResearchRooms />
         <div className="mt-8 rounded-xl border border-[#554831] bg-[#1d1915]/90 p-5 md:p-7">
           <p className="font-mono text-xs text-accent-amber">RESEARCH SPOTLIGHT · HISTORICAL RESEARCH STATE</p>
           <h2 className="text-2xl text-white mt-2">Global system observability</h2>
