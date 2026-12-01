@@ -58,10 +58,10 @@ export function PublicUtilitySection() {
         <p className="text-silver mt-4">Choose an action. Inspect the evidence. Decide for yourself.</p>
         <nav aria-label="Public utilities" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-8">
           {entries.map(entry => (
-            <a key={entry.name} href={entry.href} className="block rounded-xl border border-[#554831] bg-[#1d1915]/90 p-5 hover:border-[#d4a04a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d4a04a]">
+            <a key={entry.name} href={entry.href} aria-label={`${entry.name} — ${entry.state}`} aria-describedby={`utility-description-${entry.name.toLowerCase()}`} className="block rounded-xl border border-[#554831] bg-[#1d1915]/90 p-5 hover:border-[#d4a04a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d4a04a]">
               <span className="block text-xs text-accent-amber font-mono">{entry.state}</span>
               <span className="block text-xl text-white mt-2">{entry.name} <span aria-hidden="true">↗</span></span>
-              <span className="block text-sm text-silver mt-2">{entry.description}</span>
+              <span id={`utility-description-${entry.name.toLowerCase()}`} className="block text-sm text-silver mt-2">{entry.description}</span>
             </a>
           ))}
         </nav>

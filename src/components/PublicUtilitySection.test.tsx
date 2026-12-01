@@ -6,7 +6,7 @@ describe('PublicUtilitySection', () => {
     render(<PublicUtilitySection />);
     const nav = screen.getByRole('navigation', {name: 'Public utilities'});
     expect(nav.querySelectorAll('a')).toHaveLength(6);
-    expect(screen.getByRole('link', {name: /external resource observe/i})).toHaveAttribute('href','https://worldmonitor.app/');
+    expect(screen.getByRole('link', {name: 'Observe — External resource'})).toHaveAttribute('href','https://worldmonitor.app/');
     expect(screen.getByText(/not live telemetry/i)).toBeInTheDocument();
   });
   it('retains the same uncertainty across presentations', () => {
