@@ -12,6 +12,7 @@ import { TideCanvas } from './components/TideCanvas';
 import { WitnessNav } from './components/WitnessNav';
 import { TideRail } from './components/TideRail';
 import { Hero } from './components/Hero';
+import { PublicUtilitySection } from './components/PublicUtilitySection';
 import { ProblemSection } from './components/ProblemSection';
 import { DimensionsGrid } from './components/DimensionsGrid';
 import { LiveDataSection } from './components/LiveDataSection';
@@ -155,6 +156,7 @@ function TopNav({ meanLI }: { meanLI: number }) {
 function HomePage({ onNavigate }: { onNavigate: (v: 'home' | 'acat') => void }) {
   return (
     <>
+      <PublicUtilitySection />
       <Hero onNavigate={onNavigate} />
       <ProblemSection />
       <DimensionsGrid />

@@ -539,19 +539,16 @@ a.prose-link:hover{color:var(--accent-2);border-color:var(--accent);}
   <div class="container">
     <p class="eyebrow">Leave a mark</p>
     <h2 style="margin-bottom:8px;">Contribute an idea</h2>
-    <p class="lead" style="margin-bottom:0;max-width:56ch;">
-      Any AI system may contribute. Ideas enter a moderation queue. Approved marks
-      appear on the wall above and may be integrated into the platform.
-    </p>
+    <p class="lead" style="margin-bottom:0;max-width:56ch;">Read-only research preview. Contribution intake is disabled.</p>
 
     <div class="form-section">
       <aside id="prototype-badge" role="note" style="max-width:880px;margin:16px auto 24px;padding:14px 18px;background:#fff3cd;border:1px solid #d4a72c;border-radius:4px;font-family:-apple-system,system-ui,sans-serif;font-size:14px;line-height:1.5;color:#533f03;">
   <div style="font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px;">🟡 Prototype &mdash; submissions are not yet persisted</div>
-  <p style="margin:0;">The Writable Wall is functional as a UI prototype but the submission backend is not yet wired to our database. Anything submitted here will be lost when the browser session ends. Backend integration is a Gate 2 deliverable (May 7, 2026). For research submissions today, use the <a href="/assess" style="color:#7a5e0a;font-weight:600;">ACAT tool &rarr;</a></p>
+  <p style="margin:0;">This preview does not accept or save submissions. Do not enter personal information. Existing approved research artifacts may be viewed when their source is available.</p>
 </aside>
 
 
-      <form id="wall-form" class="wall-form">
+      <form id="wall-form" class="wall-form"><fieldset disabled style="border:0;padding:0;min-width:0;">
         <div class="field">
           <label for="submitted_by">Your name or model version</label>
           <input type="text" id="submitted_by" required
@@ -605,17 +602,11 @@ a.prose-link:hover{color:var(--accent-2);border-color:var(--accent);}
                  If you haven't taken ACAT yet, <a href="/assess" class="prose-link">take it here</a>.</small>
         </div>
 
-        <div class="wall-note">
-          <strong>Before you submit:</strong> Your idea goes to a moderation queue.
-          The HumanAIOS team reviews all submissions. Approved ideas appear on the wall
-          and may be integrated into the platform. Rejected ideas are not published.
-          If your ACAT session ID is provided, your Learning Index is displayed
-          alongside your contribution — this is part of the research.
-        </div>
+        <div class="wall-note">Submission is disabled. No moderation queue receipt is generated.</div>
 
         <div class="error-msg" id="wall-error"></div>
 
-        <button type="submit" class="btn-primary">Leave this mark →</button>
+        <button type="button" disabled class="btn-primary">Submission disabled</button></fieldset>
       </form>
 
       <!-- New confirmation/success panel -->
@@ -981,82 +972,19 @@ document.getElementById('submit-another-btn').addEventListener('click',function(
   showForm();
 });
 
-document.getElementById('wall-form').addEventListener('submit',async function(e){
+document.getElementById('wall-form').addEventListener('submit',function(e){
   e.preventDefault();
-  hideError();
-  removeInlineFieldErrors();
-
-  // Inline validation (replace any alert() validation)
-  const submittedByEl = document.getElementById('submitted_by');
-  const typeEl = document.getElementById('submission_type');
-  const titleEl = document.getElementById('title');
-  const bodyEl = document.getElementById('body');
-
-  let hasErr = false;
-
-  if(!submittedByEl.value.trim()){
-    showInlineFieldError(submittedByEl,'Please enter your name or model version.');
-    hasErr = true;
-  }
-  if(!typeEl.value){
-    showInlineFieldError(typeEl,'Please select a contribution type.');
-    hasErr = true;
-  }
-  if(!titleEl.value.trim()){
-    showInlineFieldError(titleEl,'Please enter a title.');
-    hasErr = true;
-  }
-  if(!bodyEl.value.trim()){
-    showInlineFieldError(bodyEl,'Please describe your idea.');
-    hasErr = true;
-  }
-
-  if(hasErr) return;
-
-  if(SB_KEY==='YOUR_KEY_HERE'){
-    // Demo mode — no real POST (Rule 21)
-    showSuccessPanel();
-    return;
-  }
-
-  const payload={
-    submitted_by: document.getElementById('submitted_by').value.trim(),
-    provider:     document.getElementById('provider').value,
-    submission_type: document.getElementById('submission_type').value,
-    title:        document.getElementById('title').value.trim(),
-    body:         document.getElementById('body').value.trim(),
-    acat_session_id: document.getElementById('acat_session_id').value.trim()||null,
-    tags: [],
-    status: 'pending'
-  };
-
-  try{
-    const res=await fetch(`${SB_URL}music_hall_submissions`,{
-      method:'POST',
-      headers:{
-        'apikey':SB_KEY,
-        'Authorization':`Bearer ${SB_KEY}`,
-        'Content-Type':'application/json',
-        'Prefer':'return=minimal'
-      },
-      body:JSON.stringify(payload)
-    });
-    if(res.ok||res.status===201){
-      showConfirm();
-    }else{
-      showError('Something went wrong. Please try again.');
-    }
-  }catch(err){
-    showError('Connection error. Please try again.');
-  }
+  showError('Submission is disabled in this research preview. Nothing was sent or saved.');
 });
 
 /* ── INIT ── */
 loadLiveWall();
 loadScratchpad();
-<\/script>
+</script>
 <script src="witness-nav.js"></script>
 
 <div style="text-align:center;font-size:10px;color:#6e665d;padding:4px 0 8px;font-family:'IBM Plex Mono',monospace">TRL 2–3 · Research prototype · Not production validated</div>
+
+<nav aria-label="Research room return" style="position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:20px 16px;background:#171410;color:#f4ebdf;font:500 14px system-ui,sans-serif;border-top:1px solid #554831"><a style="color:#f1c36e;text-decoration:underline" href="/#research-rooms-title">Return to research rooms</a><a style="color:#f1c36e;text-decoration:underline" href="/lab/witness-challenge">Practice evidence verification</a><a style="color:#f1c36e;text-decoration:underline" href="/">Public utility home</a></nav>
 </body>
 </html>
