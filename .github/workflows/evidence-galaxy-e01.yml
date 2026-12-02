@@ -1,0 +1,25 @@
+name: Evidence Galaxy E0.1 — Witness experience smoke
+on:
+  pull_request:
+    paths:
+      - 'public/evidence-galaxy.html'
+      - 'public/assets/evidence-galaxy/**'
+      - 'src/components/WitnessNav.tsx'
+      - 'src/components/ResearchRooms.tsx'
+      - 'public/witness-nav.js'
+      - 'public/living-pools.html'
+      - 'tests/evidence-galaxy.node.test.mjs'
+      - '.github/workflows/evidence-galaxy-e01.yml'
+permissions:
+  contents: read
+jobs:
+  source-privacy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/evidence-galaxy.node.test.mjs
+      - run: node --check public/witness-nav.js

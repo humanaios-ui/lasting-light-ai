@@ -24,6 +24,7 @@
     { label: null, items: [
       { id:'home', href:'/', name:'Home', desc:'HumanAIOS Witness', icon:'◌' },
       { id:'living-pools', href:'/living-pools.html', name:'Living Pools', desc:'Science, external feedback and corrections', icon:'⬡' },
+      { id:'evidence-galaxy', href:'/evidence-galaxy.html', name:'Evidence Galaxy', desc:'Optional map; no scores or private accounts', icon:'◌' }
       { id:'project-research', href:'/project-research.html', name:'Project Research Map', desc:'Four independent research environments', icon:'⬡' }
     ]},
     { label:'THE SOURCE · EVIDENCE', items:[
