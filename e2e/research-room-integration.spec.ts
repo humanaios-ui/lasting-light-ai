@@ -31,3 +31,35 @@ test('Writable Wall is a read-only preview', async ({page}) => {
   await expect(page.locator('#submitted_by')).toBeDisabled();
   expect(writes).toEqual([]);
 });
+
+test('Garden to Lantern preserves provider selection on labeled embedded examples', async ({page}) => {
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.hostname === '127.0.0.1') return route.continue();
+    if (url.pathname.endsWith('/chart.umd.min.js')) return route.fulfill({
+      contentType:'application/javascript',
+      body:'window.Chart = function(_el, config) { this.data = config.data; this.update = function() {}; };',
+    });
+    if (url.pathname.endsWith('/papaparse.min.js')) return route.fulfill({
+      contentType:'application/javascript',
+      body:'window.Papa = { parse: function(_url, options) { setTimeout(function() { options.error(new Error("offline fixture")); }, 0); } };',
+    });
+    return route.abort();
+  });
+  await page.goto('/');
+  await page.getByRole('link', {name:'Calibration Garden', exact:true}).click();
+  await expect(page.locator('#room-source-status')).toContainText('not current measurements');
+  const provider = page.locator('#providerTableBody tr').filter({hasText:'Anthropic'});
+  await expect(provider).toHaveCount(1);
+  await provider.click();
+  await expect(page).toHaveURL(/lantern-room\.html\?provider=Anthropic/);
+  await expect(page.locator('#room-source-status')).toContainText('not current measurements');
+  await expect(page.locator('#providerName')).toHaveText('Anthropic');
+  await expect(page.locator('#statModels')).toHaveText('4');
+  await page.getByRole('button',{name:'Claude Sonnet 4.5',exact:true}).click();
+  await expect(page.locator('#dimSectionTitle')).toHaveText('Claude Sonnet 4.5');
+  await expect(page.locator('#dimSectionDesc')).toContainText('P1 total: 508');
+  await expect(page.locator('#dimSectionDesc')).toContainText('P3 total: 445');
+  await page.getByRole('link',{name:'Return to research rooms'}).click();
+  await expect(page.getByRole('heading',{name:'One environment. Three research pools.'})).toBeVisible();
+});

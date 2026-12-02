@@ -833,7 +833,7 @@ tr.model-row.selected td { background: rgba(212,160,74,.08); }
 
       // Trace entries
       addTrace(`Session ${SESSION_ID} · Lantern Room opened for ${PROVIDER}`, 'ok');
-      addTrace(`Loaded ${providerData.length} models · source: ${rawData === SEED ? 'seed data' : 'live CSV'}`, 'info');
+      addTrace(`Loaded ${providerData.length} models · source: ${sourceLabel}`, 'info');
       const meanLI = avg(providerData.map(d=>d.li)).toFixed(4);
       addTrace(`${PROVIDER} mean LI: ${meanLI} · ${parseFloat(meanLI) < 0.876 ? 'below' : 'at or above'} dataset mean (0.8632*)`, 'info'); // *under clean, unanchored conditions (ACAT v5.3+)
       addTrace(`⚑ ANCHORING: Phase 3 values may reflect anchoring if calibration stats were embedded in Phase 2 prompt`, 'flag');
