@@ -1,53 +1,26 @@
-# Connected Spaces E0 — public-only route bridge
+# Superseded E0 integration: product homepage and user-prototype boundary
 
-**Operator request:** connect the current Living Room, INTENT-OS, and FLTA to HumanAIOS.ai, reusing existing public link pages, without changing the original reader or publishing private records.
+**Status: HOLD / NOT ADMITTED.** Operator correction, 2026-12-02. Do not merge or deploy the original direct-link proposal in PR #86. No `z2:*` action is implied. The previously implemented prototype files remain in Git history, not in this PR's current tree.
 
-**Scope:** reviewable GitHub branch only. No merge, production deployment, credential use, account creation, family invitation, private profile sync, API write, or publication authorization. `authority_effect=NONE`.
+## Correct ownership and surfaces
 
-## Route and purpose map
+- **HumanAIOS.ai** is the framework-level public Witness-facing interface. It describes methods, verification evidence, governance and confirmed outcomes. It must not present the operator's personal prototypes or private histories as the public products or silently proxy their workspaces.
+- **Heritage Miner / Family Living Room:** dedicated *general homepage* (LDER as local host, public source-linked history) followed by an *individual family user interface*. The operator's Anderson manuscript and photos are the first **user prototype**, not the universal landing screen. Keep this prototype in the Heritage Miner project, not the HumanAIOS framework homepage.
+- **INTENT-OS:** own public product homepage followed by a separate authenticated/locally controlled individual workspace. Keep private data and loopback endpoints outside public HumanAIOS.
+- **FLTA:** own public marketplace homepage followed by guest/artist account interfaces. DRIP is a product-level guide. Do not embed FLTA auth, private portfolios or booking actions in the framework homepage.
+- **Framework Witness / LDER / DRIP:** analogous navigation/evidence assistance at different scopes, but no assistant can approve its own publication, make an identity claim authoritative, or override human consent.
+- **Existing AI Family Rooms on HumanAIOS.ai** remain separate AI research content, not the human genealogy portal.
 
-| Public path | Source | Boundary |
-| --- | --- | --- |
-| `/` | Existing React site, additive `ConnectedSpaces` cards | Existing homepage sections stay in place |
-| `/living-room/index.html` | Exact public HTML/CSS/JS source from `humanaios-ui/heritage-miner` branch `feat/lder-native-treaties-e3`, at `378e9c93fc7e390e5779aeab29b287e2c306234b` | 24 public source-linked history cards; deterministic scripted LDER; only the **four internal links** to the unchanged family reader are rewritten for this host, plus one home link |
-| `/family-story/index.html` | Identical `heritage-miner/site/index.html`, plus unmodified `style.css`, `app.js`, `contribution-warrant.js`, and decorative background at the same pinned source head | Original 1992 scan **not included**; user chooses PDF from device. Drafts remain browser local, export/import is manual |
-| `/ecosystem.html` | Existing HumanAIOS site | INTENT-OS / Resource Miner *public map*. Personal INTENT-OS and local private endpoints **not** exposed |
-| `/funding.html` | Existing HumanAIOS site | Public research overview, not live eligibility or application system |
-| `/flta.html` | New small link-page based on `findlocaltattooartists` README, data model, deployment doc | FLTA project introduction, not an actual signup/upload/booking service. Canonical domain not verified as deployed |
-| `/family-rooms.html` | Existing HumanAIOS site, **untouched** | AI provider research families, **not** human genealogy |
-| `/recording-hall.html` | Existing HumanAIOS site, **untouched** | AI research artifacts |
-| `/the-commons.html` | Existing HumanAIOS site | Human participation overview |
+## Smallest next test
 
-The homepage's `PublicUtilitySection` retains all six existing utilities. Existing `ResearchRooms` now links to these public services under relevant pools without changing names/targets of old rooms.
+1. Keep existing Heritage Miner public Living Room cards, original reader, and drafts unchanged.
+2. Show a neutral, anonymized homepage for Heritage Miner; verify a new visitor can understand the purpose before entering a personal family workspace.
+3. Enter the operator-owned prototype only after deliberate selection and appropriate access. No default exposed profile, links to individual ancestry or lineage claim propagation.
+4. Test local family contribution workflows, export, and human admission without adding a new central database.
+5. Similarly verify the homepage→UI transition within INTENT-OS and FLTA, each using its own deployed surface and local guide.
+6. In HumanAIOS.ai show only **framework evidence** about these studies when admitted; do not cross-link directly into personal interfaces.
+7. Confirm negative tests: no private PDF/GEDCOM/photographs in public Git; no member/agent linkage by user inference; no public login bypass; no self-authorized publication.
 
-## Image / source custody
+**Verified existing work:** The original PR was a functional public-navigation prototype with passing automated checks, but it violated the operator's clarified product/user boundary. Passing code tests did not establish appropriate architecture or permission to deploy.
 
-- Living Room includes 24 previously generated, openly published illustrative WebP images, copied byte-for-byte by Git object content ID from the public `heritage-miner` review branch.
-- Illustrations are **not** photographs of treaty signing, historical reproductions, tribal artifacts, or evidence supporting a historical claim.
-- Public E2 and E3 history JSON fixtures are copied verbatim, including date, source locator, Native perspectives and evidence limitations.
-- The family background is a previously public decorative image, not an original family scan.
-- No raw GEDCOM, 1992 PDF, family photo, uploaded contribution, member contact, private individual relationship, user identity, session, credential, Supabase service role key, or research receipt is published in this change.
-- PUBLIC code can be viewed before merging; user approval remains the condition for publication to a live audience.
-
-## Integration without centralization
-
-- Static navigation is a **real connection for public discovery and browsing**; it is not authenticated cross-app integration.
-- Private INTENT-OS remains local/authenticated; don't show broken localhost links to internet visitors or imply it is usable for public signups.
-- FLTA remains its own Astro application with server/Supabase requirements; do not embed its authenticated flows within the static HumanAIOS site.
-- AI research family rooms remain the current HumanAIOS research view. A future machine/agent portal would need verified actor identity before any activity or lineage claim.
-- Later family sharing, account linking, and global contributions require an independent access-control/consent design and Z2 admission.
-
-## Reproducible checks
-
-```sh
-node --test tests/connected-spaces.node.test.mjs
-npm run lint
-npm run typecheck
-npm run test:run
-npm run build
-npx playwright test e2e/connected-spaces.spec.ts
-```
-
-The Node suite checks all 24 records and 24 images exist, the original family reader's local behavior, homepage links, provider-family separation, and absence of any private family archives. Playwright tests routes and reader navigation at a served origin without calling external data providers.
-
-**Test outcomes need exact-head CI confirmation before claiming completion.** A merged PR is not a user benefit. The first external test is whether a person can move from HumanAIOS.ai into the family room, open a document locally, and return without loss of reader state or unwanted data transfer.
+See Operations #1505 and Heritage Miner issue #2. Keep approval and merge gates unchanged.

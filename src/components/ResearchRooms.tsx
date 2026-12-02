@@ -6,8 +6,6 @@ const pools = [
     { name: 'Research methods', href: '/methods.html', note: 'Methods and instrument limitations.' },
     { name: 'ACAT research', href: '/research.html', note: 'Research record; instrument version reconciliation pending.' },
     { name: 'Global telemetry sources', href: 'https://github.com/humanaios-ui/operations/issues/1506', note: 'Access held; no live global status claim.' },
-    { name: 'INTENT-OS public map', href: '/ecosystem.html', note: 'Public overview; private INTENT-OS accounts and data remain inaccessible.' },
-    { name: 'Resource Miner overview', href: '/funding.html', note: 'Public research only; no private matching or eligibility decisions.' },
   ] },
   { name: 'The Luminarium', purpose: 'Read, compare, visualize and listen to research.', color: '#d4a04a', rooms: [
     { name: 'Observatory', href: '/observatory.html', note: 'Dataset views; counts and instrument versions under reconciliation.' },
@@ -24,9 +22,6 @@ const pools = [
     { name: 'AI Section', href: '/ai-section.html', note: 'Archive of AI-generated creative artifacts.' },
     { name: 'Symbiont', href: '/the-improvisation.html', note: 'Research prototype; simulated interaction is not verified autonomous agency.' },
     { name: 'Writable Wall', href: '/writable-wall.html', note: 'Prototype; submissions do not persist. Do not enter private data.' },
-    { name: 'Family Living Room', href: '/living-room/index.html', note: 'LDER and 24 source-linked historical cards; public read-only preview.' },
-    { name: 'Family Story reader', href: '/family-story/index.html', note: 'Unchanged browser-only family reader; private drafts stay on device.' },
-    { name: 'FLTA project', href: '/flta.html', note: 'Tattoo artist marketplace project; no live sign-up or bookings at this link.' },
   ] },
 ] as const;
 
