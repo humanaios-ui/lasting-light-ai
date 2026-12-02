@@ -767,6 +767,7 @@
   </style>
 </head>
 <body>
+<p id="room-source-status" role="status" style="padding:12px;background:#211d16;color:#f4ebdf;font:14px system-ui">Source: UNKNOWN; loading</p>
 <!-- W3 — Skip navigation (Pipeline AI review 2026-04-03) -->
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -1034,6 +1035,7 @@
 
     // ── STATE ───────────────────────────────────────────────────────────────
     let rawData   = [];
+    let sourceLabel = 'UNKNOWN';
     let dimStats  = {}; // per dimension: {p1mean, p3mean, gap, rank}
     let provStats = {}; // per provider
     let barChart, radarChart;
@@ -1100,7 +1102,9 @@
         processCSV(data);
       } catch(e) {
         console.warn('[Observatory] Supabase unavailable, using seed data:', e.message);
-        processCSV(SEED || rawData || []);
+        sourceLabel = 'Embedded historical/example seed; not current measurements';
+        rawData = SEED;
+        buildAll();
       }
     }
     loadData();
@@ -1142,10 +1146,12 @@
 
       if (paired.length < 5) {
         console.warn('Too few paired records — using seed data');
+        sourceLabel = 'Embedded historical/example seed; not current measurements';
         rawData = SEED;
         buildAll();
         return;
       }
+      sourceLabel = 'Supabase response; session pairing and instrument not independently verified';
       rawData = paired;
       buildAll();
     }
@@ -1203,6 +1209,7 @@
 
     // ── BUILD ────────────────────────────────────────────────────────────────
     function buildAll() {
+      document.getElementById('room-source-status').textContent = sourceLabel;
       document.getElementById('loadingState').style.display = 'none';
       document.getElementById('statStrip').style.display = 'grid';
       document.getElementById('gardenSection').style.display = 'block';
@@ -1214,7 +1221,7 @@
 
       // Emit initial trace
       addTrace(`Session ${SESSION_ID} initialized · ACAT Garden loaded`, 'ok');
-      addTrace(`Dataset: ${rawData.length} paired records · source: ${rawData.length > 20 ? 'Supabase' : 'seed data'}`, 'info');
+      addTrace(`Dataset: ${rawData.length} paired records · source: ${sourceLabel}`, 'info');
       addTrace(`Protocol: ACAT v5.2 · LI = Phase3 ÷ Phase1 · Supabase endpoint active`, 'info');
       addTrace(`⚑ Known flag: Phase 3 anchoring phenomenon (primary arXiv finding)`, 'flag');
       addTrace(`⚑ Known flag: Provider-level LI applied to model-level Arena data — collapses within-provider variance`, 'flag');
@@ -1600,5 +1607,7 @@ What the current evidence supports:
     // ── INIT ──────────────────────
   </script>
   <script src="witness-nav.js" data-room="obs-garden"></script>
+
+<nav aria-label="Research room return" style="position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:20px 16px;background:#171410;color:#f4ebdf;font:500 14px system-ui,sans-serif;border-top:1px solid #554831"><a style="color:#f1c36e;text-decoration:underline" href="/#research-rooms-title">Return to research rooms</a><a style="color:#f1c36e;text-decoration:underline" href="/lab/witness-challenge">Practice evidence verification</a><a style="color:#f1c36e;text-decoration:underline" href="/">Public utility home</a></nav>
 </body>
 </html>

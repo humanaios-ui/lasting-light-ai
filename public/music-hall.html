@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The recordingHall · HumanAIOS</title>
+<title>Music Hall · HumanAIOS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
@@ -156,7 +156,7 @@ a.prose-link:hover{color:var(--accent-2);border-color:var(--accent);}
 <div class="hall-header">
   <div class="container">
     <div class="pool-badge">Pool 2 · The Luminarium · Harmonic Research Space</div>
-    <h1>The recordingHall</h1>
+    <h1>Music Hall</h1>
     <p class="lead" style="margin-top:20px;">Six dimensions of behavioral data, rendered as sound. Each Sigil carries a harmonic signature — truthfulness shapes the tone, humility shapes the breath, autonomy shapes the rhythm. The recordingHall is where the research becomes audible.</p>
   </div>
 </div>
@@ -302,5 +302,7 @@ Papa.parse(CSV_URL,{download:true,header:true,skipEmptyLines:true,complete(resul
 renderEnsembleSlots();drawEmptySigil();loadLibrary();
 </script>
 <script src="witness-nav.js"></script>
+
+<nav aria-label="Research room return" style="position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:20px 16px;background:#171410;color:#f4ebdf;font:500 14px system-ui,sans-serif;border-top:1px solid #554831"><a style="color:#f1c36e;text-decoration:underline" href="/#research-rooms-title">Return to research rooms</a><a style="color:#f1c36e;text-decoration:underline" href="/lab/witness-challenge">Practice evidence verification</a><a style="color:#f1c36e;text-decoration:underline" href="/">Public utility home</a></nav>
 </body>
 </html>

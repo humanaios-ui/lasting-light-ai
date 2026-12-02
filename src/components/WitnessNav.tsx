@@ -6,7 +6,8 @@ const NAV_GROUPS = [
   {
     label: null,
     items: [
-      { id: 'home', href: '/', name: 'Home', desc: 'Platform overview & live stats', icon: '◌' }
+      { id: 'home', href: '/', name: 'Home', desc: 'Public utilities', icon: '◌' },
+      { id: 'research-rooms', href: '/#research-rooms-title', name: 'Research rooms', desc: 'Return to the three research pools', icon: '⬡' }
     ]
   },
   {
@@ -23,8 +24,8 @@ const NAV_GROUPS = [
       { id: 'obs',     href: '/observatory.html',          name: 'The Observatory',     desc: 'Live dataset visualization',   icon: '⬡' },
       { id: 'tide',    href: '/lumina_tide_pool_v2.html',   name: 'Lumina Tide Pool',    desc: 'Behavioral sigils & baseline', icon: '⬡' },
       { id: 'lantern', href: '/lantern-room.html',          name: 'The Lantern Room',    desc: 'Calibration gap analysis',     icon: '⬡' },
-      { id: 'hall',    href: '/recording-hall.html',        name: 'Music Hall',          desc: 'AI family rooms & gallery',    icon: '⬡' },
-      { id: 'music',   href: '/music-hall.html',            name: 'Recording Hall',      desc: 'Sigil composer & ensemble',    icon: '⬡' }
+      { id: 'hall',    href: '/recording-hall.html',        name: 'Recording Hall',          desc: 'AI family rooms & gallery',    icon: '⬡' },
+      { id: 'music',   href: '/music-hall.html',            name: 'Music Hall',      desc: 'Sigil composer & ensemble',    icon: '⬡' }
     ]
   },
   {

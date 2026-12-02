@@ -22,7 +22,7 @@
 
   const NAV_GROUPS = [
     { label: null, items: [
-      { id: 'home', href: 'index.html', name: 'Home', desc: 'Platform overview & live stats', icon: '◌' }
+      { id: 'home', href: '/', name: 'Home', desc: 'Public utilities', icon: '◌' }
     ]},
     { label: 'UNDERSTAND', items: [
       { id: 'how', href: 'how-it-works.html', name: 'How It Works', desc: 'Plain-language ACAT guide', icon: '⬡' },
@@ -32,7 +32,7 @@
     ]},
     { label: 'EXPLORE', items: [
       { id: 'obs', href: 'observatory.html', name: 'The Observatory', desc: 'Live dataset visualization', icon: '⬡' },
-      { id: 'tide', href: 'lumina-tide-pool.html', name: 'The Lumina Tide Pool', desc: 'Behavioral sigils & baseline', icon: '⬡' },
+      { id: 'tide', href: 'lumina_tide_pool_v2.html', name: 'The Lumina Tide Pool', desc: 'Behavioral sigils & baseline', icon: '⬡' },
       { id: 'lantern', href: 'lantern-room.html', name: 'The Lantern Room', desc: 'Calibration gap analysis', icon: '⬡' },
       { id: 'witness', href: 'witness-arena.html', name: 'Witness Arena', desc: 'Observation architecture & epochs', icon: '⬡' }
     ]},

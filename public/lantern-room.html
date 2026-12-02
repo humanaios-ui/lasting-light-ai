@@ -446,6 +446,7 @@ tr.model-row.selected td { background: rgba(212,160,74,.08); }
   </style>
 </head>
 <body>
+<p id="room-source-status" role="status" style="padding:12px;background:#211d16;color:#f4ebdf;font:14px system-ui">Source: UNKNOWN; loading</p>
 <!-- W3 — Skip navigation (Pipeline AI review 2026-04-03) -->
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -717,6 +718,7 @@ tr.model-row.selected td { background: rgba(212,160,74,.08); }
 
     // ── DATA ────────────────────────────────────────────────────────────────
     let rawData = [];
+    let sourceLabel = 'UNKNOWN';
     let providerData = [];
     let selectedModel = null;
     let radarChart = null;
@@ -780,6 +782,7 @@ tr.model-row.selected td { background: rgba(212,160,74,.08); }
         if (!li) return;
         paired.push({ model:key, provider:deriveProvider(key), p1scores:p1.scores, p3scores:p3.scores, p1total:p1.total, p3total:p3.total, li });
       });
+      sourceLabel = paired.length >= 5 ? 'Legacy CSV response; not the Garden’s Supabase source' : 'Embedded historical/example seed; not current measurements';
       rawData = paired.length >= 5 ? paired : SEED;
       init();
     }
@@ -787,11 +790,12 @@ tr.model-row.selected td { background: rgba(212,160,74,.08); }
     Papa.parse(CSV_URL, {
       download: true, header: true,
       complete: r => processCSV(r.data),
-      error: () => { rawData = SEED; init(); }
+      error: () => { sourceLabel = 'Embedded historical/example seed; not current measurements'; rawData = SEED; init(); }
     });
 
     // ── INIT ────────────────────────────────────────────────────────────────
     function init() {
+      document.getElementById('room-source-status').textContent = sourceLabel;
       document.getElementById('loadingState').style.display = 'none';
 
       if (!PROVIDER) {
@@ -1021,5 +1025,7 @@ tr.model-row.selected td { background: rgba(212,160,74,.08); }
 
   </script>
   <script src="witness-nav.js" data-room="lantern"></script>
+
+<nav aria-label="Research room return" style="position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:20px 16px;background:#171410;color:#f4ebdf;font:500 14px system-ui,sans-serif;border-top:1px solid #554831"><a style="color:#f1c36e;text-decoration:underline" href="/#research-rooms-title">Return to research rooms</a><a style="color:#f1c36e;text-decoration:underline" href="/lab/witness-challenge">Practice evidence verification</a><a style="color:#f1c36e;text-decoration:underline" href="/">Public utility home</a></nav>
 </body>
 </html>

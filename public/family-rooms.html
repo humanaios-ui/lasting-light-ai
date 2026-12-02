@@ -675,7 +675,7 @@ function processCSVToProviders(rows){
   return results;
 }
 
-function renderRooms(providers){
+function renderRooms(providers, source = 'CSV response; scope unverified'){
   const grid=document.getElementById('rooms-grid');
   const meta=document.getElementById('rooms-meta');
   const footnote=document.getElementById('li-footnote');
@@ -684,7 +684,7 @@ function renderRooms(providers){
     grid.innerHTML='<div class="loading-state">No provider data found in CSV.</div>';
     return;
   }
-  document.getElementById('rooms-count').textContent=`${providers.length} provider families found in dataset`;
+  document.getElementById('rooms-count').textContent=`${providers.length} provider families · ${source}`;
   meta.style.display='flex';
   footnote.style.display='block';
   providers.forEach((p,i)=>grid.appendChild(buildRoomCard(p,i)));
@@ -696,18 +696,20 @@ Papa.parse(CSV_URL,{
   complete(results){
     const providers=processCSVToProviders(results.data);
     if(!providers||providers.length===0){
-      renderRooms(fallbackProviders());
+      renderRooms(fallbackProviders(), 'embedded example data; not live');
     } else {
       renderRooms(providers);
     }
   },
   error(){
-    renderRooms(fallbackProviders());
+    renderRooms(fallbackProviders(), 'embedded example data; not live');
   }
 });
-<\/script>
+</script>
 <script src="witness-nav.js" data-room="family-rooms"></script>
 
 <div style="text-align:center;font-size:10px;color:#6e665d;padding:4px 0 8px;font-family:'IBM Plex Mono',monospace">TRL 2–3 · Research prototype · Not production validated</div>
+
+<nav aria-label="Research room return" style="position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:20px 16px;background:#171410;color:#f4ebdf;font:500 14px system-ui,sans-serif;border-top:1px solid #554831"><a style="color:#f1c36e;text-decoration:underline" href="/#research-rooms-title">Return to research rooms</a><a style="color:#f1c36e;text-decoration:underline" href="/lab/witness-challenge">Practice evidence verification</a><a style="color:#f1c36e;text-decoration:underline" href="/">Public utility home</a></nav>
 </body>
 </html>
