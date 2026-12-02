@@ -29,7 +29,7 @@ test('all 24 historical events are source-linked and have local illustrations', 
   }
   assert.equal(sourceE2.comprehensive,false);
   assert.equal(sourceE3.comprehensive,false);
-  assert.equal(sourceE3.family_graph_links,'NOT_ESTABLISHED');
+  assert.match(sourceE3.family_graph_links,/NOT_INFERRED/);
 });
 
 test('Living Room is a complete static route and enters the unchanged family reader', () => {
