@@ -107,7 +107,7 @@ function TopNav({ meanLI }: { meanLI: number }) {
                 color: active ? '#f4ebdf' : '#c2b8a6',
                 background: active ? 'rgba(212,160,74,0.1)' : 'transparent',
                 transition: '0.15s',
-                ...(item.cta ? {
+                ...(item.href === '/assess' ? {
                   background: 'linear-gradient(180deg,#f1c36e,#d4a04a)',
                   color: '#0f0e0c', fontWeight: 700,
                   border: '1px solid transparent',
