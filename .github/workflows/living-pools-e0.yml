@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'public/living-pools.html'
+      - 'public/project-research.html'
       - 'public/witness-nav.js'
       - 'public/research.html'
       - 'public/index.html'

@@ -22,3 +22,16 @@ test('mobile Living Pools preserves independent prototypes and readable evidence
   expect(width).toBeLessThanOrEqual(392);
   await expect(page.getByRole('link', { name: 'FLTA project' })).toHaveAttribute('href','https://github.com/humanaios-ui/findlocaltattooartists');
 });
+
+test('four research testbeds are visible without private product access', async ({ page }) => {
+  await page.setViewportSize({ width:390, height:844 });
+  await page.goto('/living-pools.html');
+  await page.getByRole('link', { name: /See how INTENT-OS, FLTA, LLAI and the Family Room/ }).click();
+  await expect(page).toHaveURL(/\/project-research\.html$/);
+  for (const id of ['intent-os','flta','family','llai']) await expect(page.locator('#'+id)).toBeVisible();
+  await expect(page.getByText('NOT TESTED jointly.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'How all four enter the Living Pools' })).toBeVisible();
+  await expect(page.locator('form')).toHaveCount(0);
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(width).toBeLessThanOrEqual(392);
+});
