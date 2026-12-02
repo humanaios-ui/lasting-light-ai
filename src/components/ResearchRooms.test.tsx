@@ -10,10 +10,12 @@ describe('ResearchRooms', () => {
     fireEvent.click(screen.getByRole('button', {name: /The Source/}));
     expect(screen.getByRole('link', {name: 'Global telemetry sources'})).toHaveAttribute('href','https://github.com/humanaios-ui/operations/issues/1506');
     expect(screen.getByText(/access held/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', {name: 'Research and corrections'})).toHaveAttribute('href','/living-pools.html');
     expect(screen.queryByRole('link', {name: 'Music Hall'})).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', {name: /The Commons/}));
     expect(screen.getByRole('link', {name: 'Writable Wall'})).toHaveAttribute('href','/writable-wall.html');
     expect(screen.getByText(/submissions do not persist/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', {name: 'Corrections trail'})).toHaveAttribute('href','/living-pools.html#corrections');
     expect(screen.getByText(/INTENT-OS remains private/i)).toBeInTheDocument();
   });
 });
