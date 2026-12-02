@@ -15,5 +15,12 @@ describe('ResearchRooms', () => {
     expect(screen.getByRole('link', {name: 'Writable Wall'})).toHaveAttribute('href','/writable-wall.html');
     expect(screen.getByText(/submissions do not persist/i)).toBeInTheDocument();
     expect(screen.getByText(/INTENT-OS remains private/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', {name: 'Family Living Room'})).toHaveAttribute('href', '/living-room/index.html');
+    expect(screen.getByRole('link', {name: 'Family Story reader'})).toHaveAttribute('href', '/family-story/index.html');
+    expect(screen.getByRole('link', {name: 'FLTA project'})).toHaveAttribute('href', '/flta.html');
+    fireEvent.click(screen.getByRole('button', {name: /The Source/}));
+    expect(screen.getByRole('link', {name: 'INTENT-OS public map'})).toHaveAttribute('href', '/ecosystem.html');
+    fireEvent.click(screen.getByRole('button', {name: /The Luminarium/}));
+    expect(screen.getByRole('link', {name: 'Family Rooms'})).toHaveAttribute('href', '/family-rooms.html');
   });
 });

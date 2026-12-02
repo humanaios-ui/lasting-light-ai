@@ -13,6 +13,7 @@ import { WitnessNav } from './components/WitnessNav';
 import { TideRail } from './components/TideRail';
 import { Hero } from './components/Hero';
 import { PublicUtilitySection } from './components/PublicUtilitySection';
+import { ConnectedSpaces } from './components/ConnectedSpaces';
 import { ProblemSection } from './components/ProblemSection';
 import { DimensionsGrid } from './components/DimensionsGrid';
 import { LiveDataSection } from './components/LiveDataSection';
@@ -157,6 +158,7 @@ function HomePage({ onNavigate }: { onNavigate: (v: 'home' | 'acat') => void }) 
   return (
     <>
       <PublicUtilitySection />
+      <ConnectedSpaces />
       <Hero onNavigate={onNavigate} />
       <ProblemSection />
       <DimensionsGrid />

@@ -1,0 +1,27 @@
+name: Connected Spaces E0 — public integration boundary
+on:
+  pull_request:
+    paths:
+      - 'public/living-room/**'
+      - 'public/family-story/**'
+      - 'public/flta.html'
+      - 'src/components/ConnectedSpaces*'
+      - 'src/components/ResearchRooms*'
+      - 'src/App.tsx'
+      - 'tests/connected-spaces.node.test.mjs'
+      - 'docs/CONNECTED_SPACES_E0.md'
+      - '.github/workflows/connected-spaces-e0.yml'
+
+permissions:
+  contents: read
+jobs:
+  source-boundary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify the public links, 24-card integrity and data boundary
+        run: node --test tests/connected-spaces.node.test.mjs
