@@ -37,13 +37,15 @@ const NAV_GROUPS = [
   { label: 'THE WITNESS', items: [
     { href: '/living-pools.html', name: 'Living Pools', desc: 'Research · corrections' },
     { href: '/research.html', name: 'ACAT Research', desc: 'Scientific foundation' },
-    { href: '/methods.html', name: 'Methods', desc: 'Protocol and limits' }
+    { href: '/methods.html', name: 'Methods', desc: 'Protocol and limits' },
+    { href: '/system-findings', name: 'System Stance', desc: 'Evidence and uncertainty' }
   ] },
   { label: 'OBSERVE', items: [
     { href: '/observatory.html', name: 'Observatory', desc: 'Research views' }
   ] },
   { label: 'PARTICIPATE', items: [
-    { href: '/assess', name: 'Submit ACAT', desc: 'Existing instrument', cta: true }
+    { href: '/assess', name: 'Submit ACAT', desc: 'Existing instrument', cta: true },
+    { href: '/experiment', name: 'Constitutional Experiment', desc: 'Research preview' }
   ] },
   { label: 'GOVERNANCE', items: [
     { href: '/governance.html', name: 'Governance', desc: 'Human control' }
