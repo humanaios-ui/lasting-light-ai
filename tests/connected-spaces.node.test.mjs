@@ -88,4 +88,8 @@ test('route aliases and main site navigation are additive',()=>{
   assert(nav.includes("name: 'Family Rooms'"));
   assert(nav.includes("name: 'Family Living Room'"));
   assert(nav.includes("name: 'FLTA project'"));
+  const legacy=read('public/index.html');
+  for (const href of ['living-room/index.html', 'family-story/index.html', 'ecosystem.html', 'flta.html']) {
+    assert(legacy.includes('href="'+href+'"'),'missing fallback public-homepage link '+href);
+  }
 });
