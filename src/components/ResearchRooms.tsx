@@ -6,6 +6,7 @@ const pools = [
     { name: 'Research methods', href: '/methods.html', note: 'Methods and instrument limitations.' },
     { name: 'ACAT research', href: '/research.html', note: 'Research record; instrument version reconciliation pending.' },
     { name: 'Research and corrections', href: '/living-pools.html', note: 'Hypotheses, external tests, failures and source-linked correction loop.' },
+    { name: 'Project research map', href: '/project-research.html', note: 'How four independent products test one shared evidence method.' },
     { name: 'Global telemetry sources', href: 'https://github.com/humanaios-ui/operations/issues/1506', note: 'Access held; no live global status claim.' },
   ] },
   { name: 'The Luminarium', purpose: 'Read, compare, visualize and listen to research.', color: '#d4a04a', rooms: [

@@ -23,7 +23,8 @@
   const NAV_GROUPS = [
     { label: null, items: [
       { id:'home', href:'/', name:'Home', desc:'HumanAIOS Witness', icon:'◌' },
-      { id:'living-pools', href:'/living-pools.html', name:'Living Pools', desc:'Science, external feedback and corrections', icon:'⬡' }
+      { id:'living-pools', href:'/living-pools.html', name:'Living Pools', desc:'Science, external feedback and corrections', icon:'⬡' },
+      { id:'project-research', href:'/project-research.html', name:'Project Research Map', desc:'Four independent research environments', icon:'⬡' }
     ]},
     { label:'THE SOURCE · EVIDENCE', items:[
       { id:'how', href:'/how-it-works.html', name:'How It Works', desc:'Plain-language ACAT guide', icon:'⬡' },

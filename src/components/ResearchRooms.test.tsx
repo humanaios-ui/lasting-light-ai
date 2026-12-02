@@ -11,6 +11,7 @@ describe('ResearchRooms', () => {
     expect(screen.getByRole('link', {name: 'Global telemetry sources'})).toHaveAttribute('href','https://github.com/humanaios-ui/operations/issues/1506');
     expect(screen.getByText(/access held/i)).toBeInTheDocument();
     expect(screen.getByRole('link', {name: 'Research and corrections'})).toHaveAttribute('href','/living-pools.html');
+    expect(screen.getByRole('link', {name: 'Project research map'})).toHaveAttribute('href','/project-research.html');
     expect(screen.queryByRole('link', {name: 'Music Hall'})).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', {name: /The Commons/}));
     expect(screen.getByRole('link', {name: 'Writable Wall'})).toHaveAttribute('href','/writable-wall.html');

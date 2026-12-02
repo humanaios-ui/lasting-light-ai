@@ -36,3 +36,8 @@ Based on the current text of Operations #1114 (reconciled December 1, 2026), pub
 
 ## Review gates
 Run checks at exact PR SHA. Inspect every mapped link. Respect the operator's sole approval role: no Z2 labels, no merges, no live publication, no project account connection. This proposal supersedes the direct host model of the earlier PR #86, without attempting to delete independent product code.
+
+
+## Four independent research instruments — 2026-12-02 operator clarification
+
+The framework Witness is not a portal into private product users. Added /project-research.html as a public, source-linked research map. INTENT-OS tests resource matching versus warranted acquisition and use (#588); FLTA tests the distinction between a listing, moderation, request, confirmation and actual service (FLTA README/data-model); Family/LDER tests original-source preservation, genealogical proof and consent (Heritage Miner synthetic DATA_CONTRACT); LLAI/ACAT tests self-report against observed behavior and independent correction (#1114). Every case has a hypothesis, negative control, test method, measured benefit criterion and evidence status. All four pass through existing Source, Luminarium and Commons without combining private databases, accounts or records. Cross-project experiment proposed: same false-completion negative control with four synthetic fixtures, frozen baseline and independent reviewer; no jointly measured result at time of this PR. No new application, database, or publishing rights.

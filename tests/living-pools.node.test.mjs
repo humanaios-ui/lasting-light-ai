@@ -41,3 +41,18 @@ test('existing public rooms are not dropped by navigator reorganization',()=>{
   assert(legacy.includes('href="/living-pools.html"'));
   assert(read('public/research.html').includes('href="/living-pools.html"'));
 });
+
+test('all four project sources and falsifiable claims are visible without user UIs',()=>{
+  const page=read('public/project-research.html');
+  for(const id of ['intent-os','flta','family','llai'])assert(page.includes('id="'+id+'"'));
+  for(const token of ['Research hypothesis','Negative control','Measure','Current standing','UNKNOWN','NOT VERIFIED','UNVERIFIED','NOT TESTED jointly'])
+    assert(page.includes(token),token);
+  for(const path of ['operations/issues/588','findlocaltattooartists','heritage-miner','lasting-light-ai'])
+    assert(page.includes('https://github.com/humanaios-ui/'+path),path);
+  for(const f of [witness,staticNav,pools,read('public/living-pools.html')])
+    assert(f.includes('/project-research.html'));
+  assert(!page.includes('<form'));
+  assert(!page.includes('href="/family-story/index.html"'));
+  assert(!page.includes('href="/living-room/index.html"'));
+  assert(!page.includes('href="/flta.html"'));
+});
