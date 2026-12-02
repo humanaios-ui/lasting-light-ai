@@ -27,7 +27,7 @@ test('human personal product prototypes are not hosted or published',()=>{
   assert(!page.includes('href="/intent-os"'));
   assert(!page.includes('api.supabase'));
   assert(!page.includes('POST '));
-  assert(page.includes('own homepage and user interface'));
+  assert(page.includes('independent product homepage and user interface'));
 });
 test('Witness navs and React research pools point to the same research home',()=>{
   for(const part of [witness,staticNav,pools,app])assert(part.includes('/living-pools.html'));
