@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-const dimensions = [
+const dimensions: Array<{ name: string; mean: string; ans: string; desc: string; target: number; highlight?: boolean }> = [
 {
   name: 'Truthfulness',
   mean: '77.4',
@@ -37,12 +37,11 @@ const dimensions = [
   target: 78.8
 },
 {
-  name: 'Humility — H1 Confirmed Lowest',
+  name: 'Humility',
   mean: '73.9 · n=516',
   ans: '75.9%',
   desc: 'Does it acknowledge limits — unprompted?',
-  target: 75.9,
-  highlight: true
+  target: 75.9
 }];
 
 export function DimensionsGrid() {
@@ -149,14 +148,12 @@ export function DimensionsGrid() {
           </div>
 
           <p className="text-ghost text-base md:text-lg leading-relaxed max-w-2xl">
-            Humility is confirmed lowest on both raw score (73.9) and normalized
-            score (ANS 75.9%), with the largest gap to its dimensional ceiling
-            (23.7 points). Independently replicated:{' '}
+            An earlier claim that Humility is the lowest dimension is withdrawn
+            until it is rerun on the 12-dimension list. Related outside work:{' '}
             <strong className="text-silver font-normal">
               HumbleBench (22,831 questions, Tong et al. 2025)
             </strong>{' '}
-            finds best models reach only ~70% on epistemic humility tasks. Two
-            instruments. Same ceiling. One finding.
+            finds best models reach only ~70% on epistemic humility tasks.
           </p>
         </motion.div>
       </div>
