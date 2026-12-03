@@ -32,6 +32,7 @@
       { id:'why', href:'/why-it-matters.html', name:'Why It Matters', desc:'Research context', icon:'⬡' },
       { id:'method', href:'/methodology.html', name:'For Researchers', desc:'Protocol and limitations', icon:'⬡' },
       { id:'research', href:'/research.html', name:'ACAT Research', desc:'Foundation and sources', icon:'⬡' },
+      { id:'empirica', href:'/empirica.html', name:'Empirica', desc:'AI coordination and epistemic framework', icon:'⬡' },
       { id:'const', href:'/constitution.html', name:'Constitution', desc:'Governance principles', icon:'⬡' }
     ]},
     { label:'THE LUMINARIUM · OBSERVE', items:[

@@ -28,6 +28,8 @@ test('human personal product prototypes are not hosted or published',()=>{
   assert(!page.includes('api.supabase'));
   assert(!page.includes('POST '));
   assert(page.includes('independent product homepage and user interface'));
+  assert(page.includes('not yet implemented across all three products'));
+  assert(read('public/project-research.html').includes('not yet implemented across all three products'));
 });
 test('Witness navs and React research pools point to the same research home',()=>{
   for(const part of [witness,staticNav,pools,app])assert(part.includes('/living-pools.html'));
@@ -55,4 +57,11 @@ test('all four project sources and falsifiable claims are visible without user U
   assert(!page.includes('href="/family-story/index.html"'));
   assert(!page.includes('href="/living-room/index.html"'));
   assert(!page.includes('href="/flta.html"'));
+});
+
+test('Empirica remains reachable and the experiment mapping targets the crosswalk',()=>{
+  for(const nav of [witness,staticNav]) assert.match(nav,/href:\s*'\/empirica\.html'/);
+  assert(read('public/empirica.html').includes('Empirica Coordination'));
+  assert.match(pools,/name: 'External experiment mapping', href: '\/living-pools\.html#experiment-crosswalk'/);
+  assert.match(page,/<section id="experiment-crosswalk"[^>]*>[\s\S]*?One research question, several challenges\./);
 });

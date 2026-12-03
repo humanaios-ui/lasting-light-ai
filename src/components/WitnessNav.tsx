@@ -12,6 +12,7 @@ const NAV_GROUPS = [
   { label: 'THE SOURCE · EVIDENCE', items: [
     { id: 'research', href: '/research.html', name: 'ACAT Research', desc: 'Scientific foundation and limits', icon: '⬡' },
     { id: 'methods', href: '/methods.html', name: 'Methods', desc: 'Protocol and checks', icon: '⬡' },
+    { id: 'empirica', href: '/empirica.html', name: 'Empirica', desc: 'AI coordination and epistemic framework', icon: '⬡' },
     { id: 'about', href: '/about.html', name: 'About', desc: 'Framework and mission', icon: '⬡' },
     { id: 'governance', href: '/governance.html', name: 'Governance', desc: 'Human approval and control', icon: '⬡' }
   ] },
