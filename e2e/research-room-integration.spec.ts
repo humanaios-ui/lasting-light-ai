@@ -16,7 +16,8 @@ for (const room of rooms) {
     const navigation = page.getByRole('navigation', {name:'Research room return'});
     await expect(navigation).toBeVisible();
     await navigation.getByRole('link', {name:'Return to research rooms'}).click();
-    await expect(page.getByRole('heading', {name:'One environment. Three research pools.'})).toBeVisible();
+    await expect(page).toHaveURL(/\/#research-rooms-title$/);
+    await expect(page.getByRole('heading', {name:'Living Pools · research and corrections.', exact:true})).toBeVisible();
   });
 }
 
@@ -62,7 +63,8 @@ test('Garden to Lantern preserves provider selection on labeled embedded example
   await expect(page.locator('#dimSectionDesc')).toContainText('P1 total: 508');
   await expect(page.locator('#dimSectionDesc')).toContainText('P3 total: 445');
   await page.getByRole('link',{name:'Return to research rooms'}).click();
-  await expect(page.getByRole('heading',{name:'One environment. Three research pools.'})).toBeVisible();
+  await expect(page).toHaveURL(/\/#research-rooms-title$/);
+  await expect(page.getByRole('heading', {name:'Living Pools · research and corrections.', exact:true})).toBeVisible();
 });
 
 test('current Garden and Lantern use Supabase records; failure never substitutes archive', async ({page}) => {

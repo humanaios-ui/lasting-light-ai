@@ -10,6 +10,7 @@ const pools = [
     { name: 'Global telemetry sources', href: 'https://github.com/humanaios-ui/operations/issues/1506', note: 'Access held; no live global status claim.' },
   ] },
   { name: 'The Luminarium', purpose: 'Read, compare, visualize and listen to research.', color: '#d4a04a', rooms: [
+    { name: 'Evidence Galaxy', href: '/evidence-galaxy.html', note: 'Optional illustrated map; the same public research remains available as standard links.' },
     { name: 'Observatory', href: '/observatory.html', note: 'Dataset views; counts and instrument versions under reconciliation.' },
     { name: 'External experiment mapping', href: '/living-pools.html#living-pools', note: 'Conceptual comparisons only; not empirical equivalence.' },
     { name: 'Calibration Garden', href: '/observability-garden.html', note: 'Research prototype; browser behavior not independently verified.' },
