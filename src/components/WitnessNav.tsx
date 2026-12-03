@@ -6,7 +6,7 @@ const NAV_GROUPS = [
   { label: null, items: [
     { id: 'home', href: '/', name: 'Home', desc: 'HumanAIOS Witness · public methods', icon: '◌' },
     { id: 'living-pools', href: '/living-pools.html', name: 'Living Pools', desc: 'Source · Luminarium · Commons · corrections', icon: '⬡' },
-    { id: 'evidence-galaxy', href: '/evidence-galaxy.html', name: 'Evidence Galaxy', desc: 'Optional Witness-guided research exploration', icon: '◌' }
+    { id: 'evidence-galaxy', href: '/evidence-galaxy.html', name: 'Evidence Galaxy', desc: 'Optional Witness-guided research exploration', icon: '◌' },
     { id: 'project-research', href: '/project-research.html', name: 'Project Research Map', desc: 'Independent FLTA · INTENT-OS · LLAI · Family tests', icon: '⬡' }
   ] },
   { label: 'THE SOURCE · EVIDENCE', items: [
