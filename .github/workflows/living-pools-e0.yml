@@ -1,0 +1,27 @@
+name: Witness Living Pools · research navigation E0
+on:
+  pull_request:
+    paths:
+      - 'public/living-pools.html'
+      - 'public/project-research.html'
+      - 'public/witness-nav.js'
+      - 'public/research.html'
+      - 'public/index.html'
+      - 'src/components/WitnessNav.tsx'
+      - 'src/components/ResearchRooms*'
+      - 'src/App.tsx'
+      - 'tests/living-pools.node.test.mjs'
+      - '.github/workflows/living-pools-e0.yml'
+permissions:
+  contents: read
+jobs:
+  bounded-source-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check public/witness-nav.js
+      - run: node --test tests/living-pools.node.test.mjs

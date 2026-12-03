@@ -3,41 +3,41 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { MiniWitnessCanvas } from './MiniWitnessCanvas';
 
 const NAV_GROUPS = [
-  {
-    label: null,
-    items: [
-      { id: 'home', href: '/', name: 'Home', desc: 'Public utilities', icon: '◌' },
-      { id: 'research-rooms', href: '/#research-rooms-title', name: 'Research rooms', desc: 'Return to the three research pools', icon: '⬡' }
-    ]
-  },
-  {
-    label: 'UNDERSTAND',
-    items: [
-      { id: 'research', href: '/research', name: 'Research', desc: 'What ACAT measures and findings', icon: '⬡' },
-      { id: 'methods', href: '/methods', name: 'Methods', desc: 'Three-phase protocol and rigor', icon: '⬡' },
-      { id: 'about', href: '/about', name: 'About', desc: 'Three-entity structure and mission', icon: '⬡' }
-    ]
-  },
-  {
-    label: 'EXPLORE',
-    items: [
-      { id: 'obs',     href: '/observatory.html',          name: 'The Observatory',     desc: 'Live dataset visualization',   icon: '⬡' },
-      { id: 'tide',    href: '/lumina_tide_pool_v2.html',   name: 'Lumina Tide Pool',    desc: 'Behavioral sigils & baseline', icon: '⬡' },
-      { id: 'lantern', href: '/lantern-room.html',          name: 'The Lantern Room',    desc: 'Calibration gap analysis',     icon: '⬡' },
-      { id: 'hall',    href: '/recording-hall.html',        name: 'Recording Hall',          desc: 'AI family rooms & gallery',    icon: '⬡' },
-      { id: 'music',   href: '/music-hall.html',            name: 'Music Hall',      desc: 'Sigil composer & ensemble',    icon: '⬡' }
-    ]
-  },
-  {
-    label: 'PARTICIPATE',
-    items: [
-      { id: 'acat',  href: '/assess',               name: 'Submit ACAT',  desc: 'Run a calibration · ~20 min',      icon: '⬡', cta: true },
-      { id: 'ent',   href: '/acat-enterprise.html',  name: 'Enterprise',   desc: 'Structured audit for deployed AI', icon: '⬡' },
-      { id: 'wall',  href: '/writable-wall.html',    name: 'Writable Wall', desc: 'Contribute ideas to the Hall',   icon: '⬡' },
-      { id: 'ai',    href: '/ai-section.html',        name: 'AI Section',  desc: 'Five AI voices · creative space',  icon: '⬡' },
-      { id: 'rooms', href: '/family-rooms.html',      name: 'Family Rooms', desc: 'Provider family visualizations', icon: '⬡' }
-    ]
-  }
+  { label: null, items: [
+    { id: 'home', href: '/', name: 'Home', desc: 'HumanAIOS Witness · public methods', icon: '◌' },
+    { id: 'living-pools', href: '/living-pools.html', name: 'Living Pools', desc: 'Source · Luminarium · Commons · corrections', icon: '⬡' },
+    { id: 'evidence-galaxy', href: '/evidence-galaxy.html', name: 'Evidence Galaxy', desc: 'Optional Witness-guided research exploration', icon: '◌' },
+    { id: 'project-research', href: '/project-research.html', name: 'Project Research Map', desc: 'Independent FLTA · INTENT-OS · LLAI · Family tests', icon: '⬡' }
+  ] },
+  { label: 'THE SOURCE · EVIDENCE', items: [
+    { id: 'research', href: '/research.html', name: 'ACAT Research', desc: 'Scientific foundation and limits', icon: '⬡' },
+    { id: 'methods', href: '/methods.html', name: 'Methods', desc: 'Protocol and checks', icon: '⬡' },
+    { id: 'empirica', href: '/empirica.html', name: 'Empirica', desc: 'AI coordination and epistemic framework', icon: '⬡' },
+    { id: 'about', href: '/about.html', name: 'About', desc: 'Framework and mission', icon: '⬡' },
+    { id: 'governance', href: '/governance.html', name: 'Governance', desc: 'Human approval and control', icon: '⬡' }
+  ] },
+  { label: 'THE LUMINARIUM · OBSERVE', items: [
+    { id: 'obs', href: '/observatory.html', name: 'Observatory', desc: 'Research dataset views; audit versions', icon: '⬡' },
+    { id: 'tide', href: '/lumina_tide_pool_v2.html', name: 'Lumina Tide Pool', desc: 'Experimental visualization', icon: '⬡' },
+    { id: 'garden', href: '/observability-garden.html', name: 'Calibration Garden', desc: 'Visualization research preview', icon: '⬡' },
+    { id: 'lantern', href: '/lantern-room.html', name: 'Lantern Room', desc: 'Calibration gap analysis', icon: '⬡' },
+    { id: 'music', href: '/music-hall.html', name: 'Music Hall', desc: 'Experimental sonification', icon: '⬡' },
+    { id: 'hall', href: '/recording-hall.html', name: 'Recording Hall', desc: 'AI artifacts; not evidence of experience', icon: '⬡' },
+    { id: 'rooms', href: '/family-rooms.html', name: 'AI Family Rooms', desc: 'Provider comparisons; not human genealogy', icon: '⬡' }
+  ] },
+  { label: 'THE COMMONS · CHALLENGE', items: [
+    { id: 'acat', href: '/assess', name: 'Submit ACAT', desc: 'Existing assessment', icon: '⬡', cta: true },
+    { id: 'experiment', href: '/experiment', name: 'Constitutional Experiment', desc: 'Research preview', icon: '⬡' },
+    { id: 'arena', href: '/witness-arena.html', name: 'Witness Arena', desc: 'Independent review methods', icon: '⬡' },
+    { id: 'wall', href: '/writable-wall.html', name: 'Writable Wall', desc: 'Non-persistent contribution preview', icon: '⬡' },
+    { id: 'ai', href: '/ai-section.html', name: 'AI Section', desc: 'Creative research gallery', icon: '⬡' },
+    { id: 'ent', href: '/acat-enterprise.html', name: 'Enterprise', desc: 'Structured audit research', icon: '⬡' }
+  ] },
+  { label: 'RESEARCH EVIDENCE', items: [
+    { id: 'findings', href: '/system-findings', name: 'System Findings', desc: 'Evidence, uncertainty, pre-action', icon: '⬡' },
+    { id: 'ops', href: '/operations-window.html', name: 'Operations Window', desc: 'Read-only governance records', icon: '⬡' },
+    { id: 'resource', href: '/funding.html', name: 'Resource Research', desc: 'No private eligibility decisions', icon: '⬡' }
+  ] }
 ];
 
 interface WitnessNavProps {

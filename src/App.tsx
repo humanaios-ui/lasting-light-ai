@@ -34,38 +34,22 @@ const SystemFindingsBaseline = React.lazy(() => import('./pages/SystemFindingsBa
 
 // ── Nav link data — mirrors witness-nav.js NAV_GROUPS ──────────────────────
 const NAV_GROUPS = [
-  {
-    label: 'UNDERSTAND',
-    items: [
-      { href: '/research',           name: 'Research',        desc: 'What ACAT measures and current findings' },
-      { href: '/methods',            name: 'Methods',         desc: 'Three-phase protocol and analysis details' },
-      { href: '/about',              name: 'About',           desc: 'Three-entity structure and mission' },
-      { href: '/governance',         name: 'Governance',      desc: 'How we make decisions and stay accountable' },
-    ],
-  },
-  {
-    label: 'EXPLORE',
-    items: [
-      { href: '/observatory.html',         name: 'Observatory',       desc: 'Live dataset visualization' },
-      { href: '/lantern-room.html',         name: 'Lantern Room',      desc: 'Calibration gap analysis' },
-      { href: '/observability-garden.html', name: 'Garden',            desc: 'Behavioral bloom visualization' },
-    ],
-  },
-  {
-    label: 'INFRASTRUCTURE',
-    items: [
-      { href: '/empirica',           name: 'Empirica',        desc: 'AI coordination & epistemic framework' },
-      { href: '/system-findings',    name: 'System Stance',   desc: 'Evidence, uncertainty, and pre-action checks' },
-    ],
-  },
-  {
-    label: 'PARTICIPATE',
-    items: [
-      { href: '/assess',             name: 'Submit ACAT',  desc: 'Run a calibration · ~20 min', cta: true },
-      { href: '/experiment',         name: 'Constitutional Experiment', desc: 'Test collaboration models · ~15 min' },
-      { href: '/acat-enterprise.html', name: 'Enterprise', desc: 'Structured audit for deployed AI' },
-    ],
-  },
+  { label: 'THE WITNESS', items: [
+    { href: '/living-pools.html', name: 'Living Pools', desc: 'Research · corrections' },
+    { href: '/research.html', name: 'ACAT Research', desc: 'Scientific foundation' },
+    { href: '/methods.html', name: 'Methods', desc: 'Protocol and limits' },
+    { href: '/system-findings', name: 'System Stance', desc: 'Evidence and uncertainty' }
+  ] },
+  { label: 'OBSERVE', items: [
+    { href: '/observatory.html', name: 'Observatory', desc: 'Research views' }
+  ] },
+  { label: 'PARTICIPATE', items: [
+    { href: '/assess', name: 'Submit ACAT', desc: 'Existing instrument', cta: true },
+    { href: '/experiment', name: 'Constitutional Experiment', desc: 'Research preview' }
+  ] },
+  { label: 'GOVERNANCE', items: [
+    { href: '/governance.html', name: 'Governance', desc: 'Human control' }
+  ] }
 ];
 
 // ── Top navigation bar ──────────────────────────────────────────────────────
@@ -125,7 +109,7 @@ function TopNav({ meanLI }: { meanLI: number }) {
                 color: active ? '#f4ebdf' : '#c2b8a6',
                 background: active ? 'rgba(212,160,74,0.1)' : 'transparent',
                 transition: '0.15s',
-                ...(item.cta ? {
+                ...(item.href === '/assess' ? {
                   background: 'linear-gradient(180deg,#f1c36e,#d4a04a)',
                   color: '#0f0e0c', fontWeight: 700,
                   border: '1px solid transparent',

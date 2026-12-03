@@ -22,25 +22,32 @@
 
   const NAV_GROUPS = [
     { label: null, items: [
-      { id: 'home', href: '/', name: 'Home', desc: 'Public utilities', icon: '◌' }
+      { id:'home', href:'/', name:'Home', desc:'HumanAIOS Witness', icon:'◌' },
+      { id:'living-pools', href:'/living-pools.html', name:'Living Pools', desc:'Science, external feedback and corrections', icon:'⬡' },
+      { id:'evidence-galaxy', href:'/evidence-galaxy.html', name:'Evidence Galaxy', desc:'Optional map; no scores or private accounts', icon:'◌' },
+      { id:'project-research', href:'/project-research.html', name:'Project Research Map', desc:'Four independent research environments', icon:'⬡' }
     ]},
-    { label: 'UNDERSTAND', items: [
-      { id: 'how', href: 'how-it-works.html', name: 'How It Works', desc: 'Plain-language ACAT guide', icon: '⬡' },
-      { id: 'why', href: 'why-it-matters.html', name: 'Why It Matters', desc: 'Research context & stakes', icon: '⬡' },
-      { id: 'const', href: 'constitution.html', name: 'Constitution', desc: 'Nine principles & operations', icon: '⬡' },
-      { id: 'method', href: 'methodology.html', name: 'For Researchers', desc: 'Protocol · schema · findings', icon: '⬡' }
+    { label:'THE SOURCE · EVIDENCE', items:[
+      { id:'how', href:'/how-it-works.html', name:'How It Works', desc:'Plain-language ACAT guide', icon:'⬡' },
+      { id:'why', href:'/why-it-matters.html', name:'Why It Matters', desc:'Research context', icon:'⬡' },
+      { id:'method', href:'/methodology.html', name:'For Researchers', desc:'Protocol and limitations', icon:'⬡' },
+      { id:'research', href:'/research.html', name:'ACAT Research', desc:'Foundation and sources', icon:'⬡' },
+      { id:'empirica', href:'/empirica.html', name:'Empirica', desc:'AI coordination and epistemic framework', icon:'⬡' },
+      { id:'const', href:'/constitution.html', name:'Constitution', desc:'Governance principles', icon:'⬡' }
     ]},
-    { label: 'EXPLORE', items: [
-      { id: 'obs', href: 'observatory.html', name: 'The Observatory', desc: 'Live dataset visualization', icon: '⬡' },
-      { id: 'tide', href: 'lumina_tide_pool_v2.html', name: 'The Lumina Tide Pool', desc: 'Behavioral sigils & baseline', icon: '⬡' },
-      { id: 'lantern', href: 'lantern-room.html', name: 'The Lantern Room', desc: 'Calibration gap analysis', icon: '⬡' },
-      { id: 'witness', href: 'witness-arena.html', name: 'Witness Arena', desc: 'Observation architecture & epochs', icon: '⬡' }
+    { label:'THE LUMINARIUM · OBSERVE', items:[
+      { id:'obs', href:'/observatory.html', name:'Observatory', desc:'Dataset views', icon:'⬡' },
+      { id:'tide', href:'/lumina_tide_pool_v2.html', name:'Lumina Tide Pool', desc:'Experimental visualization', icon:'⬡' },
+      { id:'lantern', href:'/lantern-room.html', name:'Lantern Room', desc:'Calibration gap analysis', icon:'⬡' },
+      { id:'hall', href:'/recording-hall.html', name:'Recording Hall', desc:'Creative artifacts', icon:'⬡' },
+      { id:'family', href:'/family-rooms.html', name:'AI Family Rooms', desc:'Provider data; not human genealogy', icon:'⬡' }
     ]},
-    { label: 'PARTICIPATE', items: [
-      { id: 'acat', href: 'assess.html', name: 'Submit ACAT', desc: 'Run a calibration · ~20 min', icon: '⬡' },
-      { id: 'skills', href: 'skills.html', name: 'Skills Portal', desc: 'Development · six dimensions', icon: '⬡' },
-      { id: 'funding', href: 'funding.html', name: 'Funding Pipeline', desc: 'Resource discovery · TRL 2–3', icon: '⬡' },
-      { id: 'ent', href: 'acat-enterprise.html', name: 'Research Hub', desc: 'Open findings · probes · submit data', icon: '⬡' }
+    { label:'THE COMMONS · CHALLENGE', items:[
+      { id:'acat', href:'/assess.html', name:'Submit ACAT', desc:'Existing assessment', icon:'⬡' },
+      { id:'arena', href:'/witness-arena.html', name:'Witness Arena', desc:'Independent review method', icon:'⬡' },
+      { id:'skills', href:'/skills.html', name:'Skills Portal', desc:'Human learning', icon:'⬡' },
+      { id:'funding', href:'/funding.html', name:'Resource Research', desc:'No private account access', icon:'⬡' },
+      { id:'ent', href:'/acat-enterprise.html', name:'Enterprise', desc:'Research preview', icon:'⬡' }
     ]}
   ];
 
@@ -174,7 +181,7 @@
   NAV_GROUPS.forEach(group => {
     if (group.label) navHTML += `<div class="wit-v3-gl">${group.label}</div>`;
     group.items.forEach(item => {
-      const active = item.href === page;
+      const active = item.href === page || item.href.split('/').pop() === page;
       navHTML += `<a class="wit-v3-link${active?' active':''}" href="${item.href}"
         role="menuitem" ${active?'aria-current="page"':''}>
         <span class="wit-v3-icon">${item.icon}</span>

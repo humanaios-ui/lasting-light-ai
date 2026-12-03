@@ -5,10 +5,14 @@ const pools = [
   { name: 'The Source', purpose: 'Find the evidence and understand how it was collected.', color: '#a0c8c0', rooms: [
     { name: 'Research methods', href: '/methods.html', note: 'Methods and instrument limitations.' },
     { name: 'ACAT research', href: '/research.html', note: 'Research record; instrument version reconciliation pending.' },
+    { name: 'Research and corrections', href: '/living-pools.html', note: 'Hypotheses, external tests, failures and source-linked correction loop.' },
+    { name: 'Project research map', href: '/project-research.html', note: 'How four independent products test one shared evidence method.' },
     { name: 'Global telemetry sources', href: 'https://github.com/humanaios-ui/operations/issues/1506', note: 'Access held; no live global status claim.' },
   ] },
   { name: 'The Luminarium', purpose: 'Read, compare, visualize and listen to research.', color: '#d4a04a', rooms: [
+    { name: 'Evidence Galaxy', href: '/evidence-galaxy.html', note: 'Optional illustrated map; the same public research remains available as standard links.' },
     { name: 'Observatory', href: '/observatory.html', note: 'Dataset views; counts and instrument versions under reconciliation.' },
+    { name: 'External experiment mapping', href: '/living-pools.html#experiment-crosswalk', note: 'Conceptual comparisons only; not empirical equivalence.' },
     { name: 'Calibration Garden', href: '/observability-garden.html', note: 'Research prototype; browser behavior not independently verified.' },
     { name: 'Lantern Room', href: '/lantern-room.html', note: 'Model-level view; select a provider via the Garden.' },
     { name: 'Lumina Tide Pool', href: '/lumina_tide_pool_v2.html', note: 'Visual encoding; calibration claims are not independently validated.' },
@@ -22,6 +26,8 @@ const pools = [
     { name: 'AI Section', href: '/ai-section.html', note: 'Archive of AI-generated creative artifacts.' },
     { name: 'Symbiont', href: '/the-improvisation.html', note: 'Research prototype; simulated interaction is not verified autonomous agency.' },
     { name: 'Writable Wall', href: '/writable-wall.html', note: 'Prototype; submissions do not persist. Do not enter private data.' },
+    { name: 'Corrections trail', href: '/living-pools.html#corrections', note: 'Feedback evidence, test limits and correction status.' },
+    { name: 'Apart review workstream', href: 'https://github.com/humanaios-ui/operations/issues/1114', note: 'Source-reviewed public summary. Original private feedback is not exposed.' },
   ] },
 ] as const;
 
@@ -31,8 +37,8 @@ export function ResearchRooms() {
   return (
     <section aria-labelledby="research-rooms-title" className="mt-8 rounded-xl border border-[#554831] bg-[#1d1915]/90 p-5 md:p-7">
       <p className="font-mono text-xs tracking-widest text-accent-amber">EXPLORE THE RESEARCH SPACES</p>
-      <h2 id="research-rooms-title" className="text-2xl text-white mt-2">One environment. Three research pools.</h2>
-      <p className="text-sm text-silver mt-2">A proposed navigation grouping of existing rooms, not a change to the research protocol or its authority.</p>
+      <h2 id="research-rooms-title" className="text-2xl text-white mt-2">Living Pools · research and corrections.</h2>
+      <p className="text-sm text-silver mt-2">Three existing pools, one evidence cycle. Publication and feedback return to research; no new approval system.</p>
       <div role="group" aria-label="Research pools" className="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-5">
         {pools.map((p, i) => (
           <button key={p.name} type="button" aria-pressed={selected === i} onClick={() => setSelected(i)} style={{borderColor: p.color}} className={`text-left rounded-lg border p-3 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${selected === i ? 'bg-white/10' : ''}`}>
