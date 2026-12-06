@@ -1,0 +1,220 @@
+{
+  "schema": "observatory-mutation/1",
+  "node": "v26.13.0",
+  "summary": {
+    "killed": 20,
+    "survived": 0,
+    "anchor_missing": 0
+  },
+  "results": [
+    {
+      "id": "BASELINE",
+      "pass": 65,
+      "fail": 1
+    },
+    {
+      "id": "M01-check-head-sha-binding",
+      "control": "per-check head_sha mismatch => STALE",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "PR check run whose own head_sha differs from its PR head is STALE, never counted, never green",
+        "every committed or generated observatory artifact passes the allowlist scan; raw input is not committed"
+      ],
+      "failed": 2
+    },
+    {
+      "id": "M02-bot-actor-ignore",
+      "control": "bot-actor event is ignored",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "every committed or generated observatory artifact passes the allowlist scan; raw input is not committed",
+        "own-output path event, bot sender and skip marker -> IGNORE"
+      ],
+      "failed": 2
+    },
+    {
+      "id": "M03-idempotency",
+      "control": "duplicate observation is a no-op",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "duplicate observation",
+        "every committed or generated observatory artifact passes the allowlist scan; raw input is not committed",
+        "duplicate event"
+      ],
+      "failed": 4
+    },
+    {
+      "id": "M04-unchanged-content",
+      "control": "unchanged content is not rewritten",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "every committed or generated observatory artifact passes the allowlist scan; raw input is not committed",
+        "unchanged content with a new idempotency key -> NOOP_UNCHANGED"
+      ],
+      "failed": 2
+    },
+    {
+      "id": "M05-out-of-order",
+      "control": "older observation than stored snapshot => HOLD",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "concurrent observations: an older observation arriving after a newer one is HELD, not written",
+        "every committed or generated observatory artifact passes the allowlist scan; raw input is not committed"
+      ],
+      "failed": 2
+    },
+    {
+      "id": "M06-status-skipped",
+      "control": "skipped refresh never shows CURRENT",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "status: CURRENT only for reported success + FRESH manifest + matching head + inside TTL",
+        "every committed or generated observatory artifact passes the allowlist scan; raw input is not committed"
+      ],
+      "failed": 2
+    },
+    {
+      "id": "M07-status-cancelled",
+      "control": "cancelled refresh never shows CURRENT",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "status: CURRENT only for reported success + FRESH manifest + matching head + inside TTL",
+        "every committed or generated observatory artifact passes the allowlist scan; raw input is not committed"
+      ],
+      "failed": 2
+    },
+    {
+      "id": "M08-ttl",
+      "control": "TTL expiry => STALE",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "freshness: complete + matching + in TTL => FRESH; every other binding degrades it",
+        "every committed or generated observatory artifact passes the allowlist scan; raw input is not committed"
+      ],
+      "failed": 2
+    },
+    {
+      "id": "M09-head-moved-during-collection",
+      "control": "head moved during collection => STALE",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "freshness: complete + matching + in TTL => FRESH; every other binding degrades it",
+        "every committed or generated observatory artifact passes the allowlist scan; raw input is not committed"
+      ],
+      "failed": 2
+    },
+    {
+      "id": "M10-live-head-mismatch",
+      "control": "live head != observed => STALE",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "every committed or generated observatory artifact passes the allowlist scan; raw input is not committed"
+      ],
+      "failed": 1
+    },
+    {
+      "id": "M11-xml-escape",
+      "control": "source text is XML-escaped",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "every committed or generated observatory artifact passes the allowlist scan; raw input is not committed",
+        "malformed source content is escaped; no unsafe markup reaches svg or report"
+      ],
+      "failed": 2
+    },
+    {
+      "id": "M12-boundary-scan",
+      "control": "output scan runs before write",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "generator failure preserves the last snapshot byte-for-byte and the status says STALE with class only",
+        "malformed source content is escaped and a restricted-looking PR title blocks publication",
+        "every committed or generated observatory artifact passes the allowlist scan; raw input is not committed"
+      ],
+      "failed": 3
+    },
+    {
+      "id": "M13-schedule-uncommented",
+      "control": "schedule trigger stays commented out",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "workflow: schedule is commented out and marked as requiring authorization; confirm input exists",
+        "every committed or generated observatory artifact passes the allowlist scan; raw input is not committed",
+        "workflow: schedule is not active; publish job is not active"
+      ],
+      "failed": 3
+    },
+    {
+      "id": "M14-events-gate-widened",
+      "control": "manual variable must not enable events",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "gates: manual variable alone enables ONLY a confirmed manual dispatch",
+        "gates: events variable alone enables event refresh but never manual dispatch",
+        "every committed or generated observatory artifact passes the allowlist scan; raw input is not committed"
+      ],
+      "failed": 4
+    },
+    {
+      "id": "M15-bot-guard-removed",
+      "control": "workflow bot-actor guard",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "gates: own-output guards",
+        "every committed or generated observatory artifact passes the allowlist scan; raw input is not committed"
+      ],
+      "failed": 2
+    },
+    {
+      "id": "M16-paths-ignore-removed",
+      "control": "own-output paths-ignore",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "every committed or generated observatory artifact passes the allowlist scan; raw input is not committed",
+        "workflow: recursion guards, concurrency, pinned actions"
+      ],
+      "failed": 2
+    },
+    {
+      "id": "M17-write-permission",
+      "control": "least-privilege permissions",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "gates: publish variable alone enables nothing, and no active job references it or can write",
+        "every committed or generated observatory artifact passes the allowlist scan; raw input is not committed",
+        "workflow: schedule is not active; publish job is not active"
+      ],
+      "failed": 4
+    },
+    {
+      "id": "M18-confirm-input",
+      "control": "manual dry-run needs confirm input",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "gates: manual variable alone enables ONLY a confirmed manual dispatch",
+        "every committed or generated observatory artifact passes the allowlist scan; raw input is not committed"
+      ],
+      "failed": 2
+    },
+    {
+      "id": "M19-projection-allowlist",
+      "control": "allowlist projection drops unknown fields",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "projection is allowlist-based: unknown keys, bodies, emails, tokens and private repos never pass",
+        "every committed or generated observatory artifact passes the allowlist scan; raw input is not committed"
+      ],
+      "failed": 2
+    },
+    {
+      "id": "M20-pr-head-checkout",
+      "control": "default-branch ref for observed source checkout",
+      "outcome": "KILLED",
+      "failing_tests": [
+        "workflow: trusted code only — no pull_request trigger, no PR-head checkout, raw file never uploaded",
+        "every committed or generated observatory artifact passes the allowlist scan; raw input is not committed"
+      ],
+      "failed": 2
+    }
+  ]
+}

@@ -70,3 +70,8 @@ playwright-report/
 # Supabase function configuration and secrets
 supabase/functions/*/config.json
 supabase/functions/*/.env*
+
+# Observatory raw collector output (never committed)
+.observatory-raw/
+.mutation-work/
+.scratch/

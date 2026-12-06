@@ -42,7 +42,7 @@ export function classifyEvent(event) {
   if (typeof event !== 'object' || Array.isArray(event) || typeof event.name !== 'string') return bad('event name missing');
   const p = event.payload;
   if (event.name === 'workflow_dispatch' || event.name === 'schedule') return { kind: 'process', name: event.name, changed: ALL_SOURCES, revision: null };
-  if (!(event.name in EVENT_SOURCES)) return bad('unsupported event ' + String(event.name).slice(0, 40));
+  if (!(event.name in EVENT_SOURCES)) return bad('unsupported event');
   if (p == null || typeof p !== 'object' || Array.isArray(p)) return bad('payload missing');
   if (get(p, 'sender.login') === 'github-actions[bot]') return { kind: 'ignore', reason: 'BOT_ACTOR: github-actions[bot] output is not re-processed' };
   let revision = null;
@@ -69,12 +69,24 @@ export function classifyEvent(event) {
 }
 
 // ---- freshness --------------------------------------------------------------------------------
-export function freshness(obs, eventRevision = null) {
-  if (!isSha(obs.observed_sha)) return { status: 'UNKNOWN', reason: 'observed SHA missing or malformed' };
-  if (!isSha(obs.live_head_sha)) return { status: 'UNKNOWN', reason: 'live head SHA not observed, so currency cannot be judged' };
-  if (obs.live_head_sha !== obs.observed_sha) return { status: 'STALE', reason: `observed ${obs.observed_sha.slice(0, 12)} but live head was ${obs.live_head_sha.slice(0, 12)}` };
-  if (eventRevision && eventRevision !== obs.observed_sha) return { status: 'STALE', reason: `event revision ${eventRevision.slice(0, 12)} differs from observed ${obs.observed_sha.slice(0, 12)}` };
-  return { status: 'FRESH', reason: 'observed SHA equals live default-branch head at observation time' };
+export const TTL_HOURS = 24;
+export function freshness(obs, eventRevision = null, now = null) {
+  const out = (status, reason) => ({ status, reason, valid_until: validUntil(obs) });
+  if (!isSha(obs.observed_sha)) return out('UNKNOWN', 'observed SHA missing or malformed');
+  if (!isSha(obs.live_head_sha)) return out('UNKNOWN', 'live head SHA not re-read after collection, so currency cannot be judged');
+  if (!Array.isArray(obs.coverage)) return out('UNKNOWN', 'collection coverage not recorded');
+  if (isSha(obs.live_head_start_sha) && obs.live_head_start_sha !== obs.live_head_sha) return out('STALE', 'default-branch head moved during collection (start differs from end)');
+  if (obs.live_head_sha !== obs.observed_sha) return out('STALE', `observed ${obs.observed_sha.slice(0, 12)} but live head was ${obs.live_head_sha.slice(0, 12)}`);
+  if (eventRevision && eventRevision !== obs.observed_sha) return out('STALE', `event revision ${eventRevision.slice(0, 12)} differs from observed ${obs.observed_sha.slice(0, 12)}`);
+  const vu = validUntil(obs);
+  if (now && vu && Date.parse(now) > Date.parse(vu)) return out('STALE', `observation older than the ${TTL_HOURS} h time-to-live`);
+  const partial = obs.coverage.filter((c) => c && c.complete !== true);
+  if (partial.length) return out('PARTIAL', `incomplete collection: ${partial.map((c) => c.name).join(', ')}`);
+  return out('FRESH', 'observed SHA equals live head before and after collection; coverage complete; within TTL');
+}
+export function validUntil(obs) {
+  const t = Date.parse(obs && obs.observed_at);
+  return Number.isFinite(t) ? new Date(t + TTL_HOURS * 3600e3).toISOString() : null;
 }
 
 // ---- claim derivation -------------------------------------------------------------------------
@@ -119,6 +131,31 @@ export function deriveClaims(obs) {
     sources: ['ci'], requires: [], evidence: [thisRepo(obs, 'GitHub Actions runs for head_sha', 'hosted-ci-result')],
     uncertainty: 'A passing check shows only what that workflow tests; the failing run\'s release-blocking status is UNKNOWN.', method: 'operational verification' });
 
+  // Each PR check record keeps its OWN head_sha; a check whose head_sha differs from the PR head it was filed under is STALE.
+  const pc = obs.pr_checks;
+  let pch;
+  if (!Array.isArray(pc)) pch = { status: 'GRAY', label: 'UNKNOWN', text: 'PR check runs were not observed.' };
+  else {
+    const mism = pc.flatMap((x) => (x.checks || []).filter((c) => c.head_sha !== x.head_sha).map(() => x.number));
+    const bad = pc.flatMap((x) => (x.checks || []).filter((c) => c.head_sha === x.head_sha && ['failure', 'cancelled', 'timed_out'].includes(c.conclusion)).map(() => x.number));
+    const comb = pc.filter((x) => x.combined_state && x.combined_state !== 'success').map((x) => `#${x.number}=${x.combined_state}`);
+    const total = pc.reduce((n, x) => n + (x.checks || []).length, 0);
+    if (mism.length) pch = { status: 'GRAY', label: 'STALE', text: `${mism.length} check record(s) carry a head_sha different from their PR head; not counted as CI for that head.` };
+    else if (bad.length) pch = { status: 'RED', label: 'FAILURE', text: `${bad.length} failed check run(s) on PR head(s): ${[...new Set(bad)].map((n) => '#' + n).join(', ')}.` };
+    else if (total === 0) pch = { status: 'GRAY', label: 'UNKNOWN', text: 'No check runs observed on open PR heads.' };
+    else pch = { status: 'AMBER', label: 'EXACT-HEAD, PARTIAL SCOPE', text: `${total} check run(s) across ${pc.length} open PR head(s), each bound to its own head_sha, none failed.${comb.length ? ' Combined commit status differs from check results (' + comb.join(', ') + '); both preserved.' : ''}` };
+  }
+  add({ id: 'ci-pr-heads', section: 'E', title: 'Check runs on open PR heads', ...pch, verification: pch.status === 'GRAY' ? (pch.label === 'STALE' ? 'STALE' : 'UNKNOWN') : 'VERIFIED_AT_REVISION', sources: ['ci', 'prs'], requires: [],
+    evidence: [thisRepo(obs, 'check-runs per open PR head (each with its own head_sha)', 'hosted-ci-result')], uncertainty: 'Combined status and check results are separate GitHub mechanisms and may disagree.' });
+
+  const cv = obs.coverage;
+  const incomplete = Array.isArray(cv) ? cv.filter((c) => c.complete !== true) : [];
+  add({ id: 'coverage', section: 'K', title: 'Observation coverage (bounded collection)', sources: ['head'], requires: [],
+    status: !Array.isArray(cv) ? 'GRAY' : incomplete.length ? 'AMBER' : 'BLUE', label: !Array.isArray(cv) ? 'UNKNOWN' : incomplete.length ? 'PARTIAL' : 'COMPLETE WITHIN CAPS',
+    verification: !Array.isArray(cv) ? 'UNKNOWN' : 'VERIFIED_AT_REVISION',
+    text: !Array.isArray(cv) ? 'Coverage was not recorded.' : cv.map((c) => `${c.name}: ${show(c.total_available)} available, ${c.inspected} inspected, ${show(c.omitted)} omitted, ${c.inaccessible} inaccessible (cap ${c.cap}${c.window ? ', window' : ''})`).join('; ') + '.',
+    evidence: [thisRepo(obs, 'collector coverage record', 'github-api-state')], uncertainty: 'Counts come from the collector; a window (merged PRs) is not a census.' });
+
   const prs = obs.open_prs;
   let rv;
   if (!Array.isArray(prs)) rv = { status: 'GRAY', label: 'UNKNOWN', text: 'Open pull requests were not observed.' };
@@ -126,7 +163,9 @@ export function deriveClaims(obs) {
     const unresolved = prs.filter((p) => p.unresolved_threads > 0);
     const unknownThreads = prs.filter((p) => !Number.isInteger(p.unresolved_threads));
     const tot = prs.reduce((n, p) => n + (p.unresolved_threads || 0), 0);
-    if (unresolved.length) rv = { status: 'AMBER', label: 'UNRESOLVED THREADS', text: `${tot} unresolved review thread(s) across ${unresolved.length} open PR(s): ${unresolved.map((p) => '#' + p.number).join(', ')}.` };
+    const outd = prs.reduce((n, p) => n + (p.outdated_threads || 0), 0);
+    const unOut = prs.reduce((n, p) => n + (p.unresolved_outdated_threads || 0), 0);
+    if (unresolved.length) rv = { status: 'AMBER', label: 'UNRESOLVED THREADS', text: `${tot} unresolved review thread(s) (${unOut} of them outdated) across ${unresolved.length} open PR(s): ${unresolved.map((p) => '#' + p.number).join(', ')}; ${outd} outdated in total (counted separately).` };
     else if (unknownThreads.length) rv = { status: 'GRAY', label: 'UNKNOWN', text: 'Review-thread state not observed for some open PRs.' };
     else if (prs.length && prs.every((p) => p.review_decision === 'APPROVED')) rv = { status: 'GREEN', label: 'NO OPEN THREADS', text: `0 unresolved threads and an approving review decision on ${prs.length} open PR(s) (approval is not independent verification).` };
     else rv = { status: 'AMBER', label: 'AWAITING REVIEW', text: `${prs.length} open PR(s), 0 unresolved threads observed, but review decision is not APPROVED (${[...new Set(prs.map((p) => p.review_decision ?? 'UNKNOWN'))].join(', ')}).` };
@@ -135,6 +174,16 @@ export function deriveClaims(obs) {
   }
   add({ id: 'review-threads', section: 'E', title: 'Open PRs and review threads', ...rv, verification: rv.status === 'GRAY' ? 'UNKNOWN' : 'VERIFIED_AT_REVISION', sources: ['prs', 'reviews'], requires: [],
     evidence: [thisRepo(obs, 'open pull requests + reviewThreads (GraphQL)', 'github-api-state')], uncertainty: 'Review comments outside threads and external reviewer opinions are not captured.' });
+
+  // Workflow files with more than one YAML document are not valid GitHub workflows (observed: 0 jobs started, "workflow file issue").
+  const wfs = (obs.files && obs.files.workflows) || null;
+  const multi = Array.isArray(wfs) ? wfs.filter((w) => w.yaml_documents > 1) : [];
+  const wfFail = Array.isArray(runs) ? runs.filter((r) => r.head_sha === obs.observed_sha && r.conclusion === 'failure' && r.jobs_count === 0).map((r) => r.workflow) : [];
+  add({ id: 'workflow-defect', section: 'H', title: 'Workflow file defect (root cause)', sources: ['files', 'ci'], requires: [],
+    status: !Array.isArray(wfs) ? 'GRAY' : multi.length ? 'RED' : 'BLUE', label: !Array.isArray(wfs) ? 'UNKNOWN' : multi.length ? 'OBSERVED DEFECT' : 'NONE OBSERVED',
+    verification: !Array.isArray(wfs) ? 'UNKNOWN' : 'VERIFIED_AT_REVISION',
+    text: !Array.isArray(wfs) ? 'Workflow files not observed.' : multi.length ? `${multi.map((w) => w.file).join(', ')} contain ${multi.map((w) => w.yaml_documents).join('/')} YAML documents (extra "---" separator), which GitHub rejects as a workflow-file issue; ${wfFail.length} failed run(s) at the observed SHA started no jobs (${wfFail.join('; ') || 'none matched'}). actionlint reproduces: "jobs" and "on" missing in the first document. Not fixed by this observatory (out of scope); fix is a human-reviewed change.` : 'No multi-document workflow files observed.',
+    evidence: [thisRepo(obs, '.github/workflows/', 'file-at-revision'), thisRepo(obs, 'GitHub Actions runs for head_sha', 'hosted-ci-result')], uncertainty: 'Whether this run is a release blocker is UNKNOWN; root cause reproduced locally with a YAML parser and actionlint, not by editing the file.' });
 
   const iss = obs.open_issues;
   add({ id: 'open-issues', section: 'H', title: 'Open issues', status: Array.isArray(iss) ? 'BLUE' : 'GRAY', verification: Array.isArray(iss) ? 'VERIFIED_AT_REVISION' : 'UNKNOWN', sources: ['issues'],
@@ -164,7 +213,7 @@ export function deriveClaims(obs) {
     verification: known.length === 0 ? 'UNKNOWN' : conflictDs ? 'CONFLICTING' : 'REPORTED_NOT_REPRODUCED', hold: conflictDs, hold_reason: conflictDs ? 'conflicting totals across sources' : null,
     text: known.length === 0 ? 'Total assessments UNKNOWN.' : `Total assessments, as reported: ${known.map(([s, v]) => `${s}=${v}`).join('; ')}. ` +
       `Phase 1 n=${show(f.readme && f.readme.phase1)}; Learning Index records n=${show(f.readme && f.readme.li_records)} (aggregate file paired=${show(f.aggregate && f.aggregate.paired)}; baseline file paired=${show(f.baseline && f.baseline.paired)}). ` +
-      (conflictDs ? 'Not merged: figures come from different dated cohorts/documents.' : 'Sources agree, but all are self-reported documents; the raw dataset (Hugging Face) was not inspected.'),
+      (conflictDs ? 'Reconciled by source (analyst-traced, git history): 475 = data/calibration-baseline.json v5.0, 2026-03-17 (paired 200); 629/516/307 = data/aggregate-findings.json v5.3, 2026-04-03 and README (README was set to 630/517/308 on 2026-04-22 in commit e0f51a6 and reverted to 629/516/307 on 2026-06-02 in 8b8112f, reason UNKNOWN); 630/517/308 = observatory page. These are cumulative snapshots of one corpus at different dates, not independent cohorts; they are never merged or summed, and which one is canonical is unresolved.' : 'Sources agree, but all are self-reported documents; the raw dataset (Hugging Face) was not inspected.'),
     evidence: [thisRepo(obs, 'README.md', 'file-at-revision'), thisRepo(obs, 'data/aggregate-findings.json', 'file-at-revision'), thisRepo(obs, 'data/calibration-baseline.json', 'file-at-revision'), thisRepo(obs, 'observatory', 'file-at-revision')],
     uncertainty: 'Raw dataset not inspected; no independent recount. Systems assessed: README says ' + (f.readme && f.readme.total ? '"31+" canonical agents' : 'UNKNOWN') + ', aggregate file says ' + show(f.aggregate && f.aggregate.unique_systems) + ' unique systems.' });
 
@@ -187,7 +236,7 @@ export function deriveClaims(obs) {
     text: `Version labels found in repo text: ${Object.entries(f.version_mentions || {}).map(([k, v]) => `${k} x${v}`).join(', ') || 'UNKNOWN'}; data files label v${show(f.aggregate && f.aggregate.version)} and v${show(f.baseline && f.baseline.version)}; assess.html labels ${show(f.assess && f.assess.version_label)}; platform VERSION.json ${show(f.platform_version)}. ` +
       'The operations repo records the formula, tier rule and prompt set as NOT RATIFIED, and v5.5 D1-D12 (1-10) as not selected with its cited source absent. No single protocol version is displayed as canonical.',
     evidence: [thisRepo(obs, 'public/*, data/*.json, VERSION.json', 'file-at-revision'), opsEv(obs, 'docs/ACAT_VERSION_REGISTRY.md'), opsEv(obs, 'docs/ACAT_CANONICAL_INSTRUMENT.md')],
-    uncertainty: 'Which version produced each stored record is undetermined without per-record bindings (not inspected; private).' });
+    uncertainty: 'Which version produced each stored record is undetermined without per-record bindings (raw records not inspected).' });
 
   // Learning Index
   const li = [['README', f.readme && f.readme.mean_li], ['aggregate-findings (v5.3)', f.aggregate && f.aggregate.mean_li], ['observatory page', f.observatory_page && f.observatory_page.mean_li]].filter(([, v]) => has(v));
@@ -210,7 +259,7 @@ export function deriveClaims(obs) {
   const h = f.aggregate || {};
   add({ id: 'findings-registry', section: 'F', title: 'Registered findings, counterexamples, replication', sources: ['files'], requires: ['files.readme'],
     status: 'AMBER', label: 'CONFLICT / NOT REPLICATED', verification: 'CONFLICTING', hold: true, hold_reason: 'finding status differs between surfaces',
-    text: `README lists F-H1 "Humility is lowest" as ${f.readme && f.readme.humility_confirmed ? 'Confirmed' : 'UNKNOWN'} (n=516) and the data file marks it ${show(h.humility_status)} (n=${show(h.humility_n)}, p=${show(h.humility_p)}), while merged PR #84 withdrew that claim from website pages pending rerun on the 12-dimension list. Both are preserved. ` +
+    text: `README lists F-H1 "Humility is lowest" as ${f.readme && f.readme.humility_confirmed ? 'Confirmed' : 'UNKNOWN'} (n=516) and the data file marks it ${show(h.humility_status)} (n=${show(h.humility_n)}, p=${show(h.humility_p)}), while merged PR #84 (merged 2026-12-03) withdrew that claim from website pages pending rerun on the 12-dimension list. Trace: registered as F-21 / F-H1-CONFIRMED in humanaios-ui/operations REGISTERED.md (2026-04-05; status unratified); humility figure corrected 2026-04-11 (commit 9618203); README "Confirmed (Phase 1, n=516)" added 2026-04-22 (e0f51a6); website claim withdrawn in commit 3a31dbd. At the observed head README and the data file still say Confirmed. Both are preserved; the registry status is not ratified here. ` +
       'F1 (systemic overestimation) is "Confirmed (v5.3+)" in README only. Independent replication: NONE REGISTERED in repo text (UNKNOWN beyond it).',
     evidence: [thisRepo(obs, 'README.md', 'file-at-revision'), thisRepo(obs, 'data/aggregate-findings.json', 'file-at-revision'), ev(obs, obs.repo, 'pull/84', 'github-api-state')],
     uncertainty: 'A "confirmed" label in a document is a claim by that document, not independent confirmation.' });
@@ -223,29 +272,44 @@ export function deriveClaims(obs) {
   const lt = obs.local_tests;
   const ltFail = lt ? lt.suites.reduce((n, s) => n + s.fail, 0) : null;
   add({ id: 'local-tests', section: 'F', title: 'Locally tested', sources: ['localtests'], requires: [],
-    status: !lt ? 'GRAY' : ltFail ? 'AMBER' : 'GREEN', label: !lt ? 'NOT RUN' : ltFail ? 'FAILURES (env suspected)' : 'PASSED LOCALLY',
+    status: !lt ? 'GRAY' : ltFail ? 'AMBER' : 'GREEN', label: !lt ? 'NOT RUN' : ltFail ? 'FAILS ON NODE 26 ONLY (ENV)' : 'PASSED LOCALLY',
     verification: !lt ? 'UNKNOWN' : lt.revision === obs.observed_sha ? 'VERIFIED_AT_REVISION' : 'STALE', method: 'operational verification',
     text: !lt ? 'No local test run recorded.' : lt.suites.map((s) => `${s.command}: ${s.pass} passed, ${s.fail} failed`).join('; ') + `. ${lt.suites.find((s) => s.note) ? lt.suites.find((s) => s.note).note : ''}`,
-    evidence: [thisRepo(obs, 'docs/observatory/inputs/local-tests.json', 'local-test-run')], uncertainty: 'Local result contradicts hosted CI for the same command; cause unconfirmed. Both preserved.' });
+    evidence: [thisRepo(obs, 'docs/observatory/inputs/local-tests.json', 'local-test-run')], uncertainty: 'Node 26 failures are an environment mismatch (same suite passes on Node 22, as hosted CI does); both results preserved. Not a hosted-CI result.' });
 
   // method applicability
   const mm = f.method_mentions || {};
-  const methods = [
-    ['INTENT-OS', 'proposed integration', 'Named in docs/UI; this repo only reads the operations repo\'s published intent graph (read-only Operations Window). Engine not implemented here.'],
-    ['Resource Miner', 'proposed integration', 'Named in public pages and docs; no miner implementation here (separate repo; private, not inspected).'],
-    ['Resource Brokerage', 'none found', 'No mention or implementation found.'],
-    ['Session Graph', 'none found', 'No mention or implementation found.'],
-    ['Truth Maintenance', 'none found', 'No mention or implementation found; this observatory adds only a deterministic stale/hold rule set.'],
-    ['Signal Router', 'none found', 'No mention or implementation found; GitHub Actions events are the existing signal source.'],
-    ['On-Track Reflex', 'none found', 'No mention or implementation found.'],
-    ['Witness', 'synthetic demonstration', 'Rooms, canvases and an offline build demo exist; static pre-written guidance, not a live reasoning system.'],
-    ['ACAT', 'native implementation', 'Assessment tool, prompts and schemas exist; protocol version is UNRATIFIED (see F).'],
-    ['SCVC', 'none found', 'One mention in an audit document; no implementation.'],
-  ];
-  methods.forEach(([m, label, note], i) => add({ id: 'method-' + m.toLowerCase().replace(/[^a-z]+/g, '-'), section: 'G', title: m + ' applicability', sources: ['files'], requires: ['files.method_mentions'],
-    status: label === 'native implementation' ? 'AMBER' : label === 'none found' ? 'GRAY' : label === 'synthetic demonstration' ? 'BLUE' : 'BLUE', label: label.toUpperCase(),
-    verification: label === 'none found' ? 'UNKNOWN' : 'VERIFIED_AT_REVISION', method: label, text: `${note} Mentions: ${show(mm[m] && mm[m].files)} file(s).`,
-    evidence: [thisRepo(obs, mm[m] && mm[m].example ? mm[m].example : 'repository text search', 'absence-search')], uncertainty: 'Text search only; a mention is not an implementation and no mention is not proof of absence.' }));
+  const xr = obs.cross_repo_mechanisms;
+  const LOCAL = { 'INTENT-OS': 'proposed integration', 'Resource Miner': 'proposed integration', 'Witness': 'synthetic demonstration', 'ACAT': 'native implementation' };
+  const order = ['INTENT-OS', 'Resource Miner', 'Resource Brokerage', 'Session Graph', 'Truth Maintenance', 'Signal Router', 'On-Track Reflex', 'Witness', 'ACAT', 'SCVC'];
+  const idOf = (m) => ({ SCVC: 'scvc' }[m] || m.toLowerCase().replace(/[^a-z]+/g, '-'));
+  const byId = (id) => (xr && Array.isArray(xr.mechanisms) ? xr.mechanisms.find((x) => x.id === id) : null);
+  const find = (m) => byId(idOf(m));
+  order.forEach((m) => {
+    const x = find(m);
+    const label = LOCAL[m] || 'none found locally';
+    const here = m === 'Witness' ? 'Rooms, canvases and an offline build demo exist locally; static pre-written guidance, not a live reasoning system.'
+      : m === 'ACAT' ? 'Assessment tool, prompts and schemas exist locally; protocol version and dimension count are UNRATIFIED here (see F).'
+        : `${m} has no local implementation (${show(mm[m] && mm[m].files)} file mention(s)).`;
+    const verified = x && Array.isArray(x.path_checks) && x.path_checks.length ? x.path_checks.every((c) => c.exists) : null;
+    const cross = x ? ` CROSS-REPO (${x.repo || xr.repo}@${String(xr.verified_at_sha || xr.repo_head_sha).slice(0, 12)}): ${x.integration}; maturity: ${x.maturity}; path ${x.paths.join(', ')} ${verified === null ? 'existence UNKNOWN' : verified ? 'present at that SHA' : 'NOT FOUND at that SHA'}.` : ' CROSS-REPO: not inspected (UNKNOWN).';
+    add({ id: 'method-' + m.toLowerCase().replace(/[^a-z]+/g, '-'), section: 'G', title: m + ' applicability', sources: ['files', 'xrepo'], requires: ['files.method_mentions'],
+      status: m === 'ACAT' ? 'AMBER' : x && verified !== false ? 'BLUE' : 'GRAY', label: label.toUpperCase(),
+      verification: x ? 'VERIFIED_AT_REVISION' : 'UNKNOWN', method: label, text: here + cross,
+      evidence: [thisRepo(obs, mm[m] && mm[m].example ? mm[m].example : 'repository text search', 'absence-search'), ...(x ? [ev(obs, x.repo || OPS, x.paths[0] || (x.issues && x.issues[0]) || 'inventory (no file path)', 'cross-repo-file', xr.verified_at_sha || xr.repo_head_sha)] : [])],
+      uncertainty: 'Existing in operations is not integration here. Text search only locally; operations hosted CI not inspected.' });
+  });
+  for (const id of ['document-source-reflex', 'ai-context']) {
+    const x = byId(id); if (!x) continue;
+    const ok = Array.isArray(x.path_checks) && x.path_checks.length ? x.path_checks.every((c) => c.exists) : null;
+    add({ id: 'xrepo-' + id, section: 'G', title: x.method + ' (cross-repo resource)', sources: ['xrepo'], requires: [], status: ok === false ? 'GRAY' : 'BLUE', label: 'CROSS-REPO, NOT INTEGRATED',
+      verification: 'VERIFIED_AT_REVISION', method: 'proposed integration', text: `${x.maturity}. ${x.integration}. Scope: ${x.scope}. Paths ${ok === null ? 'UNKNOWN' : ok ? 'present' : 'NOT FOUND'} at ${String(xr.verified_at_sha || xr.repo_head_sha).slice(0, 12)}.`,
+      evidence: [ev(obs, OPS, x.paths[0] || (x.issues && x.issues[0]) || 'inventory (no file path)', 'cross-repo-file', xr.verified_at_sha || xr.repo_head_sha)], uncertainty: 'Local tests were run by the analyst on a read-only clone; operations hosted CI not inspected.' });
+  }
+  const sib = byId('sibling-observatory');
+  if (sib) add({ id: 'sibling-observatory', section: 'G', title: 'Sibling observatory (operations draft PR)', sources: ['xrepo'], requires: [], status: 'AMBER', label: 'PARALLEL IMPLEMENTATION',
+    verification: 'VERIFIED_AT_REVISION', method: 'proposed integration', text: `${sib.maturity}. ${sib.integration}. Which observatory is canonical is a human decision.`,
+    evidence: [ev(obs, OPS, sib.paths[0] || (sib.issues && sib.issues[0]) || 'inventory (no file path)', 'cross-repo-file', xr.verified_at_sha || xr.repo_head_sha)], uncertainty: 'Not merged to operations main when inspected.' });
 
   add({ id: 'existing-mechanisms', section: 'D', title: 'Existing observer / projection resources reused', sources: ['files'], requires: ['files.paths_present'],
     status: 'BLUE', label: 'REUSED', verification: 'VERIFIED_AT_REVISION', method: 'native implementation',
@@ -276,7 +340,7 @@ export function deriveClaims(obs) {
   short('self-vs-behavior', 'All ACAT scores are self-reports; no independent behavioral join found (acat-x, acat-inspect are separate; join UNKNOWN).');
   short('findings-registry', 'F-H1 "Humility lowest": Confirmed in README/data file, withdrawn on website pages (PR #84). No independent replication registered.');
   short('prereg', 'Protocol text and OSF workflows exist; whether anything was registered is UNKNOWN.');
-  short('local-tests', lt ? lt.suites.map((s) => `${s.command}: ${s.pass} pass / ${s.fail} fail`).join('; ') + (ltFail ? '. Hosted CI passed the same command: contradiction kept; cause unconfirmed.' : '.') : 'No local run recorded.');
+  short('local-tests', lt ? lt.suites.map((s) => `${s.command}: ${s.pass} pass / ${s.fail} fail`).join('; ') + (ltFail ? '. Node 26 failures are environmental (passes on Node 22 like hosted CI); both kept.' : '.') : 'No local run recorded.');
   short('existing-mechanisms', 'Reused: Actions events, node tests, docs/*_E0.md, Operations Window / Attractor, document census. No new DB, queue or monitor.');
   short('authorization', au.label === 'NONE OBSERVED' ? 'No authorization to publish observed (UNKNOWN, not refusal).' : au.text);
 
@@ -284,14 +348,18 @@ export function deriveClaims(obs) {
 }
 
 // ---- stale labelling, dependency-propagated readiness, per-claim decisions -------------------
+const COVERAGE_SOURCES = { open_prs: ['prs'], review_threads: ['reviews', 'prs'], ci_runs_observed_sha: ['ci'], pr_check_runs: ['ci', 'prs'], open_issues: ['issues'] };
 export function finalizeClaims(claims, obs, fresh, prior) {
   const byId = new Map(claims.map((c) => [c.id, c]));
+  const incompleteSources = new Set((Array.isArray(obs.coverage) ? obs.coverage.filter((x) => x.complete !== true) : []).flatMap((x) => COVERAGE_SOURCES[x.name] || ['head']));
   for (const c of claims) {
     const missing = c.requires.filter((r) => get(obs, r) === undefined || get(obs, r) === null);
     if (missing.length) { c.status = 'GRAY'; c.label = 'HOLD: MISSING DEPENDENCY'; c.verification = 'UNKNOWN'; c.hold = true; c.hold_reason = 'MISSING_DEPENDENCY: ' + missing.join(', '); c.text = `Required evidence missing (${missing.join(', ')}). Shown as UNKNOWN, not as zero or complete.`; c.short = c.text; }
-    if (fresh.status !== 'FRESH' && c.sources.some((s) => REVISION_BOUND.has(s)) && !c.hold_reason?.startsWith('MISSING')) {
+    const partialHit = fresh.status === 'PARTIAL' && c.sources.some((x) => incompleteSources.has(x));
+    const globalHit = fresh.status !== 'FRESH' && fresh.status !== 'PARTIAL' && c.sources.some((x) => REVISION_BOUND.has(x));
+    if ((partialHit || globalHit) && c.id !== 'coverage' && !c.hold_reason?.startsWith('MISSING')) {
       c.stale_from = { status: c.status, label: c.label };
-      c.status = 'GRAY'; c.label = fresh.status === 'STALE' ? 'STALE' : 'UNKNOWN (freshness)'; c.verification = fresh.status === 'STALE' ? 'STALE' : 'UNKNOWN';
+      c.status = 'GRAY'; c.label = fresh.status === 'STALE' ? 'STALE' : fresh.status === 'PARTIAL' ? 'PARTIAL (collection incomplete)' : 'UNKNOWN (freshness)'; c.verification = fresh.status === 'STALE' ? 'STALE' : 'UNKNOWN';
       if (c.short) c.short = `[${c.label}] was: ${c.short}`;
       c.text = `[${c.label}: ${fresh.reason}] Previously: ${c.text}`;
     }

@@ -15,7 +15,9 @@
     "test:attractor": "node --test tests/ecosystem-attractor.node.test.mjs",
     "test:window": "node --test tests/operations-window.node.test.mjs",
     "test:save-watch": "node --test tests/acat-save-watch.node.test.mjs",
-    "test:observatory": "node --test tests/observatory.node.test.mjs"
+    "test:observatory": "node --test tests/observatory.node.test.mjs tests/observatory-integrity.node.test.mjs",
+    "observatory:local": "node scripts/observatory-local.mjs",
+    "observatory:mutate": "node scripts/observatory-mutate.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.13.3",

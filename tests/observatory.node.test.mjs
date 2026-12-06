@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { runPipeline, main } from '../scripts/observatory-run.mjs';
 import { computeStatus } from '../scripts/observatory-status.mjs';
 
-const BASE = JSON.parse(readFileSync('docs/observatory/inputs/observation.json', 'utf8'));
+const BASE = JSON.parse(readFileSync('docs/observatory/inputs/observation.public.json', 'utf8'));
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const T = '2026-12-06T22:30:00Z';
 const SHA = BASE.observed_sha;
@@ -174,7 +174,7 @@ test('observation timestamp alone does not change the idempotency key', () => {
 
 test('unchanged content with a new idempotency key -> NOOP_UNCHANGED (generation time excluded from hash)', () => {
   const prior = { ...base.manifest, idempotency_key: 'old-key' };
-  const r = runPipeline({ observation: BASE, generatedAt: '2030-01-01T00:00:00Z', prior });
+  const r = runPipeline({ observation: BASE, generatedAt: '2026-12-06T23:30:00Z', prior });
   assert.equal(r.action, 'NOOP_UNCHANGED');
 });
 
@@ -236,7 +236,7 @@ test('validation failure (self-report promoted to GREEN) throws and leaves outpu
     [console.log, console.error] = quiet;
     assert.ok(code === 0 || code === 1);
     if (code === 1) assert.ok(!existsSync(join(dir, 'evidence-manifest.json')));
-    assert.equal(JSON.parse(readFileSync(join(dir, 'observatory-status.json'), 'utf8')).schema, 'observatory-status/1');
+    assert.equal(JSON.parse(readFileSync(join(dir, 'observatory-status.json'), 'utf8')).schema, 'observatory-status/2');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
@@ -261,22 +261,20 @@ test('workflow: schedule is not active; publish job is not active', () => {
   assert.ok(!/git (push|commit)|gh pr |gh api .*-X (POST|PUT|PATCH|DELETE)/.test(active));
 });
 
-test('workflow: every job gated by OBSERVATORY_ENABLED; no secrets; least privilege', () => {
+test('workflow: every job gated by a level variable; no secrets; least privilege', () => {
   const jobs = active.split(/\n(?=  [a-z][\w-]*:\n)/).filter((j) => /^\s{2}[a-z][\w-]*:\n[\s\S]*runs-on:/.test(j));
   assert.ok(jobs.length >= 2);
-  for (const j of jobs) assert.match(j, /vars\.OBSERVATORY_ENABLED == 'true'/);
+  for (const j of jobs) assert.match(j, /vars\.OBSERVATORY_MANUAL_ENABLED == 'true'[\s\S]*vars\.OBSERVATORY_EVENTS_ENABLED == 'true'/);
   assert.ok(!/secrets\./.test(active));
   assert.match(active, /^permissions:\n\s+contents: read\n/m);
-  assert.ok(!/(write|admin)/.test(active.replace(/write-all/g, '')) || !/:\s*write/.test(active));
   assert.ok(!/:\s*write/.test(active));
-  assert.match(active, /status:\n\s+needs: generate\n\s+if: always\(\)/);
+  assert.match(active, /status:\n\s+needs: generate\n\s+if: >-\n\s+always\(\)/);
 });
-
 test('workflow: recursion guards, concurrency, pinned actions', () => {
   assert.match(active, /paths-ignore:\n\s+- "docs\/observatory\/\*\*"/);
   assert.match(active, /github\.actor != 'github-actions\[bot\]'/);
   assert.match(active, /\[skip ci\]/);
   assert.match(active, /concurrency:[\s\S]*cancel-in-progress: true/);
   for (const m of active.matchAll(/uses:\s*(\S+)@(\S+)/g)) assert.match(m[2], /^[0-9a-f]{40}$/, m[1] + ' not pinned by SHA');
-  for (const e of ['push', 'pull_request', 'workflow_run', 'issues', 'pull_request_review', 'pull_request_review_comment', 'workflow_dispatch']) assert.match(active, new RegExp(`^  ${e}:`, 'm'));
+  for (const e of ['push', 'pull_request_target', 'workflow_run', 'issues', 'pull_request_review', 'pull_request_review_comment', 'workflow_dispatch']) assert.match(active, new RegExp(`^  ${e}:`, 'm'));
 });
