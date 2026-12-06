@@ -1,0 +1,9 @@
+{
+  "revision": "78b866bd781807a10b082d87426e78b18f296554",
+  "ran_at": "2026-12-06T21:56:00Z",
+  "environment": "node v26.13.0 (local); hosted CI uses a different Node version",
+  "suites": [
+    { "command": "npx vitest run", "pass": 92, "fail": 16, "failing_files": 2, "note": "failures observed as TypeError reading 'clear' of undefined (localStorage) in jsdom; cause not confirmed (environment suspected), hosted 'Frontend Quality Gates' ran the same npm run test:run at this SHA and passed" },
+    { "command": "node --test tests/", "pass": 33, "fail": 0, "failing_files": 0, "note": null }
+  ]
+}

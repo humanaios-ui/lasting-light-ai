@@ -1,0 +1,12 @@
+{
+  "schema": "observatory-status/1",
+  "state": "CURRENT",
+  "reason": "last valid snapshot matches live head",
+  "checked_at": "2026-12-06T22:30:00Z",
+  "live_head_sha": "78b866bd781807a10b082d87426e78b18f296554",
+  "last_valid_source_sha": "78b866bd781807a10b082d87426e78b18f296554",
+  "last_valid_generated_at": "2026-12-06T22:30:00Z",
+  "failure_class": "NONE",
+  "failure_reason": null,
+  "authority_effect": "NONE"
+}

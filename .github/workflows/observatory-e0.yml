@@ -1,0 +1,116 @@
+# FDS: F8-Integration | Purpose: Living Repository Observatory E0 update workflow | Status: E0 DRAFT — DISABLED BY DEFAULT
+# Authority effect: NONE. Prepared for independent review; it does nothing unless a human sets the repository
+# variable OBSERVATORY_ENABLED=true. Dry-run only: output is an artifact, never committed, deployed or published.
+# Enablement steps: docs/observatory/SYSTEMS_ANALYSIS.md ("How a human enables it").
+name: Observatory E0 (dry run, disabled by default)
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/observatory/**"
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths-ignore:
+      - "docs/observatory/**"
+  workflow_run:
+    workflows:
+      - "Frontend Quality Gates"
+      - "Deploy to Cloudflare Pages"
+      - "Temporal Dissolution Gate (Q-TEMPORAL-DISSOLUTION-01)"
+      - "Framework Mapping Compliance Audit"
+    types: [completed]
+  issues:
+    types: [opened, closed, reopened, edited]
+  pull_request_review:
+    types: [submitted, dismissed]
+  pull_request_review_comment:
+    types: [created, edited, deleted]
+  workflow_dispatch: {}
+  # Periodic reconciliation — requires explicit authorization. Left commented out on purpose.
+  # schedule:
+  #   - cron: "17 5 * * *"
+
+# Least privilege: read-only. No job can push, comment, or deploy.
+permissions:
+  contents: read
+
+# One run per ref/event family; a newer event cancels the older one. The generator additionally
+# no-ops on an already-processed idempotency key (observed SHA + input hash).
+concurrency:
+  group: observatory-e0-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    # Gate 1: explicit repository variable (unset by default). Gate 2: ignore our own bot commits and skip markers.
+    if: >-
+      vars.OBSERVATORY_ENABLED == 'true' &&
+      github.actor != 'github-actions[bot]' &&
+      !contains(github.event.head_commit.message, '[skip ci]') &&
+      !contains(github.event.head_commit.message, '[observatory-skip]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+      issues: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Collect (read-only) and generate (dry run)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/observatory-collect.mjs --out "$RUNNER_TEMP/observation.json"
+          mkdir -p "$RUNNER_TEMP/obs-out"
+          cp -R docs/observatory/. "$RUNNER_TEMP/obs-out/"
+          node scripts/observatory-run.mjs --observation "$RUNNER_TEMP/observation.json" --out "$RUNNER_TEMP/obs-out"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: observatory-dry-run
+          path: ${{ runner.temp }}/obs-out
+          retention-days: 7
+
+  # Independent of the generator: runs even if `generate` failed, and does not import the generator.
+  status:
+    needs: generate
+    if: always() && vars.OBSERVATORY_ENABLED == 'true' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Write freshness status (last valid snapshot untouched)
+        run: |
+          mkdir -p "$RUNNER_TEMP/status"
+          node scripts/observatory-status.mjs --dir "$RUNNER_TEMP/status" --generator-result "${{ needs.generate.result }}" --live-head "${{ github.sha }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: observatory-status
+          path: ${{ runner.temp }}/status
+          retention-days: 7
+
+  # Publication is intentionally NOT active. A human must, in a reviewed commit, uncomment this job,
+  # grant contents: write to it, and set the repository variable OBSERVATORY_PUBLISH=true.
+  # publish:
+  #   needs: generate
+  #   if: vars.OBSERVATORY_ENABLED == 'true' && vars.OBSERVATORY_PUBLISH == 'true' && github.ref == 'refs/heads/main'
+  #   runs-on: ubuntu-latest
+  #   permissions:
+  #     contents: write
+  #   steps:
+  #     - uses: actions/download-artifact@<pin-by-sha>
+  #     # copy public-safe outputs into docs/observatory/ and commit with "[skip ci] observatory snapshot" only if
+  #     # `git diff --quiet` is false (the generator already skips unchanged content).

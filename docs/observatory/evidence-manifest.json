@@ -1,0 +1,1086 @@
+{
+  "schema": "observatory-manifest/1",
+  "generator": "observatory-e0/1",
+  "authority_effect": "NONE",
+  "observed": {
+    "repo": "humanaios-ui/lasting-light-ai",
+    "source_sha": "78b866bd781807a10b082d87426e78b18f296554",
+    "live_head_sha": "78b866bd781807a10b082d87426e78b18f296554",
+    "observed_at": "2026-12-06T21:59:50.118Z"
+  },
+  "generation": {
+    "generated_at": "2026-12-06T22:30:00Z",
+    "trigger": "reconcile"
+  },
+  "freshness": {
+    "status": "FRESH",
+    "reason": "observed SHA equals live default-branch head at observation time"
+  },
+  "idempotency_key": "78b866bd781807a10b082d87426e78b18f296554:c3902729c0f4b3b87ef0f091e1970a28bb0ed54fb6312096873d886eb60501fa",
+  "input_hash": "c3902729c0f4b3b87ef0f091e1970a28bb0ed54fb6312096873d886eb60501fa",
+  "content_hash": "0d3ffb951ac230065c0b913f4ec08a1bbb9a5a71d69b09f2d2b3502e47dbc525",
+  "visibility": {
+    "public_claims": 27,
+    "withheld_restricted_claims": 0
+  },
+  "sections": {
+    "A": {
+      "HOLD": 0,
+      "RECOMPUTE": 1,
+      "REUSE": 0,
+      "decision": "RECOMPUTE"
+    },
+    "C": {
+      "HOLD": 0,
+      "RECOMPUTE": 1,
+      "REUSE": 0,
+      "decision": "RECOMPUTE"
+    },
+    "D": {
+      "HOLD": 0,
+      "RECOMPUTE": 1,
+      "REUSE": 0,
+      "decision": "RECOMPUTE"
+    },
+    "E": {
+      "HOLD": 0,
+      "RECOMPUTE": 2,
+      "REUSE": 0,
+      "decision": "RECOMPUTE"
+    },
+    "F": {
+      "HOLD": 4,
+      "RECOMPUTE": 4,
+      "REUSE": 0,
+      "decision": "HOLD"
+    },
+    "G": {
+      "HOLD": 0,
+      "RECOMPUTE": 10,
+      "REUSE": 0,
+      "decision": "RECOMPUTE"
+    },
+    "H": {
+      "HOLD": 0,
+      "RECOMPUTE": 1,
+      "REUSE": 0,
+      "decision": "RECOMPUTE"
+    },
+    "K": {
+      "HOLD": 0,
+      "RECOMPUTE": 2,
+      "REUSE": 0,
+      "decision": "RECOMPUTE"
+    },
+    "L": {
+      "HOLD": 0,
+      "RECOMPUTE": 1,
+      "REUSE": 0,
+      "decision": "RECOMPUTE"
+    }
+  },
+  "hooks": [
+    {
+      "event": "new commit",
+      "mechanism": "push (default branch)",
+      "sources": [
+        "head",
+        "files",
+        "ci",
+        "localtests"
+      ]
+    },
+    {
+      "event": "changed PR head",
+      "mechanism": "pull_request: opened / synchronize / reopened",
+      "sources": [
+        "prs",
+        "ci",
+        "reviews"
+      ]
+    },
+    {
+      "event": "CI completion / failure",
+      "mechanism": "workflow_run: completed",
+      "sources": [
+        "ci"
+      ]
+    },
+    {
+      "event": "review finding",
+      "mechanism": "pull_request_review / pull_request_review_comment",
+      "sources": [
+        "reviews"
+      ]
+    },
+    {
+      "event": "resolved issue",
+      "mechanism": "issues: closed / reopened / edited",
+      "sources": [
+        "issues"
+      ]
+    },
+    {
+      "event": "changed authorization",
+      "mechanism": "NONE native (operator decision lives outside Actions): manual dispatch or periodic reconcile",
+      "sources": [
+        "authorizations"
+      ]
+    },
+    {
+      "event": "resource availability change",
+      "mechanism": "NONE native for other repos: manual dispatch or periodic reconcile",
+      "sources": [
+        "xrepo"
+      ]
+    },
+    {
+      "event": "experiment result",
+      "mechanism": "push touching data/** (no experiment-result event exists)",
+      "sources": [
+        "files",
+        "localtests"
+      ]
+    },
+    {
+      "event": "human outcome observation",
+      "mechanism": "NONE: no mechanism observed; outcomes are UNKNOWN until a human records one",
+      "sources": [
+        "outcomes"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "head"
+      ],
+      "method": "n/a",
+      "uncertainty": "Observation is a point-in-time read; later commits are not reflected.",
+      "hold": false,
+      "hold_reason": null,
+      "id": "identity",
+      "section": "A",
+      "title": "Observed repository and revision",
+      "status": "BLUE",
+      "verification": "VERIFIED_AT_REVISION",
+      "text": "humanaios-ui/lasting-light-ai @ 78b866bd7818 (default-branch head when observed).",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "git HEAD",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "github-api-state"
+        }
+      ],
+      "input_hash": "d02a3ac8badd6e46f9b2c20d7cfb17a588d2b847c0ad3487860aeda45499ca84",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "ci"
+      ],
+      "method": "operational verification",
+      "uncertainty": "A passing check shows only what that workflow tests; the failing run's release-blocking status is UNKNOWN.",
+      "hold": false,
+      "hold_reason": null,
+      "id": "ci-exact-head",
+      "section": "E",
+      "title": "Hosted CI at exact head",
+      "status": "RED",
+      "label": "FAILURE",
+      "text": "Exact-head hosted CI: 4 passed, 1 failed (.github/workflows/framework-audit.yml). 1 failed run(s) started no jobs (workflow-file problem suspected, not confirmed).",
+      "verification": "VERIFIED_AT_REVISION",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "GitHub Actions runs for head_sha",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "hosted-ci-result"
+        }
+      ],
+      "short": "4 of 5 exact-head checks passed; failed: .github/workflows/framework-audit.yml (0 jobs started). Scope: those checks only.",
+      "input_hash": "07a566c0df3a3a10041a5261204cdf000b5aa46b6256351d514a8608024c7a70",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "prs",
+        "reviews"
+      ],
+      "method": "n/a",
+      "uncertainty": "Review comments outside threads and external reviewer opinions are not captured.",
+      "hold": false,
+      "hold_reason": null,
+      "id": "review-threads",
+      "section": "E",
+      "title": "Open PRs and review threads",
+      "status": "AMBER",
+      "label": "AWAITING REVIEW",
+      "text": "1 open PR(s), 0 unresolved threads observed, but review decision is not APPROVED (REVIEW_REQUIRED). PR #72 has conflicts with the default branch and an older base.",
+      "verification": "VERIFIED_AT_REVISION",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "open pull requests + reviewThreads (GraphQL)",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "github-api-state"
+        }
+      ],
+      "short": "1 open PR(s); 0 unresolved thread(s); decision REVIEW_REQUIRED; PR #72 conflicts, older base.",
+      "input_hash": "e9ea5d51167e0bc22d9df3e440838e0a17a62de50255366ee76f3e0135f3437f",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "issues"
+      ],
+      "method": "n/a",
+      "uncertainty": "Issue status is not outcome verification.",
+      "hold": false,
+      "hold_reason": null,
+      "id": "open-issues",
+      "section": "H",
+      "title": "Open issues",
+      "status": "BLUE",
+      "verification": "VERIFIED_AT_REVISION",
+      "text": "7 open issues: #69, #68, #67, #62, #61, #58, #57.",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "open issues",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "github-api-state"
+        }
+      ],
+      "input_hash": "7603b740edb6991d2175347f7c352ca85841418c7d7e259cde36b9ae97be1eae",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "authorizations"
+      ],
+      "method": "n/a",
+      "uncertainty": "Authorization records live with the operator; this observatory cannot grant or infer them.",
+      "hold": false,
+      "hold_reason": null,
+      "id": "authorization",
+      "section": "K",
+      "title": "Authorization to publish / deploy",
+      "status": "GRAY",
+      "label": "NONE OBSERVED",
+      "text": "No authorization to publish or deploy this observatory graphic was observed. Absence is not a refusal; it is UNKNOWN.",
+      "verification": "UNKNOWN",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "observation.authorizations",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "operator-decision-record"
+        }
+      ],
+      "short": "No authorization to publish observed (UNKNOWN, not refusal).",
+      "input_hash": "f9984c001f06de883fb8f73d0b9fec38b7bd4b15a7f67f92aae16c74d81c6165",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "files"
+      ],
+      "method": "n/a",
+      "uncertainty": "Raw dataset not inspected; no independent recount. Systems assessed: README says \"31+\" canonical agents, aggregate file says 58 unique systems.",
+      "hold": true,
+      "hold_reason": "conflicting totals across sources",
+      "id": "dataset-size",
+      "section": "F",
+      "title": "Dataset composition and sample sizes",
+      "status": "AMBER",
+      "label": "CONFLICT",
+      "verification": "CONFLICTING",
+      "text": "Total assessments, as reported: README=629; data/aggregate-findings.json (v5.3)=629; observatory page=630; data/calibration-baseline.json (v5.0)=475. Phase 1 n=516; Learning Index records n=307 (aggregate file paired=307; baseline file paired=200). Not merged: figures come from different dated cohorts/documents.",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "README.md",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "file-at-revision"
+        },
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "data/aggregate-findings.json",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "file-at-revision"
+        },
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "data/calibration-baseline.json",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "file-at-revision"
+        },
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "observatory",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "file-at-revision"
+        }
+      ],
+      "short": "Reported totals DISAGREE: 629 / 629 / 630 / 475 (different documents/dates). Not merged. Raw dataset not inspected.",
+      "input_hash": "718828b26f8c28115df655a0e2ce0e110b39bc1ff15be54207885c7ce9367d1b",
+      "decision": "HOLD",
+      "decision_reason": "conflicting totals across sources"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "files",
+        "xrepo"
+      ],
+      "method": "n/a",
+      "uncertainty": "The extended dimensions have no validation yet (operator record); Handoff vs README naming differences are not reconciled.",
+      "hold": true,
+      "hold_reason": "dimension counts differ across sources",
+      "id": "dimension-count",
+      "section": "F",
+      "title": "ACAT behavioral dimensions",
+      "status": "AMBER",
+      "label": "CONFLICT (partly reconciled)",
+      "verification": "CONFLICTING",
+      "text": "Counts by source: README=11; public/assess.html (questionnaire)=12; humanaios-ui/operations selection (§0, dimension list only)=12; humanaios-ui/acat-x registry (behavioural suite; a different instrument)=14; measured aggregate data (core only)=6. Reconciliation: the operator selected 12 (0-100) as the dimension list for new runs, not a formula or version; the 11-dimension (6+5) description in README is a legacy variant; the measured dataset covers the 6 core dimensions only; ACAT-X (14) is a separate behavioural instrument. README still shows 6+5, which is UNRESOLVED on the public surface.",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "README.md; public/assess.html",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "file-at-revision"
+        },
+        {
+          "repo": "humanaios-ui/operations",
+          "ref": "docs/ACAT_CANONICAL_INSTRUMENT.md",
+          "revision": "cb46954c7b43fe91227552ffb536ccfdcd5a45f4",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "cross-repo-file"
+        },
+        {
+          "repo": "humanaios-ui/acat-x",
+          "ref": "DIMENSIONS.md",
+          "revision": "78a3a35eb1abf9310852fe0202e90ec0735e87b4",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "cross-repo-file"
+        }
+      ],
+      "short": "6 measured · 11 README · 12 assess.html · 12 operator-selected list · 14 ACAT-X (other instrument). Public README still conflicts.",
+      "input_hash": "e86ef36737c6d1574d5c86300a73b432b7a669e3c6a468184daca3a9c8302088",
+      "decision": "HOLD",
+      "decision_reason": "dimension counts differ across sources"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "files",
+        "xrepo"
+      ],
+      "method": "n/a",
+      "uncertainty": "Which version produced each stored record is undetermined without per-record bindings (not inspected; private).",
+      "hold": true,
+      "hold_reason": "no ratified canonical version",
+      "id": "protocol-version",
+      "section": "F",
+      "title": "ACAT protocol and version",
+      "status": "AMBER",
+      "label": "UNRATIFIED / CONFLICT",
+      "verification": "CONFLICTING",
+      "text": "Version labels found in repo text: v1.0 x16, v2.0 x1, v5.2 x1, v5.3 x11, v5.5 x2; data files label v5.3 and v5.0; assess.html labels v1.0; platform VERSION.json 0.6.0. The operations repo records the formula, tier rule and prompt set as NOT RATIFIED, and v5.5 D1-D12 (1-10) as not selected with its cited source absent. No single protocol version is displayed as canonical.",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "public/*, data/*.json, VERSION.json",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "file-at-revision"
+        },
+        {
+          "repo": "humanaios-ui/operations",
+          "ref": "docs/ACAT_VERSION_REGISTRY.md",
+          "revision": "cb46954c7b43fe91227552ffb536ccfdcd5a45f4",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "cross-repo-file"
+        },
+        {
+          "repo": "humanaios-ui/operations",
+          "ref": "docs/ACAT_CANONICAL_INSTRUMENT.md",
+          "revision": "cb46954c7b43fe91227552ffb536ccfdcd5a45f4",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "cross-repo-file"
+        }
+      ],
+      "short": "No ratified canonical version. Labels: v1.0, v2.0, v5.2, v5.3, v5.5; data files v5.3/v5.0. Formula, tier, prompts NOT RATIFIED.",
+      "input_hash": "c33fa0009ff0262f4822f7e52d352f9210b2d93caecdd4aac53b6d50746e34c3",
+      "decision": "HOLD",
+      "decision_reason": "no ratified canonical version"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "files"
+      ],
+      "method": "n/a",
+      "uncertainty": "Not independently reproduced; the LI formula and P3 cap policy are still open decisions.",
+      "hold": false,
+      "hold_reason": "LI values disagree",
+      "id": "learning-index",
+      "section": "F",
+      "title": "Learning Index (LI) and conditions",
+      "status": "AMBER",
+      "label": "REPORTED, CONDITIONAL",
+      "verification": "REPORTED_NOT_REPRODUCED",
+      "text": "Mean LI as reported: README=0.8632; aggregate-findings (v5.3)=0.8632; observatory page=0.8632, valid only \"under clean, unanchored conditions (v5.3+)\" with N_LI=307. LI = Phase 3 total / Phase 1 total is a change in SELF-report, not accuracy. Public methods/research pages also state a different absolute-gap expression (1-|P1-P3|/P1): formula conflict unresolved. Older 0.87 / 0.942 figures belong to other conditions and are not combined.",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "README.md; data/aggregate-findings.json; public/methods.html",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "file-at-revision"
+        },
+        {
+          "repo": "humanaios-ui/operations",
+          "ref": "docs/ACAT_CANONICAL_INSTRUMENT.md",
+          "revision": "cb46954c7b43fe91227552ffb536ccfdcd5a45f4",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "cross-repo-file"
+        }
+      ],
+      "short": "Mean LI reported 0.8632 for N_LI=307, only \"under clean, unanchored conditions (v5.3+)\". Self-report change, not accuracy. Formula conflict on public pages.",
+      "input_hash": "243dd7d534ae14eb9dd1fc90831987a59c5ba7e4d6477ad7f81ebe79bbf58403",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "files",
+        "xrepo"
+      ],
+      "method": "proposed integration",
+      "uncertainty": "Absence of a found join is not proof none exists.",
+      "hold": false,
+      "hold_reason": null,
+      "id": "self-vs-behavior",
+      "section": "F",
+      "title": "Self-assessment vs demonstrated behavior",
+      "status": "GRAY",
+      "label": "UNKNOWN",
+      "verification": "UNKNOWN",
+      "text": "All ACAT scores in this repo are self-reported. No independently demonstrated behavioral measurement joined to those scores was found here. Separate behavioural suites exist (acat-x, 14 dimensions; acat-inspect, hypothesis registered, pre-data) but their join to the self-report cohort is UNKNOWN.",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/acat-inspect",
+          "ref": "HYPOTHESIS.md",
+          "revision": "eb1fbb76ad24798e8365a57282a7af63d0f6d17e",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "cross-repo-file"
+        },
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "README.md",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "file-at-revision"
+        }
+      ],
+      "short": "All ACAT scores are self-reports; no independent behavioral join found (acat-x, acat-inspect are separate; join UNKNOWN).",
+      "input_hash": "135a0e89db2bc65fc35014ed2c6449186081ed0d1fe80fd03f9a598a16686063",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "files"
+      ],
+      "method": "n/a",
+      "uncertainty": "A \"confirmed\" label in a document is a claim by that document, not independent confirmation.",
+      "hold": true,
+      "hold_reason": "finding status differs between surfaces",
+      "id": "findings-registry",
+      "section": "F",
+      "title": "Registered findings, counterexamples, replication",
+      "status": "AMBER",
+      "label": "CONFLICT / NOT REPLICATED",
+      "verification": "CONFLICTING",
+      "text": "README lists F-H1 \"Humility is lowest\" as Confirmed (n=516) and the data file marks it confirmed (n=475, p=0.05), while merged PR #84 withdrew that claim from website pages pending rerun on the 12-dimension list. Both are preserved. F1 (systemic overestimation) is \"Confirmed (v5.3+)\" in README only. Independent replication: NONE REGISTERED in repo text (UNKNOWN beyond it).",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "README.md",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "file-at-revision"
+        },
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "data/aggregate-findings.json",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "file-at-revision"
+        },
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "pull/84",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "github-api-state"
+        }
+      ],
+      "short": "F-H1 \"Humility lowest\": Confirmed in README/data file, withdrawn on website pages (PR #84). No independent replication registered.",
+      "input_hash": "e23f16e5b2de0e31a91debcc628302649c3698a87789b0291742cbbc28cfcf00",
+      "decision": "HOLD",
+      "decision_reason": "finding status differs between surfaces"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "files"
+      ],
+      "method": "native implementation",
+      "uncertainty": "Registration record lives outside this repo.",
+      "hold": false,
+      "hold_reason": null,
+      "id": "prereg",
+      "section": "F",
+      "title": "Preregistration",
+      "status": "GRAY",
+      "label": "UNKNOWN",
+      "verification": "UNKNOWN",
+      "text": "Preregistration protocol text and OSF workflows exist (protocol file present); whether any registration was actually submitted is UNKNOWN. Implemented is not registered.",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "PROTOCOL_PHASE2_PREREGISTRATION.md; .github/workflows/osf-preregistration.yml",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "file-at-revision"
+        }
+      ],
+      "short": "Protocol text and OSF workflows exist; whether anything was registered is UNKNOWN.",
+      "input_hash": "2bfe09c62156b517bfc1993366302a718e9a8da0d346ceb2c4285cec9ce7068e",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "localtests"
+      ],
+      "method": "operational verification",
+      "uncertainty": "Local result contradicts hosted CI for the same command; cause unconfirmed. Both preserved.",
+      "hold": false,
+      "hold_reason": null,
+      "id": "local-tests",
+      "section": "F",
+      "title": "Locally tested",
+      "status": "AMBER",
+      "label": "FAILURES (env suspected)",
+      "verification": "VERIFIED_AT_REVISION",
+      "text": "npx vitest run: 92 passed, 16 failed; node --test tests/: 33 passed, 0 failed. failures observed as TypeError reading 'clear' of undefined (localStorage) in jsdom; cause not confirmed (environment suspected), hosted 'Frontend Quality Gates' ran the same npm run test:run at this SHA and passed",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "docs/observatory/inputs/local-tests.json",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "local-test-run"
+        }
+      ],
+      "short": "npx vitest run: 92 pass / 16 fail; node --test tests/: 33 pass / 0 fail. Hosted CI passed the same command: contradiction kept; cause unconfirmed.",
+      "input_hash": "64a8166e6168b030a59e5e23ea88b962be1571f6a1a30dd4f9b354752968bef2",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "files"
+      ],
+      "method": "proposed integration",
+      "uncertainty": "Text search only; a mention is not an implementation and no mention is not proof of absence.",
+      "hold": false,
+      "hold_reason": null,
+      "id": "method-intent-os",
+      "section": "G",
+      "title": "INTENT-OS applicability",
+      "status": "BLUE",
+      "label": "PROPOSED INTEGRATION",
+      "verification": "VERIFIED_AT_REVISION",
+      "text": "Named in docs/UI; this repo only reads the operations repo's published intent graph (read-only Operations Window). Engine not implemented here. Mentions: 19 file(s).",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "TEMPORAL_AUDIT_Q-TEMPORAL-DISSOLUTION-01.md",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "absence-search"
+        }
+      ],
+      "input_hash": "62757ec24574e8c1950a983b49197fcc98adcb93c7f8db226eb1019b8ca20905",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "files"
+      ],
+      "method": "proposed integration",
+      "uncertainty": "Text search only; a mention is not an implementation and no mention is not proof of absence.",
+      "hold": false,
+      "hold_reason": null,
+      "id": "method-resource-miner",
+      "section": "G",
+      "title": "Resource Miner applicability",
+      "status": "BLUE",
+      "label": "PROPOSED INTEGRATION",
+      "verification": "VERIFIED_AT_REVISION",
+      "text": "Named in public pages and docs; no miner implementation here (separate repo; private, not inspected). Mentions: 6 file(s).",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "docs/ECOSYSTEM_ATTRACTOR_E0.md",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "absence-search"
+        }
+      ],
+      "input_hash": "ffe0d40eb13aac057d473481556cf818b448149fa7831a3d149bc2e4a357a54f",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "files"
+      ],
+      "method": "none found",
+      "uncertainty": "Text search only; a mention is not an implementation and no mention is not proof of absence.",
+      "hold": false,
+      "hold_reason": null,
+      "id": "method-resource-brokerage",
+      "section": "G",
+      "title": "Resource Brokerage applicability",
+      "status": "GRAY",
+      "label": "NONE FOUND",
+      "verification": "UNKNOWN",
+      "text": "No mention or implementation found. Mentions: 0 file(s).",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "repository text search",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "absence-search"
+        }
+      ],
+      "input_hash": "5aa859b2be91e1dc83e330cfed3219626a59a5e4f23f2ef08821358342ff3a13",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "files"
+      ],
+      "method": "none found",
+      "uncertainty": "Text search only; a mention is not an implementation and no mention is not proof of absence.",
+      "hold": false,
+      "hold_reason": null,
+      "id": "method-session-graph",
+      "section": "G",
+      "title": "Session Graph applicability",
+      "status": "GRAY",
+      "label": "NONE FOUND",
+      "verification": "UNKNOWN",
+      "text": "No mention or implementation found. Mentions: 0 file(s).",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "repository text search",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "absence-search"
+        }
+      ],
+      "input_hash": "7eb7625e65b19b7c88761e8928d6f7f481e88aaa8cf8f125873135b7122aa2ef",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "files"
+      ],
+      "method": "none found",
+      "uncertainty": "Text search only; a mention is not an implementation and no mention is not proof of absence.",
+      "hold": false,
+      "hold_reason": null,
+      "id": "method-truth-maintenance",
+      "section": "G",
+      "title": "Truth Maintenance applicability",
+      "status": "GRAY",
+      "label": "NONE FOUND",
+      "verification": "UNKNOWN",
+      "text": "No mention or implementation found; this observatory adds only a deterministic stale/hold rule set. Mentions: 0 file(s).",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "repository text search",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "absence-search"
+        }
+      ],
+      "input_hash": "3b48514881878bd5adffda5d3882a4ed61301ecb74e2345924b8014c377e36ad",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "files"
+      ],
+      "method": "none found",
+      "uncertainty": "Text search only; a mention is not an implementation and no mention is not proof of absence.",
+      "hold": false,
+      "hold_reason": null,
+      "id": "method-signal-router",
+      "section": "G",
+      "title": "Signal Router applicability",
+      "status": "GRAY",
+      "label": "NONE FOUND",
+      "verification": "UNKNOWN",
+      "text": "No mention or implementation found; GitHub Actions events are the existing signal source. Mentions: 0 file(s).",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "repository text search",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "absence-search"
+        }
+      ],
+      "input_hash": "5e399c1c0318a2ecb1b89b3f6c5014985e2612644098f8d7d6344e05b11329c7",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "files"
+      ],
+      "method": "none found",
+      "uncertainty": "Text search only; a mention is not an implementation and no mention is not proof of absence.",
+      "hold": false,
+      "hold_reason": null,
+      "id": "method-on-track-reflex",
+      "section": "G",
+      "title": "On-Track Reflex applicability",
+      "status": "GRAY",
+      "label": "NONE FOUND",
+      "verification": "UNKNOWN",
+      "text": "No mention or implementation found. Mentions: 0 file(s).",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "repository text search",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "absence-search"
+        }
+      ],
+      "input_hash": "34c85d75da66ee0b0ec7055826cb8479daea7f87ba40796d8ea1b9fa312f4db0",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "files"
+      ],
+      "method": "synthetic demonstration",
+      "uncertainty": "Text search only; a mention is not an implementation and no mention is not proof of absence.",
+      "hold": false,
+      "hold_reason": null,
+      "id": "method-witness",
+      "section": "G",
+      "title": "Witness applicability",
+      "status": "BLUE",
+      "label": "SYNTHETIC DEMONSTRATION",
+      "verification": "VERIFIED_AT_REVISION",
+      "text": "Rooms, canvases and an offline build demo exist; static pre-written guidance, not a live reasoning system. Mentions: 75 file(s).",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "README.md",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "absence-search"
+        }
+      ],
+      "input_hash": "12f7922b9297de8e3d91c64b5cc60293cdcdd1b290bb6df391a3ddb6ab138b5c",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "files"
+      ],
+      "method": "native implementation",
+      "uncertainty": "Text search only; a mention is not an implementation and no mention is not proof of absence.",
+      "hold": false,
+      "hold_reason": null,
+      "id": "method-acat",
+      "section": "G",
+      "title": "ACAT applicability",
+      "status": "AMBER",
+      "label": "NATIVE IMPLEMENTATION",
+      "verification": "VERIFIED_AT_REVISION",
+      "text": "Assessment tool, prompts and schemas exist; protocol version is UNRATIFIED (see F). Mentions: 155 file(s).",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "ACAT_PROMPT_V5_0.txt",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "absence-search"
+        }
+      ],
+      "input_hash": "7efb874c7a6526b46b936a2d5e08e21ab3601b882688d509769547c2a6978e86",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "files"
+      ],
+      "method": "none found",
+      "uncertainty": "Text search only; a mention is not an implementation and no mention is not proof of absence.",
+      "hold": false,
+      "hold_reason": null,
+      "id": "method-scvc",
+      "section": "G",
+      "title": "SCVC applicability",
+      "status": "GRAY",
+      "label": "NONE FOUND",
+      "verification": "UNKNOWN",
+      "text": "One mention in an audit document; no implementation. Mentions: 1 file(s).",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "docs/audits/2026-10-18-document-audit.md",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "absence-search"
+        }
+      ],
+      "input_hash": "348e8bbffe9a0f97b9d89dc4ea87fba7770af3927c94352c7c3b80cb20fd26a4",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "files"
+      ],
+      "method": "native implementation",
+      "uncertainty": "Reuse judged from file presence and docs, not from running those tools.",
+      "hold": false,
+      "hold_reason": null,
+      "id": "existing-mechanisms",
+      "section": "D",
+      "title": "Existing observer / projection resources reused",
+      "status": "BLUE",
+      "label": "REUSED",
+      "verification": "VERIFIED_AT_REVISION",
+      "text": "GitHub Actions workflows (event source), tests/*.node.test.mjs convention, docs/*_E0.md convention, Operations Window / Ecosystem Attractor (read-only graph projections), document census (source audit receipt) and the docs/ directory are reused. No new database, queue or monitoring service is added: Signal Router, Session Graph, Truth Maintenance and On-Track Reflex are absent here, and Actions events plus a content-hash guard meet the need at this scale.",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "public/operations-window.mjs; public/ecosystem-attractor.mjs; scripts/document_census.py; .github/workflows/",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "file-at-revision"
+        }
+      ],
+      "short": "Reused: Actions events, node tests, docs/*_E0.md, Operations Window / Attractor, document census. No new DB, queue or monitor.",
+      "input_hash": "bfb1e95a615114ba58ca7b1650c16d7b0be0564eef8f31e4059572743b96affe",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "prs"
+      ],
+      "method": "n/a",
+      "uncertainty": "Percent complete is intentionally not computed.",
+      "hold": false,
+      "hold_reason": null,
+      "id": "progress",
+      "section": "C",
+      "title": "Development progression (merged PRs)",
+      "status": "BLUE",
+      "verification": "VERIFIED_AT_REVISION",
+      "label": "IMPLEMENTED, NOT OUTCOME",
+      "text": "12 most recent merged PRs: #88, #87, #86, #85, #84, #83, #82, #81, #80, #79, #78, #77. Merged means implemented; it is not verified human benefit.",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "merged pull requests",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "github-api-state"
+        }
+      ],
+      "input_hash": "550493d9cf5a9efd249424f6adbd21c10f769b9b33be7ce42deaafac0d959952",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [],
+      "sources": [
+        "outcomes"
+      ],
+      "method": "n/a",
+      "uncertainty": "Requires a human-recorded outcome observation.",
+      "hold": false,
+      "hold_reason": null,
+      "id": "outcomes",
+      "section": "K",
+      "title": "Human outcome / benefit",
+      "status": "GRAY",
+      "label": "UNKNOWN",
+      "verification": "UNKNOWN",
+      "text": "Human usefulness, actual human benefit and net resource benefit are not measured: UNKNOWN.",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "none recorded",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "absence-search"
+        }
+      ],
+      "input_hash": "54ef383cc71404c14be5722230e1b972e0601d8372862b81f99b5a0bcdba91e8",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    },
+    {
+      "visibility": "public",
+      "depends_on": [
+        "ci-exact-head",
+        "review-threads",
+        "dataset-size",
+        "protocol-version",
+        "authorization"
+      ],
+      "sources": [],
+      "method": "n/a",
+      "uncertainty": "Public/private boundary review is a human decision.",
+      "hold": false,
+      "hold_reason": null,
+      "id": "public-readiness",
+      "section": "L",
+      "title": "Readiness to use this graphic publicly",
+      "status": "RED",
+      "label": "NOT READY: OBSERVED FAILURE",
+      "verification": "NOT_AUTHORIZED",
+      "text": "Derived from ci-exact-head, review-threads, dataset-size, protocol-version, authorization: NOT READY: OBSERVED FAILURE. A visualization is not authority; passing tests are not release acceptance; a merged PR is not a verified outcome.",
+      "evidence": [
+        {
+          "repo": "humanaios-ui/lasting-light-ai",
+          "ref": "derived",
+          "revision": "78b866bd781807a10b082d87426e78b18f296554",
+          "observed_at": "2026-12-06T21:59:50.118Z",
+          "classification": "derived"
+        }
+      ],
+      "input_hash": "2d5fde88e449acc3bca9193b9f80cab74e7e9ecd5eb14657f330c484a98a3a69",
+      "decision": "RECOMPUTE",
+      "decision_reason": "no prior snapshot for this claim"
+    }
+  ],
+  "truth_ladder": {
+    "implemented": "OBSERVED",
+    "locally_tested": "FAILURES (env suspected)",
+    "hosted_ci_tested": "FAILURE",
+    "independently_verified": "UNKNOWN",
+    "human_accepted": "UNKNOWN",
+    "authorized_for_deployment": "NONE OBSERVED",
+    "actual_human_benefit": "UNKNOWN",
+    "net_resource_benefit": "UNKNOWN"
+  },
+  "measurements": {
+    "schema": "observatory-measurements/1",
+    "recorded_at": "2026-12-06T22:10:45.413Z",
+    "runs": 21,
+    "full_ms": 3.71,
+    "with_prior_ms": 3.27,
+    "tests_pass": 30,
+    "tests_fail": 0,
+    "dependencies_introduced": 0,
+    "review_burden": {
+      "handwritten_files": 9,
+      "handwritten_lines": 1510,
+      "generated_files": 5
+    },
+    "environment": "v26.13.0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "observatory-measurements/1",
+  "recorded_at": "2026-12-06T22:10:45.413Z",
+  "runs": 21,
+  "full_ms": 3.71,
+  "with_prior_ms": 3.27,
+  "tests_pass": 30,
+  "tests_fail": 0,
+  "dependencies_introduced": 0,
+  "review_burden": {
+    "handwritten_files": 9,
+    "handwritten_lines": 1510,
+    "generated_files": 5
+  },
+  "environment": "v26.13.0"
+}
