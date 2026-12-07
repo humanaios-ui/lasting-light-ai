@@ -4,7 +4,6 @@
 # Mode: State-based compliance (COMPLIANT or NON_COMPLIANT, no phase-based gating)
 # Status: Deployed to all 31 HumanAIOS repositories
 # Note: Per Q-TEMPORAL-DISSOLUTION-01, audit uses actual compliance state not calendar phases
----
 
 name: Framework Mapping Compliance Audit
 
