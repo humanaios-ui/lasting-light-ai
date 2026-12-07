@@ -128,3 +128,7 @@ Layer map: F1-Seed · F2-BuildingBlock · F3-Component · F5-System · F8-Integr
 - NOT: "production-validated", "proven", "regulatory-grade", "certified"
 - Tradition 11: attraction not promotion — no pitching until relationship alignment documented
 - The data is open. The research is published. The art is the instrument.
+
+## Evidence-bound agent prompt research
+
+The operator approved bounded research methods P01–P04 (reproduce, test discriminating power, reconcile documentation, reflect on instructions) and retrieval coverage experiments. See the [shared Operations guidance candidate](https://github.com/humanaios-ui/operations/blob/f67c9491c386549da0f3c8a4d64778ba2754a303/docs/AGENT_PROMPT_RESEARCH.md) and [Operations PR #1546](https://github.com/humanaios-ui/operations/pull/1546). This is research guidance pending reviewed delivery, not new authority or an automatic production prompt update. Missing retrieval is UNKNOWN; agent reflection proposes lessons, independent review tests them. Do not alter ACAT assessment prompts, preregistered instruments, blinded tasks, formulas, scoring or datasets as part of this research guidance. Existing trusted instructions and governance take precedence.
