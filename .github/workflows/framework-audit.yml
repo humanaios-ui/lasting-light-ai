@@ -1,10 +1,8 @@
 # FDS: F3-GitHub | Purpose: GitHub Actions workflow | Status: ACTIVE
----
 # FDS: Framework Deployment System | Per-repo audit workflow
 # Mode: State-based compliance (COMPLIANT or NON_COMPLIANT, no phase-based gating)
 # Status: Deployed to all 31 HumanAIOS repositories
 # Note: Per Q-TEMPORAL-DISSOLUTION-01, audit uses actual compliance state not calendar phases
----
 
 name: Framework Mapping Compliance Audit
 
@@ -18,8 +16,9 @@ on:
     branches: [main]
   push:
     branches: [main]
-  schedule:
-    - cron: '0 10 * * *'
+  # Schedule remains disabled until reactivation is explicitly reviewed.
+  # schedule:
+  #   - cron: '0 10 * * *'
   workflow_dispatch: {}
 
 permissions:
@@ -35,20 +34,23 @@ jobs:
         id: audit
         run: |
           echo "Auditing FRAMEWORK_MAPPING.md reference in CLAUDE.md..."
-          REPO_NAME="${{ github.repository }}"
 
           # Check if CLAUDE.md exists
           if [ ! -f "CLAUDE.md" ]; then
             echo "status=missing-claude-md" >> $GITHUB_OUTPUT
-            echo "⚠️  FRAMEWORK AUDIT WARNING — CLAUDE.md not found in repo"
-            echo "Action: Create CLAUDE.md with Framework Reference section"
-            exit 0
+            echo "❌ FRAMEWORK AUDIT FAIL — CLAUDE.md not found in repo"
+            echo "Action: Review the applicable framework reference requirement"
+            exit 1
           fi
 
           # Extract Framework Reference section (from heading to next ## or EOF)
           # Then check if it contains literal "FRAMEWORK_MAPPING.md" reference
-          if sed -n '/^## Framework Reference/,/^##[^#]/p' CLAUDE.md 2>/dev/null | \
-             grep -q 'FRAMEWORK_MAPPING.md'; then
+          if awk '
+            /^## Framework Reference[[:space:]]*$/ { section=1; next }
+            /^# / || /^## / { section=0 }
+            section && index($0, "FRAMEWORK_MAPPING.md") { found=1 }
+            END { exit(found ? 0 : 1) }
+          ' CLAUDE.md; then
             echo "status=compliant" >> $GITHUB_OUTPUT
             echo "✅ FRAMEWORK AUDIT PASS — FRAMEWORK_MAPPING.md referenced in Framework Reference section"
             exit 0
@@ -82,37 +84,8 @@ jobs:
           echo "This audit checks for presence of FRAMEWORK_MAPPING.md reference."
           echo "No phase-based gating: all repos checked uniformly per Q-TEMPORAL-DISSOLUTION-01."
 
-      - name: Dispatch compliance event to operations
-        if: always() && failure() && steps.audit.outputs.status != 'missing-claude-md'
-        uses: actions/github-script@v7
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          # TODO: Replace GITHUB_TOKEN with cross-repo token (GitHub App installation token)
-          # when dispatching to humanaios-ui/operations repository
-          script: |
-            const repo = context.repo.repo;
-            const owner = context.repo.owner;
-            const status = '${{ steps.audit.outputs.status }}';
-            const sha = context.sha;
-            const timestamp = new Date().toISOString();
-
-            try {
-              await github.rest.repos.createDispatchEvent({
-                owner: 'humanaios-ui',
-                repo: 'operations',
-                event_type: 'framework-audit-result',
-                client_payload: {
-                  source_repo: `${owner}/${repo}`,
-                  compliance_status: status,
-                  commit_sha: sha,
-                  audit_timestamp: timestamp
-                }
-              });
-              console.log(`✅ Dispatched compliance result to operations repo: ${status}`);
-            } catch (error) {
-              console.log(`⚠️  Dispatch to operations failed: ${error.message}`);
-              console.log('Compliance result logged in CI workflow.');
-            }
+      # Cross-repository dispatch withheld: separate authorization and credentials required.
+      # The audit result remains in this workflow log.
 
       - name: Audit summary
         if: always()
