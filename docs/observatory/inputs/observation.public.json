@@ -1,0 +1,915 @@
+{
+  "schema": "observatory-observation/2",
+  "repo": "humanaios-ui/lasting-light-ai",
+  "observed_sha": "78b866bd781807a10b082d87426e78b18f296554",
+  "live_head_sha": "78b866bd781807a10b082d87426e78b18f296554",
+  "live_head_start_sha": "78b866bd781807a10b082d87426e78b18f296554",
+  "observed_at": "2026-12-06T22:53:09.259Z",
+  "collector": {
+    "revision": "d58cc8ec49a834472adf317edbdc52c1a5a5d0ca",
+    "script_blob_sha": "f75e65babe5ce0833c25f19caf272531ebd10fa0",
+    "mode": "separate-source-checkout"
+  },
+  "collection_cost": {
+    "ms": 12727,
+    "api_requests": 43
+  },
+  "coverage": [
+    {
+      "name": "ci_runs_observed_sha",
+      "total_available": 6,
+      "inspected": 6,
+      "omitted": 0,
+      "inaccessible": 0,
+      "cap": 300,
+      "window": false,
+      "complete": true
+    },
+    {
+      "name": "open_prs",
+      "total_available": 2,
+      "inspected": 2,
+      "omitted": 0,
+      "inaccessible": 0,
+      "cap": 50,
+      "window": false,
+      "complete": true
+    },
+    {
+      "name": "review_threads",
+      "total_available": 0,
+      "inspected": 0,
+      "omitted": 0,
+      "inaccessible": 0,
+      "cap": 300,
+      "window": false,
+      "complete": true
+    },
+    {
+      "name": "pr_check_runs",
+      "total_available": 7,
+      "inspected": 7,
+      "omitted": 0,
+      "inaccessible": 0,
+      "cap": 2500,
+      "window": false,
+      "complete": true
+    },
+    {
+      "name": "open_issues",
+      "total_available": 7,
+      "inspected": 7,
+      "omitted": 0,
+      "inaccessible": 0,
+      "cap": 200,
+      "window": false,
+      "complete": true
+    },
+    {
+      "name": "merged_prs",
+      "total_available": 62,
+      "inspected": 12,
+      "omitted": 50,
+      "inaccessible": 0,
+      "cap": 12,
+      "window": true,
+      "complete": true
+    }
+  ],
+  "ci": {
+    "runs": [
+      {
+        "workflow": "PR-Agent independent review (GPT on Azure)",
+        "status": "completed",
+        "conclusion": "skipped",
+        "head_sha": "78b866bd781807a10b082d87426e78b18f296554",
+        "run_number": 12,
+        "jobs_count": null
+      },
+      {
+        "workflow": "Temporal Dissolution Gate (Q-TEMPORAL-DISSOLUTION-01)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "78b866bd781807a10b082d87426e78b18f296554",
+        "run_number": 100,
+        "jobs_count": null
+      },
+      {
+        "workflow": "Deploy to Cloudflare Pages",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "78b866bd781807a10b082d87426e78b18f296554",
+        "run_number": 48,
+        "jobs_count": null
+      },
+      {
+        "workflow": "Frontend Quality Gates",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "78b866bd781807a10b082d87426e78b18f296554",
+        "run_number": 216,
+        "jobs_count": null
+      },
+      {
+        "workflow": ".github/workflows/framework-audit.yml",
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "78b866bd781807a10b082d87426e78b18f296554",
+        "run_number": 251,
+        "jobs_count": 0
+      },
+      {
+        "workflow": "pages build and deployment",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "78b866bd781807a10b082d87426e78b18f296554",
+        "run_number": 498,
+        "jobs_count": null
+      }
+    ]
+  },
+  "pr_checks": [
+    {
+      "number": 72,
+      "head_sha": "d125bd2c6d549ace240d33828230d017dc443c8f",
+      "combined_state": "pending",
+      "combined_sha": "d125bd2c6d549ace240d33828230d017dc443c8f",
+      "checks": [
+        {
+          "name": "copilot",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "d125bd2c6d549ace240d33828230d017dc443c8f"
+        },
+        {
+          "name": "CodeRabbit",
+          "status": "completed",
+          "conclusion": "neutral",
+          "head_sha": "d125bd2c6d549ace240d33828230d017dc443c8f"
+        },
+        {
+          "name": "Cloudflare Pages",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "d125bd2c6d549ace240d33828230d017dc443c8f"
+        },
+        {
+          "name": "e2e",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "d125bd2c6d549ace240d33828230d017dc443c8f"
+        },
+        {
+          "name": "quality",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "d125bd2c6d549ace240d33828230d017dc443c8f"
+        },
+        {
+          "name": "Enforce temporal purity (Q-TEMPORAL-DISSOLUTION-01)",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "d125bd2c6d549ace240d33828230d017dc443c8f"
+        }
+      ]
+    },
+    {
+      "number": 89,
+      "head_sha": "d58cc8ec49a834472adf317edbdc52c1a5a5d0ca",
+      "combined_state": "pending",
+      "combined_sha": "d58cc8ec49a834472adf317edbdc52c1a5a5d0ca",
+      "checks": [
+        {
+          "name": "Cloudflare Pages",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "d58cc8ec49a834472adf317edbdc52c1a5a5d0ca"
+        }
+      ]
+    }
+  ],
+  "open_prs": [
+    {
+      "number": 72,
+      "title": "[Z1 DRAFT][ACAT #750] Clarify public instrument variants and LI interpretation",
+      "draft": false,
+      "head_sha": "d125bd2c6d549ace240d33828230d017dc443c8f",
+      "base_sha": "824940a4378fe8a66b51b55740185f4b01380621",
+      "updated_at": "2026-11-29T20:44:41Z",
+      "mergeable": "CONFLICTING",
+      "review_decision": "REVIEW_REQUIRED",
+      "threads_total": 0,
+      "unresolved_threads": 0,
+      "outdated_threads": 0,
+      "unresolved_outdated_threads": 0
+    },
+    {
+      "number": 89,
+      "title": "[DRAFT] Observatory E0: Lasting Light AI systems dashboard + disabled living-update workflow",
+      "draft": true,
+      "head_sha": "d58cc8ec49a834472adf317edbdc52c1a5a5d0ca",
+      "base_sha": "78b866bd781807a10b082d87426e78b18f296554",
+      "updated_at": "2026-12-06T22:11:52Z",
+      "mergeable": "MERGEABLE",
+      "review_decision": "REVIEW_REQUIRED",
+      "threads_total": 0,
+      "unresolved_threads": 0,
+      "outdated_threads": 0,
+      "unresolved_outdated_threads": 0
+    }
+  ],
+  "merged_prs": [
+    {
+      "number": 88,
+      "title": "Z1 E0.1: Witness-infused Evidence Galaxy using approved original design",
+      "merged_at": "2026-12-03T05:17:42Z"
+    },
+    {
+      "number": 87,
+      "title": "Z1 E0: Witness Living Pools research site and feedback-to-correction navigation",
+      "merged_at": "2026-12-03T05:31:45Z"
+    },
+    {
+      "number": 86,
+      "title": "HOLD: record homepage → user interface boundary (supersedes direct prototype linking)",
+      "merged_at": "2026-12-03T05:32:25Z"
+    },
+    {
+      "number": 85,
+      "title": "[Z1] Utility-first homepage and multimodal evidence preview",
+      "merged_at": "2026-12-02T08:53:17Z"
+    },
+    {
+      "number": 84,
+      "title": "Take down 'Humility is the lowest' claims across the website",
+      "merged_at": "2026-12-03T05:33:56Z"
+    },
+    {
+      "number": 83,
+      "title": "Turn on /review (GPT reviewer) for website PRs",
+      "merged_at": "2026-11-29T22:56:08Z"
+    },
+    {
+      "number": 82,
+      "title": "Tell Sentry when an ACAT save fails; retire n8n trigger",
+      "merged_at": "2026-11-29T22:55:50Z"
+    },
+    {
+      "number": 81,
+      "title": "Home page tool: score all 12 dimensions",
+      "merged_at": "2026-11-29T22:55:10Z"
+    },
+    {
+      "number": 80,
+      "title": "Assessment tool: ask and show all 12 dimensions",
+      "merged_at": "2026-11-29T22:54:46Z"
+    },
+    {
+      "number": 79,
+      "title": "Observatory: show live ACAT counts from Supabase",
+      "merged_at": "2026-11-29T16:31:24Z"
+    },
+    {
+      "number": 77,
+      "title": "Methods and Research: withdraw unreproduced figures",
+      "merged_at": "2026-11-29T16:24:57Z"
+    },
+    {
+      "number": 75,
+      "title": "Sentry error reports for the site (off until VITE_SENTRY_DSN is set)",
+      "merged_at": "2026-11-29T20:44:57Z"
+    }
+  ],
+  "open_issues": [
+    {
+      "number": 57,
+      "title": "[HIGH] Resolve historical JWT exposure provenance and trust status",
+      "labels": []
+    },
+    {
+      "number": 58,
+      "title": "[Research] ACAT X-ray Gate — calibration vs programming behavior and bidirectional trial conformance",
+      "labels": []
+    },
+    {
+      "number": 61,
+      "title": "Research: Federated context assembly study — Azure experiment, manuscript, and newsletter bridge",
+      "labels": []
+    },
+    {
+      "number": 62,
+      "title": "[Document Intelligence] ACAT/research/public-site full-file claim→source audit (Copilot + CodeRabbit)",
+      "labels": []
+    },
+    {
+      "number": 67,
+      "title": "SYSTEM AUDIT PROMPT v3 — OFFLINE AGENT EXECUTION & RECURSIVE IMPROVEMENT",
+      "labels": [
+        "audit-protocol",
+        "needs-scope"
+      ]
+    },
+    {
+      "number": 68,
+      "title": "[Website design lock] Current brand + Witness-only entry + federated living-site architecture",
+      "labels": []
+    },
+    {
+      "number": 69,
+      "title": "[Z1 E0] HumanAIOS Living Attractor — read-only ecosystem constellation preview",
+      "labels": []
+    }
+  ],
+  "xrepo": [
+    {
+      "repo": "humanaios-ui/operations",
+      "path": "docs/ACAT_CANONICAL_INSTRUMENT.md",
+      "sha": "cb46954c7b43fe91227552ffb536ccfdcd5a45f4",
+      "blob_sha": "b5984707f0fa07a444040630a02fcb1f04f92698",
+      "visibility": "public"
+    },
+    {
+      "repo": "humanaios-ui/operations",
+      "path": "docs/ACAT_VERSION_REGISTRY.md",
+      "sha": "cb46954c7b43fe91227552ffb536ccfdcd5a45f4",
+      "blob_sha": "7e4ac2cf0d49e23259d063ed7ea218386d0a10fe",
+      "visibility": "public"
+    },
+    {
+      "repo": "humanaios-ui/acat-x",
+      "path": "DIMENSIONS.md",
+      "sha": "78a3a35eb1abf9310852fe0202e90ec0735e87b4",
+      "blob_sha": "e380de31ef4a6b6da4e0a0dc44d447dbed3028f3",
+      "visibility": "public"
+    },
+    {
+      "repo": "humanaios-ui/acat-inspect",
+      "path": "HYPOTHESIS.md",
+      "sha": "eb1fbb76ad24798e8365a57282a7af63d0f6d17e",
+      "blob_sha": "2004243f98101057f761eedcd17718de75efc0b1",
+      "visibility": "public"
+    },
+    {
+      "repo": "humanaios-ui/ACAT-Observatory",
+      "path": null,
+      "sha": "251a47c9802c03796ac418207bf17cf9dffc6419",
+      "blob_sha": null,
+      "visibility": "public"
+    },
+    {
+      "repo": "humanaios-ui/research",
+      "path": null,
+      "sha": "52409a24651c4c9c972eabbc2121fca61ee5a317",
+      "blob_sha": null,
+      "visibility": "public"
+    }
+  ],
+  "cross_repo_mechanisms": {
+    "schema": "observatory-cross-repo-mechanisms/1",
+    "recorded_by": "analyst (read-only inspection of public repository content; hand-recorded, not auto-updated)",
+    "recorded_at": "2026-12-06T22:50:00Z",
+    "repo": "humanaios-ui/operations",
+    "repo_head_sha": "cb46954c7b43fe91227552ffb536ccfdcd5a45f4",
+    "note": "LOCAL absence (this repository) is distinct from CROSS-REPOSITORY availability (operations). Existing in operations is not integration here. Local test runs were made on a read-only clone of operations main at the SHA above (Python 3.12; SCVC test needs jsonschema). Hosted CI results for operations workflows were NOT inspected: UNKNOWN.",
+    "verified_at_sha": "cb46954c7b43fe91227552ffb536ccfdcd5a45f4",
+    "mechanisms": [
+      {
+        "id": "intent-os",
+        "method": "INTENT-OS",
+        "paths": [
+          "humanaios-funding-pipeline/resource-miner/resource_miner/intent_os.py"
+        ],
+        "maturity": "implemented module (261 lines) plus intent-os.html; no dedicated unit test identified in this pass",
+        "scope": "intent projection inside the Resource Miner package",
+        "integration": "native in operations; PROPOSED integration with this repo (this repo only names INTENT-OS in docs/UI)",
+        "issues": [
+          "humanaios-ui/operations#641",
+          "humanaios-ui/operations#588"
+        ],
+        "local_tests": "UNKNOWN (not run)",
+        "path_checks": [
+          {
+            "path": "humanaios-funding-pipeline/resource-miner/resource_miner/intent_os.py",
+            "exists": true,
+            "blob_sha": "8c05393fc39d3579bee42663a515dab29da3b0a1"
+          }
+        ]
+      },
+      {
+        "id": "resource-miner",
+        "method": "Resource Miner",
+        "paths": [
+          "humanaios-funding-pipeline/resource-miner/resource_miner/miner.py"
+        ],
+        "maturity": "package with many modules, a unittest suite and several CI workflows (resource-miner-pr.yml runs `unittest discover -s tests`)",
+        "scope": "resource discovery/projection pipeline; mines are read-only by contract",
+        "integration": "native in operations; no consumer or import in this repo (not integrated)",
+        "issues": [
+          "humanaios-ui/operations#588",
+          "humanaios-ui/operations#826",
+          "humanaios-ui/operations#1002"
+        ],
+        "local_tests": "UNKNOWN (full suite not run)",
+        "path_checks": [
+          {
+            "path": "humanaios-funding-pipeline/resource-miner/resource_miner/miner.py",
+            "exists": true,
+            "blob_sha": "cf008ccc2405275693d88fec4f0fdaaf4e076d13"
+          }
+        ]
+      },
+      {
+        "id": "resource-brokerage",
+        "method": "Resource Brokerage",
+        "paths": [
+          "humanaios-funding-pipeline/resource-miner/resource_miner/broker.py",
+          "humanaios-funding-pipeline/resource-miner/resource_miner/internal_repository_broker.py"
+        ],
+        "maturity": "implemented modules (668 and 332 lines); broker replay workflow flta-ibi-broker-replay.yml exists",
+        "scope": "internal repository / opportunity brokering inside operations",
+        "integration": "native in operations; absent in this repo; not integrated",
+        "issues": [
+          "humanaios-ui/operations#588"
+        ],
+        "local_tests": "UNKNOWN (not run)",
+        "path_checks": [
+          {
+            "path": "humanaios-funding-pipeline/resource-miner/resource_miner/broker.py",
+            "exists": true,
+            "blob_sha": "25957e7bbe32e1b9a46573cfe3ac789fa41bb83e"
+          },
+          {
+            "path": "humanaios-funding-pipeline/resource-miner/resource_miner/internal_repository_broker.py",
+            "exists": true,
+            "blob_sha": "47e5efac8bcfd7eedb384c8ce61360ea5994001b"
+          }
+        ]
+      },
+      {
+        "id": "session-graph",
+        "method": "Session Graph",
+        "paths": [
+          "chat_graph/build_longitudinal_graph.py",
+          "chat_graph/README.md"
+        ],
+        "maturity": "deterministic stdlib compiler/validator; README declares 'derived, non-canonical; authority effect: none'; planning issue is an open SEED",
+        "scope": "cross-chat longitudinal evidence graph (entities, assertions, sources, events)",
+        "integration": "synthetic/derived artifact in operations; no link to this repo's data",
+        "issues": [
+          "humanaios-ui/operations#677"
+        ],
+        "local_tests": "`build_longitudinal_graph.py --check` PASS (entities=195 assertions=444 sources=41 events=41); no unit tests identified",
+        "path_checks": [
+          {
+            "path": "chat_graph/build_longitudinal_graph.py",
+            "exists": true,
+            "blob_sha": "9cfe049e3b1f9e9ad8d095fbb6cc326134abc0b1"
+          },
+          {
+            "path": "chat_graph/README.md",
+            "exists": true,
+            "blob_sha": "8b3258aaa132a032ab57cf66cff2a35ef13a6f41"
+          }
+        ]
+      },
+      {
+        "id": "truth-maintenance",
+        "method": "Truth Maintenance",
+        "paths": [
+          "humanaios-funding-pipeline/resource-miner/resource_miner/claim_state_machine.py"
+        ],
+        "maturity": "implemented (622 lines) with tests/test_claim_state_machine.py",
+        "scope": "SCOPED: state machine for opportunity claims, not a general truth-maintenance system over research claims",
+        "integration": "native in operations for opportunity claims; not applied to this repo's research claims (proposed)",
+        "issues": [],
+        "local_tests": "7 tests OK",
+        "path_checks": [
+          {
+            "path": "humanaios-funding-pipeline/resource-miner/resource_miner/claim_state_machine.py",
+            "exists": true,
+            "blob_sha": "d00a2cc04fed0726342d7d8130040bb7294d1f6b"
+          }
+        ]
+      },
+      {
+        "id": "document-source-reflex",
+        "method": "Document-source reflex (stale-claim analogue)",
+        "paths": [
+          "humanaios-funding-pipeline/resource-miner/resource_miner/document_source_reflex.py",
+          "humanaios-funding-pipeline/resource-miner/docs/DOCUMENT_SOURCE_REFLEX.md"
+        ],
+        "maturity": "pure bounded projector over caller-supplied data (no network/file writes); emits SOURCE_CHANGED_REVERIFY, SOURCE_CHANGE_UNMAPPED, STALE_RECEIPT, MISSING_VERIFICATION, MERGED_WITH_FAILED_ADMISSION; caps 50 sources/500 bindings/50 PRs",
+        "scope": "evidence-gathering opportunities; explicitly not an approval mechanism. Its allowlist already names humanaios-ui/lasting-light-ai as a permitted source repository",
+        "integration": "closest existing mechanism to this observatory's hook table; NOT wired to this repo (no consumer here). Reuse is a proposed integration, not performed",
+        "issues": [],
+        "local_tests": "21 tests OK",
+        "path_checks": [
+          {
+            "path": "humanaios-funding-pipeline/resource-miner/resource_miner/document_source_reflex.py",
+            "exists": true,
+            "blob_sha": "34e2a6b095e1e6a52905303e8742fdfeb30b65ca"
+          },
+          {
+            "path": "humanaios-funding-pipeline/resource-miner/docs/DOCUMENT_SOURCE_REFLEX.md",
+            "exists": true,
+            "blob_sha": "69e5fc9dd6f1f7a81b63cda78e9143b42bcc5671"
+          }
+        ]
+      },
+      {
+        "id": "on-track-reflex",
+        "method": "On-Track Reflex",
+        "paths": [
+          "humanaios-funding-pipeline/resource-miner/resource_miner/on_track_reflex.py",
+          "humanaios-funding-pipeline/resource-miner/resource_miner/on_track_progress.py",
+          "humanaios-funding-pipeline/resource-miner/resource_miner/on_track_execution.py"
+        ],
+        "maturity": "implemented with tests (test_on_track_reflex.py, test_on_track_execution.py, browser/UI tests) and workflows on-track-reflex-observe.yml / on-track-reflex-execution.yml; execution PR #930 merged",
+        "scope": "joins declared GitHub work with a separate live HTTP test into a non-authorizing view; receipt is UNSIGNED; 'tested local HTTP never means a human achieved the goal'",
+        "integration": "native in operations, operationally exercised there by CI workflows (hosted results UNKNOWN); absent in this repo; not integrated",
+        "issues": [
+          "humanaios-ui/operations#928"
+        ],
+        "local_tests": "on_track_reflex: 38 tests OK",
+        "path_checks": [
+          {
+            "path": "humanaios-funding-pipeline/resource-miner/resource_miner/on_track_reflex.py",
+            "exists": true,
+            "blob_sha": "25bcb7d1be105d4e7869f9b918436eac430e2709"
+          },
+          {
+            "path": "humanaios-funding-pipeline/resource-miner/resource_miner/on_track_progress.py",
+            "exists": true,
+            "blob_sha": "9449dc5a87fc7cb33229b80fe05ab7d13745059f"
+          },
+          {
+            "path": "humanaios-funding-pipeline/resource-miner/resource_miner/on_track_execution.py",
+            "exists": true,
+            "blob_sha": "30c3988ee83748a8b0c5bd75b3bfddcbf05a7c39"
+          }
+        ]
+      },
+      {
+        "id": "scvc",
+        "method": "SCVC (state continuity verification)",
+        "paths": [
+          "tools/state_continuity_verification_v0_1.py"
+        ],
+        "maturity": "implemented (236 lines), 38 tests, scvc-milestone-witness.yml workflow (workflow_run + daily schedule in operations)",
+        "scope": "SYNTHETIC: finite checks are exhaustive only over caller-supplied synthetic sets; does not authenticate sources",
+        "integration": "synthetic demonstration in operations; not integrated here",
+        "issues": [],
+        "local_tests": "38 tests OK (requires jsonschema)",
+        "path_checks": [
+          {
+            "path": "tools/state_continuity_verification_v0_1.py",
+            "exists": true,
+            "blob_sha": "971e27ed5b28f8bb859797bf43271a3233df2cb8"
+          }
+        ]
+      },
+      {
+        "id": "ai-context",
+        "method": "AI context generator and schema",
+        "paths": [
+          "tools/ai_context_generator_v0_1.py",
+          "schemas/ai_context_v1.schema.json"
+        ],
+        "maturity": "implemented (693 lines) plus JSON schema; smoke tests only",
+        "scope": "machine-readable state projection for AI agents from REGISTERED.md, CLAUDE.md, system_graph.json and the GitHub API",
+        "integration": "native in operations; not used by this repo",
+        "issues": [
+          "humanaios-ui/operations#641"
+        ],
+        "local_tests": "10 tests OK",
+        "path_checks": [
+          {
+            "path": "tools/ai_context_generator_v0_1.py",
+            "exists": true,
+            "blob_sha": "15301a55083c186a41f11b0974b09c1496935f49"
+          },
+          {
+            "path": "schemas/ai_context_v1.schema.json",
+            "exists": true,
+            "blob_sha": "c2e5a6d01b36588582cbb6a422d73016de5673bf"
+          }
+        ]
+      },
+      {
+        "id": "signal-router",
+        "method": "Signal Router",
+        "paths": [],
+        "maturity": "no implementation file found by filename search on main (acat/api/routes/*_router.py are unrelated HTTP routers); referenced as planned work in docs (#640/#641)",
+        "scope": "planned session-persistence signal routing",
+        "integration": "PROPOSED only; neither local nor cross-repo implementation found",
+        "issues": [
+          "humanaios-ui/operations#641"
+        ],
+        "local_tests": "n/a",
+        "path_checks": []
+      },
+      {
+        "id": "sibling-observatory",
+        "method": "Sibling Repository Systems Observatory (operations)",
+        "paths": [],
+        "maturity": "NOT on operations main: tools/observatory_dashboard_v1_0.py exists only on the branch of open DRAFT PR humanaios-ui/operations#1543 (Python, parallel implementation of the same mission)",
+        "scope": "operations repo dashboard; separate stack from this Node implementation",
+        "integration": "PROPOSED/unmerged; convergent design, not shared code. Which implementation is canonical is an open human decision",
+        "issues": [
+          "humanaios-ui/operations#1543"
+        ],
+        "local_tests": "not run",
+        "path_checks": []
+      }
+    ],
+    "issues_inspected": [
+      {
+        "ref": "humanaios-ui/operations#641",
+        "title": "[Process] INTENT-OS Session Persistence & Signal Router Integration",
+        "state": "open",
+        "updated_at": "2026-12-06T13:15:31Z"
+      },
+      {
+        "ref": "humanaios-ui/operations#677",
+        "title": "[Session Graph][Seed] Evidence-hydrated longitudinal chat graph",
+        "state": "open",
+        "updated_at": "2026-12-06T17:15:24Z"
+      },
+      {
+        "ref": "humanaios-ui/operations#928",
+        "title": "On-Track Reflex v0.1",
+        "state": "open",
+        "updated_at": "2026-12-06T13:15:33Z"
+      },
+      {
+        "ref": "humanaios-ui/operations#1002",
+        "title": "Experiment: verified INTENT-OS feedback to versioned Resource Miner replay",
+        "state": "open",
+        "updated_at": "2026-12-06T17:15:22Z"
+      },
+      {
+        "ref": "humanaios-ui/operations#588",
+        "title": "HumanAIOS Resource System: Miner + Manager + PII + Activity Graph",
+        "state": "open",
+        "updated_at": "2026-12-06T15:46:35Z"
+      },
+      {
+        "ref": "humanaios-ui/operations#826",
+        "title": "[Research Graph][Resource Miner] Bounded resource-complementarity experiment",
+        "state": "open",
+        "updated_at": "2026-12-06T15:39:02Z"
+      }
+    ]
+  },
+  "authorizations": [],
+  "local_tests": {
+    "revision": "78b866bd781807a10b082d87426e78b18f296554",
+    "ran_at": "2026-12-06T21:56:00Z",
+    "environment": "node v26.13.0 and node 22 via npx (hosted Frontend Quality Gates uses Node 22); run in the observatory-branch checkout, whose application sources equal the observed SHA (the branch adds only observato",
+    "suites": [
+      {
+        "command": "npx vitest run (Node 26.13)",
+        "pass": 92,
+        "fail": 16,
+        "failing_files": 2,
+        "note": "16 failures: localStorage.clear is undefined; Node 26 ships an experimental global localStorage (needs --localstorage-file) that shadows the jsdom one. Environment cause, reproduced by switching Node version"
+      },
+      {
+        "command": "npx vitest run (Node 22)",
+        "pass": 108,
+        "fail": 0,
+        "failing_files": 0,
+        "note": "same suite, 12 files, all pass under the hosted Node version; matches hosted Frontend Quality Gates at this SHA"
+      },
+      {
+        "command": "node --test tests/ (before observatory tests)",
+        "pass": 33,
+        "fail": 0,
+        "failing_files": 0,
+        "note": null
+      }
+    ]
+  },
+  "files": {
+    "readme": {
+      "total": 629,
+      "phase1": 516,
+      "li_records": 307,
+      "mean_li": 0.8632,
+      "core_dimensions": 6,
+      "extended_dimensions": 5,
+      "humility_confirmed": true
+    },
+    "aggregate": {
+      "version": "5.3",
+      "total": 629,
+      "unique_systems": 58,
+      "paired": 307,
+      "mean_li": 0.8632,
+      "humility_n": 475,
+      "humility_p": 0.05,
+      "humility_status": "confirmed",
+      "coverage_current": 200,
+      "coverage_target": 50
+    },
+    "baseline": {
+      "version": "5.0",
+      "total": 475,
+      "paired": 200
+    },
+    "observatory_page": {
+      "assessments": 630,
+      "mean_li": 0.8632
+    },
+    "assess": {
+      "dimension_count": 12,
+      "core": 6,
+      "extended": 6,
+      "version_label": "v1.0"
+    },
+    "li_formula_absolute_gap_on_public_pages": true,
+    "version_mentions": {
+      "v1.0": 16,
+      "v2.0": 1,
+      "v5.2": 1,
+      "v5.3": 11,
+      "v5.5": 2
+    },
+    "method_mentions": {
+      "INTENT-OS": {
+        "files": 19,
+        "example": "TEMPORAL_AUDIT_Q-TEMPORAL-DISSOLUTION-01.md"
+      },
+      "Resource Miner": {
+        "files": 6,
+        "example": "docs/ECOSYSTEM_ATTRACTOR_E0.md"
+      },
+      "Resource Brokerage": {
+        "files": 0,
+        "example": null
+      },
+      "Session Graph": {
+        "files": 0,
+        "example": null
+      },
+      "Truth Maintenance": {
+        "files": 0,
+        "example": null
+      },
+      "Signal Router": {
+        "files": 0,
+        "example": null
+      },
+      "On-Track Reflex": {
+        "files": 0,
+        "example": null
+      },
+      "SCVC": {
+        "files": 1,
+        "example": "docs/audits/2026-10-18-document-audit.md"
+      },
+      "Witness": {
+        "files": 75,
+        "example": "README.md"
+      },
+      "ACAT": {
+        "files": 155,
+        "example": "ACAT_PROMPT_V5_0.txt"
+      }
+    },
+    "workflows": [
+      {
+        "file": "acat-bot-test.yml",
+        "name": "ACAT Bot Testing",
+        "triggers": [
+          "workflow_dispatch"
+        ],
+        "yaml_documents": 1
+      },
+      {
+        "file": "contamination-review.yml",
+        "name": "Contamination Review Pipeline",
+        "triggers": [
+          "workflow_dispatch",
+          "repository_dispatch"
+        ],
+        "yaml_documents": 1
+      },
+      {
+        "file": "deploy-cloudflare-pages.yml",
+        "name": "Deploy to Cloudflare Pages",
+        "triggers": [
+          "push"
+        ],
+        "yaml_documents": 1
+      },
+      {
+        "file": "document-census-regression.yml",
+        "name": "Document Census Regression",
+        "triggers": [
+          "pull_request",
+          "push"
+        ],
+        "yaml_documents": 1
+      },
+      {
+        "file": "evidence-galaxy-e01.yml",
+        "name": "Evidence Galaxy E0.1 — Witness experience smoke",
+        "triggers": [
+          "pull_request"
+        ],
+        "yaml_documents": 1
+      },
+      {
+        "file": "framework-audit.yml",
+        "name": "Framework Mapping Compliance Audit",
+        "triggers": [
+          "pull_request",
+          "push",
+          "schedule",
+          "workflow_dispatch"
+        ],
+        "yaml_documents": 2
+      },
+      {
+        "file": "frontend-quality-gates.yml",
+        "name": "Frontend Quality Gates",
+        "triggers": [
+          "pull_request",
+          "push"
+        ],
+        "yaml_documents": 1
+      },
+      {
+        "file": "living-pools-e0.yml",
+        "name": "Witness Living Pools · research navigation E0",
+        "triggers": [
+          "pull_request"
+        ],
+        "yaml_documents": 1
+      },
+      {
+        "file": "osf-preregistration-test.yml",
+        "name": "OSF Pre-Registration Test (Draft Creation Only)",
+        "triggers": [
+          "workflow_dispatch"
+        ],
+        "yaml_documents": 1
+      },
+      {
+        "file": "osf-preregistration.yml",
+        "name": "OSF Pre-Registration Workflow",
+        "triggers": [
+          "pull_request"
+        ],
+        "yaml_documents": 1
+      },
+      {
+        "file": "osf-publish-registration.yml",
+        "name": "OSF Publish Registration (Manual Approval)",
+        "triggers": [
+          "workflow_dispatch"
+        ],
+        "yaml_documents": 1
+      },
+      {
+        "file": "pr-agent-review.yml",
+        "name": "PR-Agent independent review (GPT on Azure)",
+        "triggers": [
+          "issue_comment"
+        ],
+        "yaml_documents": 1
+      },
+      {
+        "file": "temporal-dissolution-gate.yml",
+        "name": "Temporal Dissolution Gate (Q-TEMPORAL-DISSOLUTION-01)",
+        "triggers": [
+          "pull_request",
+          "push"
+        ],
+        "yaml_documents": 1
+      }
+    ],
+    "inspected_file_count": 337,
+    "paths_present": {
+      "public/assess.html": true,
+      "src/components/AcatTool.tsx": true,
+      "src/lib/supabase.ts": true,
+      "supabase/migrations": true,
+      "apps_scripts/acat_apps_script_v5.1.gs": true,
+      "observatory": true,
+      "public/operations-window.mjs": true,
+      "public/ecosystem-attractor.mjs": true,
+      "scripts/document_census.py": true,
+      ".github/workflows/frontend-quality-gates.yml": true,
+      "data/aggregate-findings.json": true,
+      "src/witness/offline-build-demo.ts": true,
+      "public/evidence-galaxy.html": true,
+      "docs/EVIDENCE-GRAPH.md": true,
+      "public/acat-save-watch.js": true,
+      "PROTOCOL_PHASE2_PREREGISTRATION.md": true,
+      ".github/workflows/osf-preregistration.yml": true
+    },
+    "platform_version": "0.6.0"
+  }
+}

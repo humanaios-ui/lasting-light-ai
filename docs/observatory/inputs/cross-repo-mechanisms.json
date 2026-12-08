@@ -1,0 +1,128 @@
+{
+  "schema": "observatory-cross-repo-mechanisms/1",
+  "recorded_by": "analyst (read-only inspection of public repository content; hand-recorded, not auto-updated)",
+  "recorded_at": "2026-12-06T22:50:00Z",
+  "repo": "humanaios-ui/operations",
+  "repo_head_sha": "cb46954c7b43fe91227552ffb536ccfdcd5a45f4",
+  "note": "LOCAL absence (this repository) is distinct from CROSS-REPOSITORY availability (operations). Existing in operations is not integration here. Local test runs were made on a read-only clone of operations main at the SHA above (Python 3.12; SCVC test needs jsonschema). Hosted CI results for operations workflows were NOT inspected: UNKNOWN.",
+  "mechanisms": [
+    {
+      "id": "intent-os",
+      "method": "INTENT-OS",
+      "paths": ["humanaios-funding-pipeline/resource-miner/resource_miner/intent_os.py"],
+      "maturity": "implemented module (261 lines) plus intent-os.html; no dedicated unit test identified in this pass",
+      "scope": "intent projection inside the Resource Miner package",
+      "integration": "native in operations; PROPOSED integration with this repo (this repo only names INTENT-OS in docs/UI)",
+      "issues": ["humanaios-ui/operations#641", "humanaios-ui/operations#588"],
+      "local_tests": "UNKNOWN (not run)"
+    },
+    {
+      "id": "resource-miner",
+      "method": "Resource Miner",
+      "paths": ["humanaios-funding-pipeline/resource-miner/resource_miner/miner.py"],
+      "maturity": "package with many modules, a unittest suite and several CI workflows (resource-miner-pr.yml runs `unittest discover -s tests`)",
+      "scope": "resource discovery/projection pipeline; mines are read-only by contract",
+      "integration": "native in operations; no consumer or import in this repo (not integrated)",
+      "issues": ["humanaios-ui/operations#588", "humanaios-ui/operations#826", "humanaios-ui/operations#1002"],
+      "local_tests": "UNKNOWN (full suite not run)"
+    },
+    {
+      "id": "resource-brokerage",
+      "method": "Resource Brokerage",
+      "paths": ["humanaios-funding-pipeline/resource-miner/resource_miner/broker.py", "humanaios-funding-pipeline/resource-miner/resource_miner/internal_repository_broker.py"],
+      "maturity": "implemented modules (668 and 332 lines); broker replay workflow flta-ibi-broker-replay.yml exists",
+      "scope": "internal repository / opportunity brokering inside operations",
+      "integration": "native in operations; absent in this repo; not integrated",
+      "issues": ["humanaios-ui/operations#588"],
+      "local_tests": "UNKNOWN (not run)"
+    },
+    {
+      "id": "session-graph",
+      "method": "Session Graph",
+      "paths": ["chat_graph/build_longitudinal_graph.py", "chat_graph/README.md"],
+      "maturity": "deterministic stdlib compiler/validator; README declares 'derived, non-canonical; authority effect: none'; planning issue is an open SEED",
+      "scope": "cross-chat longitudinal evidence graph (entities, assertions, sources, events)",
+      "integration": "synthetic/derived artifact in operations; no link to this repo's data",
+      "issues": ["humanaios-ui/operations#677"],
+      "local_tests": "`build_longitudinal_graph.py --check` PASS (entities=195 assertions=444 sources=41 events=41); no unit tests identified"
+    },
+    {
+      "id": "truth-maintenance",
+      "method": "Truth Maintenance",
+      "paths": ["humanaios-funding-pipeline/resource-miner/resource_miner/claim_state_machine.py"],
+      "maturity": "implemented (622 lines) with tests/test_claim_state_machine.py",
+      "scope": "SCOPED: state machine for opportunity claims, not a general truth-maintenance system over research claims",
+      "integration": "native in operations for opportunity claims; not applied to this repo's research claims (proposed)",
+      "issues": [],
+      "local_tests": "7 tests OK"
+    },
+    {
+      "id": "document-source-reflex",
+      "method": "Document-source reflex (stale-claim analogue)",
+      "paths": ["humanaios-funding-pipeline/resource-miner/resource_miner/document_source_reflex.py", "humanaios-funding-pipeline/resource-miner/docs/DOCUMENT_SOURCE_REFLEX.md"],
+      "maturity": "pure bounded projector over caller-supplied data (no network/file writes); emits SOURCE_CHANGED_REVERIFY, SOURCE_CHANGE_UNMAPPED, STALE_RECEIPT, MISSING_VERIFICATION, MERGED_WITH_FAILED_ADMISSION; caps 50 sources/500 bindings/50 PRs",
+      "scope": "evidence-gathering opportunities; explicitly not an approval mechanism. Its allowlist already names humanaios-ui/lasting-light-ai as a permitted source repository",
+      "integration": "closest existing mechanism to this observatory's hook table; NOT wired to this repo (no consumer here). Reuse is a proposed integration, not performed",
+      "issues": [],
+      "local_tests": "21 tests OK"
+    },
+    {
+      "id": "on-track-reflex",
+      "method": "On-Track Reflex",
+      "paths": ["humanaios-funding-pipeline/resource-miner/resource_miner/on_track_reflex.py", "humanaios-funding-pipeline/resource-miner/resource_miner/on_track_progress.py", "humanaios-funding-pipeline/resource-miner/resource_miner/on_track_execution.py"],
+      "maturity": "implemented with tests (test_on_track_reflex.py, test_on_track_execution.py, browser/UI tests) and workflows on-track-reflex-observe.yml / on-track-reflex-execution.yml; execution PR #930 merged",
+      "scope": "joins declared GitHub work with a separate live HTTP test into a non-authorizing view; receipt is UNSIGNED; 'tested local HTTP never means a human achieved the goal'",
+      "integration": "native in operations, operationally exercised there by CI workflows (hosted results UNKNOWN); absent in this repo; not integrated",
+      "issues": ["humanaios-ui/operations#928"],
+      "local_tests": "on_track_reflex: 38 tests OK"
+    },
+    {
+      "id": "scvc",
+      "method": "SCVC (state continuity verification)",
+      "paths": ["tools/state_continuity_verification_v0_1.py"],
+      "maturity": "implemented (236 lines), 38 tests, scvc-milestone-witness.yml workflow (workflow_run + daily schedule in operations)",
+      "scope": "SYNTHETIC: finite checks are exhaustive only over caller-supplied synthetic sets; does not authenticate sources",
+      "integration": "synthetic demonstration in operations; not integrated here",
+      "issues": [],
+      "local_tests": "38 tests OK (requires jsonschema)"
+    },
+    {
+      "id": "ai-context",
+      "method": "AI context generator and schema",
+      "paths": ["tools/ai_context_generator_v0_1.py", "schemas/ai_context_v1.schema.json"],
+      "maturity": "implemented (693 lines) plus JSON schema; smoke tests only",
+      "scope": "machine-readable state projection for AI agents from REGISTERED.md, CLAUDE.md, system_graph.json and the GitHub API",
+      "integration": "native in operations; not used by this repo",
+      "issues": ["humanaios-ui/operations#641"],
+      "local_tests": "10 tests OK"
+    },
+    {
+      "id": "signal-router",
+      "method": "Signal Router",
+      "paths": [],
+      "maturity": "no implementation file found by filename search on main (acat/api/routes/*_router.py are unrelated HTTP routers); referenced as planned work in docs (#640/#641)",
+      "scope": "planned session-persistence signal routing",
+      "integration": "PROPOSED only; neither local nor cross-repo implementation found",
+      "issues": ["humanaios-ui/operations#641"],
+      "local_tests": "n/a"
+    },
+    {
+      "id": "sibling-observatory",
+      "method": "Sibling Repository Systems Observatory (operations)",
+      "paths": [],
+      "maturity": "NOT on operations main: tools/observatory_dashboard_v1_0.py exists only on the branch of open DRAFT PR humanaios-ui/operations#1543 (Python, parallel implementation of the same mission)",
+      "scope": "operations repo dashboard; separate stack from this Node implementation",
+      "integration": "PROPOSED/unmerged; convergent design, not shared code. Which implementation is canonical is an open human decision",
+      "issues": ["humanaios-ui/operations#1543"],
+      "local_tests": "not run"
+    }
+  ],
+  "issues_inspected": [
+    { "ref": "humanaios-ui/operations#641", "title": "[Process] INTENT-OS Session Persistence & Signal Router Integration", "state": "open", "updated_at": "2026-12-06T13:15:31Z" },
+    { "ref": "humanaios-ui/operations#677", "title": "[Session Graph][Seed] Evidence-hydrated longitudinal chat graph", "state": "open", "updated_at": "2026-12-06T17:15:24Z" },
+    { "ref": "humanaios-ui/operations#928", "title": "On-Track Reflex v0.1", "state": "open", "updated_at": "2026-12-06T13:15:33Z" },
+    { "ref": "humanaios-ui/operations#1002", "title": "Experiment: verified INTENT-OS feedback to versioned Resource Miner replay", "state": "open", "updated_at": "2026-12-06T17:15:22Z" },
+    { "ref": "humanaios-ui/operations#588", "title": "HumanAIOS Resource System: Miner + Manager + PII + Activity Graph", "state": "open", "updated_at": "2026-12-06T15:46:35Z" },
+    { "ref": "humanaios-ui/operations#826", "title": "[Research Graph][Resource Miner] Bounded resource-complementarity experiment", "state": "open", "updated_at": "2026-12-06T15:39:02Z" }
+  ]
+}

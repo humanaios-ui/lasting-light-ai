@@ -1,0 +1,10 @@
+{
+  "revision": "78b866bd781807a10b082d87426e78b18f296554",
+  "ran_at": "2026-12-06T21:56:00Z",
+  "environment": "node v26.13.0 and node 22 via npx (hosted Frontend Quality Gates uses Node 22); run in the observatory-branch checkout, whose application sources equal the observed SHA (the branch adds only observatory files)",
+  "suites": [
+    { "command": "npx vitest run (Node 26.13)", "pass": 92, "fail": 16, "failing_files": 2, "note": "16 failures: localStorage.clear is undefined; Node 26 ships an experimental global localStorage (needs --localstorage-file) that shadows the jsdom one. Environment cause, reproduced by switching Node version" },
+    { "command": "npx vitest run (Node 22)", "pass": 108, "fail": 0, "failing_files": 0, "note": "same suite, 12 files, all pass under the hosted Node version; matches hosted Frontend Quality Gates at this SHA" },
+    { "command": "node --test tests/ (before observatory tests)", "pass": 33, "fail": 0, "failing_files": 0, "note": null }
+  ]
+}

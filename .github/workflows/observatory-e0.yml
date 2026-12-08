@@ -1,0 +1,152 @@
+# FDS: F8-Integration | Purpose: Living Repository Observatory E0 update workflow | Status: E0 DRAFT — DISABLED BY DEFAULT
+# Authority effect: NONE. Prepared for independent review. Three INDEPENDENT authorization levels, each its own gate:
+#   Level 1  manual dry-run       workflow_dispatch AND vars.OBSERVATORY_MANUAL_ENABLED == 'true' AND input confirm == 'DRY-RUN'
+#   Level 2  event-driven refresh  non-dispatch events AND vars.OBSERVATORY_EVENTS_ENABLED == 'true'   (dry-run artifact only)
+#   Level 3  publication           commented-out job; needs vars.OBSERVATORY_PUBLISH_ENABLED == 'true' AND the
+#                                  'observatory-publish' environment (required human reviewers). NOT active in this file.
+# Setting one variable never enables another level. Nothing here is committed, deployed or published.
+# Trusted code: the collector runs from the checkout of the triggering ref of a reviewed workflow (the default branch
+# for every event except an explicit workflow_dispatch on a chosen ref). The observed repository content is checked
+# out SEPARATELY (default branch, no credentials) and is read as DATA ONLY. The pull-request head is never checked out.
+# Enablement steps: docs/observatory/SYSTEMS_ANALYSIS.md ("How a human enables it").
+name: Observatory E0 (dry run, disabled by default)
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/observatory/**"
+  # pull_request_target runs this reviewed file from the default branch; no PR-head checkout exists anywhere below.
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+  workflow_run:
+    workflows:
+      - "Frontend Quality Gates"
+      - "Deploy to Cloudflare Pages"
+      - "Temporal Dissolution Gate (Q-TEMPORAL-DISSOLUTION-01)"
+      - "Framework Mapping Compliance Audit"
+    types: [completed]
+  issues:
+    types: [opened, closed, reopened, edited]
+  pull_request_review:
+    types: [submitted, dismissed]
+  pull_request_review_comment:
+    types: [created, edited, deleted]
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type DRY-RUN to confirm a manual dry run (produces an artifact only)"
+        required: true
+        default: ""
+        type: string
+  # Periodic reconciliation — requires explicit authorization. Left commented out on purpose.
+  # schedule:
+  #   - cron: "17 5 * * *"
+
+# Least privilege: read-only. No job can push, comment, or deploy.
+permissions:
+  contents: read
+
+# One run per ref/event family; a newer event cancels the older one. The generator additionally
+# no-ops on an already-processed idempotency key (observed SHA + input hash).
+concurrency:
+  group: observatory-e0-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    # Level 1 OR Level 2 (never both from one variable). Own-output guards: bot actor and skip markers.
+    if: >-
+      (
+        (github.event_name == 'workflow_dispatch' && vars.OBSERVATORY_MANUAL_ENABLED == 'true' && inputs.confirm == 'DRY-RUN') ||
+        (github.event_name != 'workflow_dispatch' && vars.OBSERVATORY_EVENTS_ENABLED == 'true')
+      ) &&
+      github.actor != 'github-actions[bot]' &&
+      !contains(github.event.head_commit.message, '[skip ci]') &&
+      !contains(github.event.head_commit.message, '[observatory-skip]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+      issues: read
+    steps:
+      - name: Trusted collector code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Observed repository content (default branch; data only, never executed)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          path: observed-source
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Collect (read-only, bounded) and generate (dry run)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/raw" "$RUNNER_TEMP/obs-out"
+          node scripts/observatory-collect.mjs --source-dir observed-source --out "$RUNNER_TEMP/raw/observation.raw.json"
+          cp -R docs/observatory/. "$RUNNER_TEMP/obs-out/"
+          node scripts/observatory-run.mjs --observation "$RUNNER_TEMP/raw/observation.raw.json" --out "$RUNNER_TEMP/obs-out" --event-name "$EVENT_NAME"
+      # Only generated public outputs are uploaded; the raw collector file stays in RUNNER_TEMP/raw and is never uploaded.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: observatory-dry-run
+          path: ${{ runner.temp }}/obs-out
+          retention-days: 7
+
+  # Independent of the generator: runs even if `generate` failed, was cancelled or skipped, and does not import the
+  # generator. The same level gates apply. Absence, failure, cancellation or skip => STALE/UNKNOWN, never CURRENT.
+  status:
+    needs: generate
+    if: >-
+      always() &&
+      (
+        (github.event_name == 'workflow_dispatch' && vars.OBSERVATORY_MANUAL_ENABLED == 'true' && inputs.confirm == 'DRY-RUN') ||
+        (github.event_name != 'workflow_dispatch' && vars.OBSERVATORY_EVENTS_ENABLED == 'true')
+      ) &&
+      github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Write freshness status (last valid snapshot untouched)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GENERATE_RESULT: ${{ needs.generate.result }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/status"
+          LIVE_HEAD="$(gh api "repos/${GITHUB_REPOSITORY}/commits/HEAD" --jq .sha || true)"
+          node scripts/observatory-status.mjs --dir "$RUNNER_TEMP/status" --generator-result "$GENERATE_RESULT" --live-head "$LIVE_HEAD"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: observatory-status
+          path: ${{ runner.temp }}/status
+          retention-days: 7
+
+  # Level 3 — publication is intentionally NOT active. To enable, a human must in a reviewed commit uncomment this job,
+  # create the 'observatory-publish' environment with required reviewers, and set vars.OBSERVATORY_PUBLISH_ENABLED.
+  # publish:
+  #   needs: generate
+  #   if: vars.OBSERVATORY_PUBLISH_ENABLED == 'true' && needs.generate.result == 'success' && github.ref == 'refs/heads/main'
+  #   environment: observatory-publish
+  #   runs-on: ubuntu-latest
+  #   permissions:
+  #     contents: write
+  #   steps:
+  #     - uses: actions/download-artifact@<pin-by-sha>
+  #     # copy public-safe outputs into docs/observatory/ and commit with "[skip ci] observatory snapshot" only if
+  #     # `git diff --quiet` is false (the generator already skips unchanged content).

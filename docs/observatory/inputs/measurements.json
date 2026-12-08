@@ -1,0 +1,21 @@
+{
+  "schema": "observatory-measurements/1",
+  "recorded_at": "2026-12-06T22:53:32.336Z",
+  "runs": 21,
+  "full_ms": 8.1,
+  "validation_ms": 1.25,
+  "render_ms_estimate": 6.85,
+  "collection_ms": 12727,
+  "api_requests": 43,
+  "runner_overhead": "UNKNOWN (hosted runner not executed; workflow is gated off)",
+  "with_prior_ms": 7.39,
+  "tests_pass": 66,
+  "tests_fail": 0,
+  "dependencies_introduced": 0,
+  "review_burden": {
+    "handwritten_files": 13,
+    "handwritten_lines": 2406,
+    "generated_files": 5
+  },
+  "environment": "v26.13.0"
+}
